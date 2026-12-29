@@ -15,6 +15,9 @@ const duration=n=>Math.floor(Math.round(n/30)/60)+':'+pad(Math.round(n/30)%60);
 const a=([name,path])=>'<a href="'+path+'" target="_blank" rel="noopener">'+name+icon('out')+'</a>';
 const box=q('#box');
 let current=0;
+const fileLink=(path,label)=>location.protocol==='file:'
+ ?'<a target="_blank" rel="noopener" href="'+path+'">打开本地 '+label+icon('out')+'</a>'
+ :'<a download href="'+path+'">下载 '+label+'</a>';
 const repo='https://github.com/terateams/copilot-campus';
 document.querySelectorAll('[data-icon]').forEach(v=>v.outerHTML=icon(v.dataset.icon));
 q('#total').textContent=duration(times.reduce((s,n)=>s+n));
@@ -74,7 +77,7 @@ function cmd(action,part){
  if(action==='diagram'){
   const [suffix,title]=l.diagrams?.[part]||['',l.figure];
   const name='figures/'+no+(suffix?'-'+suffix:'')+'.svg';
-  popup('图 '+no+'　'+title,'<div class="large"><img src="'+name+'?v=6" alt="'+title+'"></div><div class="links"><a download href="'+name+'">下载 SVG 信息图</a></div>','wide');return;
+  popup('图 '+no+'　'+title,'<div class="large"><img src="'+name+'?v=6" alt="'+title+'"></div><div class="links">'+fileLink(name,'SVG 信息图')+'</div>','wide');return;
  }
  if(action==='sample'){
   popup('青釉瓶 · 第 3 镜　10–15 秒','<video controls playsinline loop muted src="cases/planning/sample.mp4"></video><div class="links"><span>循环播放 · 打开声音可听原解说</span>'+a(['看 30 秒成片','media/10.mp4'])+'</div>','wide film');
@@ -86,9 +89,9 @@ function cmd(action,part){
   const src=filename+(location.protocol.startsWith('http')?'?v=6':'');
   const marks=lessons.map((_,i)=>times.slice(0,i).reduce((a,b)=>a+b,0)/30);
   const picker='<select id="scene" aria-label="选择回放章节">'+lessons.map((s,i)=>'<option value="'+i+'">'+chapterIds[i]+'　'+s.label+'</option>').join('')+'</select>';
-  const extra=all?picker+'<a download href="media/course.srt">字幕 SRT</a>':(no==='12'?'<button data-cmd="hd">改播 1080p</button>':'');
+  const extra=all?picker+fileLink('media/course.srt','字幕 SRT'):(no==='12'?'<button data-cmd="hd">改播 1080p</button>':'');
   if(q('video'))q('video').pause();
-  popup(all?'GitHub Copilot · 全课回放':no+'　'+l.title,'<video playsinline controls preload="auto" src="'+src+'"></video><div class="links">'+extra+'<a download href="'+src+'">下载 '+(no==='12'&&!all?'4K':'1080p')+(all?' 合辑':' 视频')+'</a><a target="_blank" href="video/README.html">制作说明</a></div>','wide film');
+  popup(all?'GitHub Copilot · 全课回放':no+'　'+l.title,'<video playsinline controls preload="auto" src="'+src+'"></video><div class="links">'+extra+fileLink(src,(no==='12'&&!all?'4K':'1080p')+(all?' 合辑':' 视频'))+'<a target="_blank" href="video/README.html">制作说明</a></div>','wide film');
   const video=q('video'),select=q('#scene');
   if(all){
    select.value=String(start);
