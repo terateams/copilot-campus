@@ -6,7 +6,7 @@ details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../src/terms.css?v=6"><script defer src="../src/terms-data.js?v=6"></script><script defer src="../src/terms.js?v=6"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 讲课稿</h1>
+</style><link rel="stylesheet" href="../src/terms.css?v=7"><script defer src="../src/terms-data.js?v=7"></script><script defer src="../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 讲课稿</h1>
 <p><a href="../cases/cutmac/demo.html">先打开清理演示</a> · <a href="../index.html#01">打开课件</a> · <a href="lectern.pdf">单页讲台速查</a> · <a href="atlas.pdf">投影备用 PDF</a> · <a href="setup.html">安装指南</a></p>
 <p><strong>90 分钟。</strong> 下面的引文可以直接讲，粗体小字是台上动作。每节标题前的时间从开讲起算，已经算进演示。全程由老师操作，学生看屏幕即可。遇到不熟悉的词，点正文里带点线的文字就能看图解，按 Esc 回到原处。</p>
 <h2>00–04　<a href="../index.html#01">01　电脑快满了，先查哪里？</a></h2>
@@ -64,15 +64,24 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <p>看瓶口，外面这圈没动，里面这圈往里长了。就算关掉声音，也能看出这三毫米量的是哪儿。接着花七十五分钟把六个镜头串起来，配解说、加字幕。最后留半小时，导出来，换台电脑放一遍。</p>
 <p>找出最容易返工的地方，就是评估。决定先试哪一段、剩下的时间怎么用，就是策划。这是我给今晚定的预算。下次换个项目，我把手里有什么、还剩多久告诉 Copilot，就能让它用<a href="../cases/planning/skill.html">这份 Skill</a>帮我做选择。</p>
 </blockquote>
-<h2>25–28　<a href="../index.html#05B">05B　Agent 比较 · 查同一篇论文，用哪个？</a></h2>
-<p><strong>先看选型图。</strong> 从左往右看。先选自己怎么工作，再看用什么助手。</p>
+<h2>25–28　<a href="../index.html#05B">05B　Agent 比较 · 做这段视频，选哪一个？</a></h2>
+<p><strong>沿用第三镜。</strong> 先指选型图第一行。也可以直接放<a href="../media/05B.mp4">49 秒的讲解</a>。</p>
 <blockquote>
-<p>回到刚才查论文的事。假如我想自己搭个工作台，把常用功能一个个加进去，会看看 DSH，也就是 DeepSeek Harness。要是已经习惯在终端里做事，想自己加个查页码的命令，就试试 Pi。</p>
-<p>我还能请 Codex 写个程序，检查哪条引用没写页码。或者把核对原文的规则写好，请 Claude 照着逐句看。这几个助手能做的事有重叠，换成你自己的任务试一遍，更容易选。</p>
+<p>刚才用十五分钟试了瓶口这五秒。配上字幕，又有一个问题。字幕靠右放，离瓶口近。放下边，大家也看惯了。到底放哪儿？我得先看到两版。</p>
+<p>今晚就交，电脑上的项目已经跑通了，我会用 Codex。它能直接改代码、跑导出命令。只出这五秒，两段都给我留着。</p>
+<p>如果项目是同学刚发来的，我最怕改了一处，六个镜头的字幕全动了。我会用 OpenCode，先用 Plan 看它打算改哪些文件，确认范围，再用 Build 动手。</p>
 </blockquote>
-<p><strong>可选演示 1 分钟。</strong> 点“比较表”，再点“接入方法”。课堂不需要登录或安装插件。<a href="../cases/agents/README.html">对照说明和出处</a></p>
+<p><strong>点“比较表”。</strong> 讲到这里，换一个条件。下周还要做，而且每周一集。</p>
 <blockquote>
-<p>在 OpenCode 里，我能选 GitHub Copilot 来提供模型。界面和工具仍然是 OpenCode 的。换到 GitHub 仓库的 Agents 页，账号和仓库开通以后，我还能把一件事交给 Codex 或 Claude 去做。前面是在选模型来源，后面是在选干活的助手。现在看一个更重要的问题，我让它干活时，哪些权限可以给？</p>
+<p>我在终端调一次字幕，就得敲一次长命令。用 Pi，我可以自己加个短命令，专门导出第三镜。要是嫌来回切换窗口麻烦，我会用 DSH 自己配插件，把选素材和看预览放在一起。要跟同学做一整套课，我会在 Claude Code 的项目说明里写好“字幕要避开尺寸线”，下一集也照着查。</p>
+</blockquote>
+<p><strong>可选演示 1 分钟。</strong> 点<a href="../cases/agents/compare.html">对照两版字幕</a>，同步播放一次，再点“停在第 14 秒”。看瓶口右边的橙色数字。两版只改字幕位置。</p>
+<blockquote>
+<p>看，靠右这一版把数字挡住了。挪到底下，三毫米量的是哪儿，就能看清了。以后如果画面下方有公式，我还会重新试。</p>
+</blockquote>
+<p><strong>回到课件，点“接入方法”。</strong> <a href="../cases/agents/README.html">五种用法和文档出处</a></p>
+<blockquote>
+<p>Pi 和 OpenCode 可以选 GitHub Copilot 来提供模型。在 GitHub 上，账号开通以后，还可以把改字幕的任务交给 Codex 或 Claude。前面选的是模型来源，后面选的是谁来干活。接下来咱们看，它需要什么权限？</p>
 </blockquote>
 <h2>28–33　<a href="../index.html#06">06　弹出“允许执行”，能点吗？</a></h2>
 <p><strong>回到开场的清单。</strong> 第 6 节图上是几种权限请求的例子。指一下第二行，不在现场授予权限。</p>

@@ -32,13 +32,13 @@ function draw(){
  document.title=no+' '+l.title+' · GitHub Copilot';
  q('#crumb').innerHTML='<span>课程文档</span><em>/</em>'+groups[l.group]+'<em>/</em><b>'+no+'</b>';
  q('#page').innerHTML='<div class="head"><div><h1>'+l.title+'</h1><p>'+l.lead+'</p></div><button data-cmd="clip" class="primary">'+icon('play')+(no==='12'?'4K 短片':'本节短片')+'<span>'+duration(times[current])+'</span></button></div>'+
- '<figure><button class="diagram" title="放大信息图" data-cmd="diagram"><img class="art" src="figures/'+no+'.svg?v=6" alt="'+l.figure+'"></button><figcaption><span>图 '+no+'</span>'+'<span class="caption-text">'+l.figure+'</span><button data-cmd="diagram">'+icon('zoom')+' 放大</button></figcaption></figure>'+
+ '<figure><button class="diagram" title="放大信息图" data-cmd="diagram"><img class="art" src="figures/'+no+'.svg?v=7" alt="'+l.figure+'"></button><figcaption><span>图 '+no+'</span>'+'<span class="caption-text">'+l.figure+'</span><button data-cmd="diagram">'+icon('zoom')+' 放大</button></figcaption></figure>'+
  '<section class="check"><h2>核心问题</h2><dl>'+l.qa.map(([x,y],k)=>'<div><dt><b>'+pad(k+1)+'</b><span>'+x+'</span></dt><dd>'+y+'</dd></div>').join('')+'</dl></section>'+
  '<div class="refs"><button data-cmd="task">'+icon('prompt')+'可以这样问</button>'+l.links.map(a).join('')+'</div>';
  if(l.diagrams){
   const pair=document.createElement('div');
   pair.className='diagram-pair';
-  pair.innerHTML=l.diagrams.map(([key,title],idx)=>'<button class="diagram" data-cmd="diagram" data-part="'+idx+'" title="放大 · '+title+'"><img class="art" alt="'+title+'" src="figures/'+no+'-'+key+'.svg?v=6"></button>').join('');
+  pair.innerHTML=l.diagrams.map(([key,title],idx)=>'<button class="diagram" data-cmd="diagram" data-part="'+idx+'" title="放大 · '+title+'"><img class="art" alt="'+title+'" src="figures/'+no+'-'+key+'.svg?v=7"></button>').join('');
   q('#page .diagram').replaceWith(pair);
  }
  if(no==='05A')q('#page a[href="cases/planning/sample.mp4"]').dataset.cmd='sample';
@@ -77,7 +77,7 @@ function cmd(action,part){
  if(action==='diagram'){
   const [suffix,title]=l.diagrams?.[part]||['',l.figure];
   const name='figures/'+no+(suffix?'-'+suffix:'')+'.svg';
-  popup('图 '+no+'　'+title,'<div class="large"><img src="'+name+'?v=6" alt="'+title+'"></div><div class="links">'+fileLink(name,'SVG 信息图')+'</div>','wide');return;
+  popup('图 '+no+'　'+title,'<div class="large"><img src="'+name+'?v=7" alt="'+title+'"></div><div class="links">'+fileLink(name,'SVG 信息图')+'</div>','wide');return;
  }
  if(action==='sample'){
   popup('青釉瓶 · 第 3 镜　10–15 秒','<video controls playsinline loop muted src="cases/planning/sample.mp4"></video><div class="links"><span>循环播放 · 打开声音可听原解说</span>'+a(['看 30 秒成片','media/10.mp4'])+'</div>','wide film');
@@ -86,7 +86,7 @@ function cmd(action,part){
  if(['clip','course','hd'].includes(action)){
   const all=action!=='clip',start=action==='hd'?chapterIds.indexOf('12'):0;
   const filename='media/'+(all?'course':no)+'.mp4';
-  const src=filename+(location.protocol.startsWith('http')?'?v=6':'');
+  const src=filename+(location.protocol.startsWith('http')?'?v=7':'');
   const marks=lessons.map((_,i)=>times.slice(0,i).reduce((a,b)=>a+b,0)/30);
   const picker='<select id="scene" aria-label="选择回放章节">'+lessons.map((s,i)=>'<option value="'+i+'">'+chapterIds[i]+'　'+s.label+'</option>').join('')+'</select>';
   const extra=all?picker+fileLink('media/course.srt','字幕 SRT'):(no==='12'?'<button data-cmd="hd">改播 1080p</button>':'');

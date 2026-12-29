@@ -3,11 +3,12 @@ import {AbsoluteFill,Composition,OffthreadVideo,registerRoot,Sequence,staticFile
 import {Audio} from '@remotion/media';
 import cuts from './timing.json';
 import './art.js';
+import {CaptionTest, CaptionPair} from './CaptionTest';
 
 const font='-apple-system, BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
 const mono='Menlo,Consolas,monospace';
 const num=(n:number)=>String(n).padStart(2,'0');
-const titles=['电脑快满了，先查哪里？', 'GitHub Copilot 简介','第一次用，装哪个就够了？', '一句话，怎么把事情说清楚？', '换个对话，还要从头讲吗？', '怎样让它按我的方法查论文？', '评估与策划 · 30 秒短片，先做哪一镜？', 'Agent 比较 · 查同一篇论文，用哪个？', '弹出“允许执行”，能点吗？', '下载了代码，怎么跑起来？', '听说新技术更快，值得换吗？', '做个能转、能撤销的魔方', '一条线怎么变成一只瓶子？', '两小时的作业，一小时就能写完？', '石家河里 · 2046'];
+const titles=['电脑快满了，先查哪里？', 'GitHub Copilot 简介','第一次用，装哪个就够了？', '一句话，怎么把事情说清楚？', '换个对话，还要从头讲吗？', '怎样让它按我的方法查论文？', '评估与策划 · 30 秒短片，先做哪一镜？', 'Agent 比较 · 做这段视频，选哪一个？', '弹出“允许执行”，能点吗？', '下载了代码，怎么跑起来？', '听说新技术更快，值得换吗？', '做个能转、能撤销的魔方', '一条线怎么变成一只瓶子？', '两小时的作业，一小时就能写完？', '石家河里 · 2046'];
 const film:Record<number,string[]>={
  9:['换个角度看','按相反顺序转回来','打乱 16 步','撤销一步','倒着走回去','没有记录怎么办？'],
  10:['画半边轮廓','转一圈','瓶壁厚 3 毫米','磨圆瓶口','上釉','看反光'],
@@ -34,7 +35,9 @@ const Section=({id}:{id:number})=>{
  <><div style={{position:'absolute',left:93,top:58,right:93,display:'flex',alignItems:'center',gap:28}}>
  <span style={{fontFamily:mono,fontSize:35,color:'#71dbd1'}}>{c.id}</span><span style={{fontSize:47,fontWeight:600}}>{titles[id-1]}</span>
  <span style={{marginLeft:'auto',fontFamily:mono,fontSize:24,color:'#a2b7cd'}}>TERATEAMS　 /　 COPILOT</span></div>
- <div style={{position:'absolute',top:158,left:92,width:1736,height:718,opacity:ease((f+5)/18)}} dangerouslySetInnerHTML={{__html:plate(key,j,p)}}/>
+ {key==='05B'&&(j===0||j===6)
+  ?<Sequence from={line.start} durationInFrames={line.n}><CaptionPair result={j===6}/></Sequence>
+  :<div style={{position:'absolute',top:158,left:92,width:1736,height:718,opacity:ease((f+5)/18)}} dangerouslySetInnerHTML={{__html:plate(key,j,p)}}/>}
  <div style={{position:'absolute',top:907,left:92,right:92,display:'flex',gap:9}}>{c.shots.map((_,k)=><div key={k} style={{height:4,flex:1,background:'#293d52'}}><div style={{height:4,background:'#66d7c9',width:100*(j>k?1:j===k?p:0)+'%'}}/></div>)}</div></>}
  {caption&&<div style={{position:'absolute',bottom:56,left:60,right:60,display:'flex',justifyContent:'center'}}>
  <div style={{fontSize:46,fontWeight:550,letterSpacing:1.5,lineHeight:1.4,padding:'7px 23px 9px',background:filme?'rgba(4,13,23,0.78)':'transparent',borderRadius:6}}>{caption.text}</div></div>}
@@ -45,6 +48,8 @@ const Section=({id}:{id:number})=>{
 const Course=()=> <AbsoluteFill>{cuts.map((s,k)=><Sequence key={k} from={s.start} durationInFrames={s.n}><Section id={k+1}/></Sequence>)}</AbsoluteFill>
 const base={fps:30,width:1920,height:1080};
 const Root=()=> <>
+ <Composition {...base} id="CaptionA" component={CaptionTest} defaultProps={{bottom:false}} durationInFrames={150}/>
+ <Composition {...base} id="CaptionB" component={CaptionTest} defaultProps={{bottom:true}} durationInFrames={150}/>
  {cuts.map((c,k)=><Composition key={k} {...base} {...(c.id==='12'?{width:3840,height:2160}:{})} id={'Part'+c.id} component={Section} defaultProps={{id:k+1}} durationInFrames={c.n}/>)}
  <Composition {...base} id="Course" component={Course} durationInFrames={cuts.reduce((s,c)=>s+c.n,0)}/>
  </>;

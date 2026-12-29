@@ -610,129 +610,147 @@
   },
   {
     "id": "05B",
-    "n": 1187,
+    "n": 1469,
     "start": 6098,
     "shots": [
       {
         "start": 0,
-        "n": 118,
+        "n": 211,
         "offset": 12,
         "file": "voice/05B-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 117,
-            "text": "都是查一篇论文，这几个助手我会怎么选？"
+            "toFrame": 100,
+            "text": "刚才拍瓶口的这五秒，字幕放哪儿"
+          },
+          {
+            "fromFrame": 100,
+            "toFrame": 210,
+            "text": "才不会挡住三毫米的标线？我想看两版"
           }
         ]
       },
       {
-        "start": 118,
-        "n": 264,
+        "start": 211,
+        "n": 218,
         "offset": 12,
         "file": "voice/05B-2.mp3",
         "subs": [
           {
-            "fromFrame": 130,
-            "toFrame": 172,
-            "text": "想自己搭个工作台"
+            "fromFrame": 223,
+            "toFrame": 301,
+            "text": "今晚就要交，我会选 Codex"
           },
           {
-            "fromFrame": 172,
-            "toFrame": 266,
-            "text": "我会看看 DeepSeek 的这套工具"
+            "fromFrame": 301,
+            "toFrame": 354,
+            "text": "让它改两次字幕的位置"
           },
           {
-            "fromFrame": 266,
-            "toFrame": 381,
-            "text": "查笔记、看原文，需要什么功能，就配什么插件"
+            "fromFrame": 354,
+            "toFrame": 428,
+            "text": "各导出五秒，我直接看画面"
           }
         ]
       },
       {
-        "start": 382,
-        "n": 166,
+        "start": 429,
+        "n": 210,
         "offset": 12,
         "file": "voice/05B-3.mp3",
         "subs": [
           {
-            "fromFrame": 394,
-            "toFrame": 447,
-            "text": "如果平时就在终端里干活"
+            "fromFrame": 441,
+            "toFrame": 486,
+            "text": "要是刚接手这个项目"
           },
           {
-            "fromFrame": 447,
-            "toFrame": 547,
-            "text": "想从几个简单的工具开始，可以试试 Pi"
+            "fromFrame": 486,
+            "toFrame": 545,
+            "text": "我会用 OpenCode"
+          },
+          {
+            "fromFrame": 545,
+            "toFrame": 638,
+            "text": "先看它打算改哪几行，我同意了再动手"
           }
         ]
       },
       {
-        "start": 548,
-        "n": 233,
+        "start": 639,
+        "n": 200,
         "offset": 12,
         "file": "voice/05B-4.mp3",
         "subs": [
           {
-            "fromFrame": 560,
-            "toFrame": 638,
-            "text": "换个助手，也能用上 Copilot"
+            "fromFrame": 651,
+            "toFrame": 744,
+            "text": "每次调完都得敲一长串命令？用 Pi"
           },
           {
-            "fromFrame": 638,
-            "toFrame": 704,
-            "text": "比如在 OpenCode 里"
-          },
-          {
-            "fromFrame": 704,
-            "toFrame": 780,
-            "text": "选它作为模型来源，按提示登录"
+            "fromFrame": 744,
+            "toFrame": 838,
+            "text": "可以自己加个短命令，只出第三镜"
           }
         ]
       },
       {
-        "start": 781,
-        "n": 199,
+        "start": 839,
+        "n": 189,
         "offset": 12,
         "file": "voice/05B-5.mp3",
         "subs": [
           {
-            "fromFrame": 793,
-            "toFrame": 843,
-            "text": "还有一种用法。账号开通以后"
+            "fromFrame": 851,
+            "toFrame": 941,
+            "text": "想把素材和预览放在同一个工作台里"
           },
           {
-            "fromFrame": 843,
-            "toFrame": 882,
-            "text": "在 GitHub 上"
-          },
-          {
-            "fromFrame": 882,
-            "toFrame": 979,
-            "text": "也能把任务交给 Codex 或者 Claude"
+            "fromFrame": 941,
+            "toFrame": 1027,
+            "text": "我会选 DSH，自己配插件"
           }
         ]
       },
       {
-        "start": 980,
-        "n": 207,
+        "start": 1028,
+        "n": 250,
         "offset": 12,
         "file": "voice/05B-6.mp3",
         "subs": [
           {
-            "fromFrame": 992,
-            "toFrame": 1043,
-            "text": "一个是给助手选模型"
+            "fromFrame": 1040,
+            "toFrame": 1141,
+            "text": "要是打算做一整套课，我会用 Claude"
           },
           {
-            "fromFrame": 1043,
-            "toFrame": 1114,
-            "text": "一个是把活儿交给另一个助手"
+            "fromFrame": 1141,
+            "toFrame": 1199,
+            "text": "把字幕怎么放、怎么检查"
           },
           {
-            "fromFrame": 1114,
-            "toFrame": 1186,
-            "text": "你看，选的地方就不一样"
+            "fromFrame": 1199,
+            "toFrame": 1277,
+            "text": "写进项目说明，下一集还能用"
+          }
+        ]
+      },
+      {
+        "start": 1278,
+        "n": 191,
+        "offset": 12,
+        "file": "voice/05B-7.mp3",
+        "subs": [
+          {
+            "fromFrame": 1290,
+            "toFrame": 1394,
+            "text": "两版放到一起看。右边这版把字幕挪到底下"
+          },
+          {
+            "fromFrame": 1394,
+            "toFrame": 1468,
+            "text": "三毫米的标线就露出来了"
           }
         ]
       }
@@ -741,7 +759,7 @@
   {
     "id": "06",
     "n": 796,
-    "start": 7285,
+    "start": 7567,
     "shots": [
       {
         "start": 0,
@@ -820,7 +838,7 @@
   {
     "id": "07",
     "n": 745,
-    "start": 8081,
+    "start": 8363,
     "shots": [
       {
         "start": 0,
@@ -899,7 +917,7 @@
   {
     "id": "08",
     "n": 838,
-    "start": 8826,
+    "start": 9108,
     "shots": [
       {
         "start": 0,
@@ -978,7 +996,7 @@
   {
     "id": "09",
     "n": 900,
-    "start": 9664,
+    "start": 9946,
     "shots": [
       {
         "start": 0,
@@ -1063,7 +1081,7 @@
   {
     "id": "10",
     "n": 900,
-    "start": 10564,
+    "start": 10846,
     "shots": [
       {
         "start": 0,
@@ -1148,7 +1166,7 @@
   {
     "id": "11",
     "n": 905,
-    "start": 11464,
+    "start": 11746,
     "shots": [
       {
         "start": 0,
@@ -1240,7 +1258,7 @@
   {
     "id": "12",
     "n": 900,
-    "start": 12369,
+    "start": 12651,
     "shots": [
       {
         "start": 0,

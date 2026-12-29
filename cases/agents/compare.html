@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青釉瓶 · 两版字幕对照 | GitHub Copilot 工程实践课</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#14263d;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(94%,1540px);margin:0 auto 28px}header,nav,figcaption,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:15px 0;border-bottom:1px solid #ccdae9;font-size:14px}header span{color:#4b6382;letter-spacing:.04em}
+h1{text-wrap:balance;font-size:clamp(23px,2vw,34px);margin:19px 0 3px;line-height:1.4}p{margin:0 0 18px;color:#435a76}
+a{color:#145bab;text-underline-offset:4px;text-decoration:none}a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure{margin:0;min-width:0;background:#0d1928;color:white;border-radius:8px;overflow:hidden}
+figcaption{background:#152a42;padding:11px 19px;justify-content:flex-start;font-weight:580}
+figcaption b{font:600 17px Menlo,monospace;color:#85e3d0}figcaption a{margin-left:auto;color:#b2cde9;font-size:14px;font-weight:450}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.bar{margin:18px 0;justify-content:flex-start}button{font:inherit;text-align:center;border:1px solid #c5d5e8;padding:7px 14px;border-radius:6px;background:white;color:#19395d;cursor:pointer;white-space:nowrap;font-size:15px}
+button:hover{background:#f1f6ff}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #4c94dc;outline-offset:4px}
+#play{color:white;background:#195bb1;border-color:#195bb1;min-width:108px}#play:hover{background:#144e9b}
+input{margin:0;flex:1;min-width:40px;accent-color:#195bb1;cursor:pointer}
+output{font:14px Menlo,monospace;color:#395778;min-width:91px;text-align:center}
+footer{padding:16px 0;border-top:1px solid #ccdae9;flex-wrap:wrap;color:#385471}footer b{margin-right:10px;color:#176b68}
+#warning{color:#9e4d12}
+@media(max-width:780px){main{width:92%}header{font-size:12px;padding:12px 0}h1{margin-top:15px}body{font-size:14px}.grid{grid-template-columns:1fr;gap:11px}figure{border-radius:5px}figcaption{padding:6px 10px}figcaption a{font-size:13px}.bar{gap:10px 8px;flex-wrap:wrap;margin:12px 0}.bar input{order:-1;flex:1 0 100%}button{font-size:13px;padding:6px 9px}#play{min-width:77px}output{margin-left:auto;font-size:12px;min-width:0}footer{font-size:14px;padding-top:10px}p{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../index.html#05B">← 返回 Agent 比较</a><span>Remotion　 /　第 3 镜　 /　10–15 秒</span></header>
+<h1>字幕放哪儿，才看得清尺寸？</h1>
+<p>两版只改了字幕的位置。盯住瓶口右边的橙色标线，看看能不能读出最后的数字。</p>
+<div class="grid">
+<figure><figcaption><b>A</b>字幕放右侧<a href="caption-A.mp4" target="_blank" rel="noopener">单独播放 ↗</a></figcaption><video id="a" aria-label="右侧字幕版" preload="auto" playsinline src="caption-A.mp4"></video></figure>
+<figure><figcaption><b>B</b>字幕放底部<a href="caption-B.mp4" target="_blank" rel="noopener">单独播放 ↗</a></figcaption><video id="b" aria-label="底部字幕版" preload="auto" playsinline muted src="caption-B.mp4"></video></figure>
+</div>
+<div class="bar">
+<button id="play">同步播放</button>
+<button id="hold">停在第 14 秒</button>
+<input id="seek" aria-label="同步调整两版播放位置" type="range" min="0" max="149" step="1" value="120">
+<output for="seek" id="time">00:14.00</output>
+<button id="mute" aria-pressed="false">静音</button>
+</div>
+<p id="warning" hidden role="alert">同步播放遇到问题。可以点任一画面右上角的“单独播放”查看样片。</p>
+<footer><div><b>选 B</b>第 14 秒能读到 3.0 mm，也看得到标线指向瓶壁的哪一段。</div>
+<nav><a href="README.html">为什么选这个助手？</a><a href="../../media/10.mp4" target="_blank" rel="noopener">看 30 秒成片 ↗</a></nav></footer>
+</main>
+<script>
+const el=s=>document.getElementById(s);
+const a=el('a'),b=el('b'),play=el('play'),seek=el('seek'),time=el('time'),mute=el('mute');
+let playing=false, restart=true, raf, initiated=false;
+const display=t=>{
+ const seconds=(t+10).toFixed(2);
+ time.value='00:'+seconds;
+ seek.value=Math.min(149,Math.round(t*30));
+ seek.setAttribute('aria-valuetext','全片第 '+seconds+' 秒');
+};
+function pause(){
+ playing=false;
+ cancelAnimationFrame(raf);
+ a.pause();b.pause();
+ play.textContent=restart?'同步播放':'继续播放';
+}
+function set(frame,fromStart=false){
+ initiated=true;restart=fromStart;pause();
+ a.currentTime=b.currentTime=frame/30;display(frame/30);
+}
+function tick(){
+ if(!playing)return;
+ if(a.ended||b.ended){set(149,true);return}
+ if(!a.seeking&&!b.seeking&&Math.abs(b.currentTime-a.currentTime)>.08)b.currentTime=a.currentTime;
+ display(a.currentTime);raf=requestAnimationFrame(tick);
+}
+function toggle(){
+ if(playing){pause();b.currentTime=a.currentTime;return}
+ if(restart||a.currentTime>=4.95)set(0);
+ playing=true;play.textContent='暂停';
+ Promise.all([a.play(),b.play()]).then(tick).catch(()=>{
+   if(!playing)return;
+   pause();el('warning').hidden=false;
+ });
+}
+const ready=()=>{if(a.readyState&&b.readyState&&!initiated)set(120,true)};
+for(const v of [a,b]){
+ v.addEventListener('loadedmetadata',ready);
+ v.addEventListener('error',()=>el('warning').hidden=false);
+}
+ready();
+play.onclick=toggle;
+el('hold').onclick=()=>set(120,true);
+seek.oninput=()=>set(Number(seek.value));
+mute.onclick=()=>{a.muted=!a.muted;mute.textContent=a.muted?'打开声音':'静音';mute.setAttribute('aria-pressed',String(a.muted))};
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('a,button,input'))return;
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();set(Math.min(149,Math.max(0,Number(seek.value)+(e.key==='ArrowLeft'?-1:1))))}
+});
+</script>
+</body>
+</html>

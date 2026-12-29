@@ -2,7 +2,7 @@
 
 [开场清理电脑](../media/01.mp4) · [引用论文](../media/11.mp4) · [青釉瓶](../media/10.mp4) · [全课回放](../media/course.mp4) · [下载字幕](../media/course.srt) · [读口播稿](script.txt) · [石家河 4K](../media/12.mp4)
 
-这门课有 15 段短片，每段约 24 到 40 秒，连起来是 7 分 22 秒。用的是 Qwen3-TTS 的「口播男声」，**100% 原速**，带中文字幕。课堂上可以讲到哪儿放到哪儿。
+这门课有 15 段短片，每段约 24 到 49 秒，连起来是 7 分 32 秒。用的是 Qwen3-TTS 的「口播男声」，**100% 原速**，带中文字幕。课堂上可以讲到哪儿放到哪儿。
 
 ## 我怎么安排这六个镜头
 
@@ -15,6 +15,17 @@
 > 帮我用 Remotion 做一段 30 秒的建模视频。每秒 30 帧，每个镜头五秒。讲到“瓶壁”时，把镜头切到瓶口上方，再显示厚度。旁白按正常速度放，字幕别挡住尺寸线。
 
 在 [Blender 工程](../cases/modeling/README.md)里做出瓶子的形状，用 Three.js 按实际模型数据画出变化。最后由 Remotion 把画面、标注、口播和字幕放到同一条时间线上。
+
+## 第 3 镜的两版字幕是怎么做的？
+
+[同步对照两版字幕](../cases/agents/compare.html)。在 [CaptionTest.tsx](src/CaptionTest.tsx) 里，两版共用青釉瓶的第 300 到 449 帧和同一段口播。只改变字幕框的位置。停在成片第 14 秒，右侧版挡住了数字，底部版可以看到 3.0 mm。原来的第 10 节成片保持不变。
+
+安装工程依赖后，在 `video` 目录运行以下命令即可重新导出这两段样片。
+
+```sh
+npx remotion render src/index.tsx CaptionA ../cases/agents/caption-A.mp4 --crf=17 --audio-bitrate=160k --overwrite
+npx remotion render src/index.tsx CaptionB ../cases/agents/caption-B.mp4 --crf=17 --audio-bitrate=160k --overwrite
+```
 
 ## 课后想改一句话
 

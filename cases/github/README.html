@@ -6,7 +6,7 @@ details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../../src/terms.css?v=6"><script defer src="../../src/terms-data.js?v=6"></script><script defer src="../../src/terms.js?v=6"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>给魔方换个画法，旧电脑还能玩吗？</h1>
+</style><link rel="stylesheet" href="../../src/terms.css?v=7"><script defer src="../../src/terms-data.js?v=7"></script><script defer src="../../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>给魔方换个画法，旧电脑还能玩吗？</h1>
 <p>同学跟你说，浏览器现在能用 WebGPU 画 3D 了，咱们的魔方也换上吧。可明天就要做课程展示，万一教室电脑不支持，投影上只剩一片空白怎么办？</p>
 <p>我的做法是<strong>留着<a href="../cube/index.html">原版魔方</a>，另开一页试新技术</strong>。原版用 WebGL 2 画魔方。试验版优先用 WebGPU，电脑不支持时就试着换回 WebGL 2。</p>
 <p><img alt="各点一次 R，左边使用 WebGPU，右边使用 WebGL 2" src="both.jpg" /></p>

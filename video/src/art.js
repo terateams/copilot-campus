@@ -149,27 +149,21 @@ globalThis.coursePlate = function (id, step, position, frames = [], part) {
     });
   }
   if(id==='05B'){
-    const agents=[
-      ['搭一个自己的工作台','DSH','插件组合',blue,1],
-      ['在终端里加一个命令','Pi','小工具与扩展',mint,2],
-      ['先看计划，再改文件','OpenCode','Plan / Build',mint,3],
-      ['写个脚本，跑一遍验证','Codex','改代码、跑测试',amber,4],
-      ['按我的方法反复核对','Claude','项目规则与技能',amber,4]
+    const choices=[
+      ['今晚交片，想直接看两版','Codex','能改代码、跑命令，导出两段样片'],
+      ['刚接手，想先看改动范围','OpenCode','用 Plan 看方案，确认后用 Build 改'],
+      ['每改一次都要敲长命令','Pi','在终端加个短命令，只导出第三镜'],
+      ['想在一处选素材、看预览','DSH','自己选配插件，搭个剪片工作台'],
+      ['每周出片，字幕要求一致','Claude','把字幕检查写进项目说明，下一集接着用']
     ];
-    s+=t(38,49,'同样查论文，我想怎么用？',white,23,600)+t(349,49,'选一个助手',mid,20)+t(1000,49,'怎么接 GitHub Copilot？',mint,21,600,'end')+line(36,72,1004,72);
-    agents.forEach(([a,b,c,color,k],i)=>{
-      const y=110+i*54;
-      if(!still&&j===k)s+=rect(29,y-23,625*e,46,'#1d334c',5);
-      s+=t(38,y+7,a,white,20)+g(k,arrow(268,y,322,color)+t(347,y+7,b,color,21,650)+t(638,y+7,c,mid,18,500,'end'),.5);
-      let dest=[110,191,191,299,299][i];
-      s+=g(k,path('M656 '+y+' C721 '+y+' 701 '+dest+' 765 '+dest,color,1.9)+dot(656,y,color,4),.35);
+    s+=t(34,47,'我现在需要什么？',white,22,600)+t(357,47,'我会选',mid,20,500)+t(563,47,'这段视频怎么做？',white,22,600)+line(32,68,1008,68);
+    choices.forEach(([goal,who,how],k)=>{
+      const y=102+k*56,now=still?k===0:j===k+1;
+      const c=now?mint:blue;
+      if(now)s+=rect(21,y-24,998*(still?1:e),48,'#14373f',5)+rect(21,y-24,4,48,mint,2);
+      s+=g(k+1,t(35,y+7,goal,white,21,now?600:500)+arrow(289,y,330,c)+t(357,y+8,who,c,23,650)+line(521,y-10,521,y+10,grid,2)+t(563,y+7,how,white,20),.47);
     });
-    [[110,'社区插件',blue,1],[191,'选作模型来源',mint,2],[299,'GitHub 上派任务',amber,4]].forEach(([y,a,c,k])=>{
-      s+=g(k,tri(769,y,c)+rect(785,y-23,216,46,panel,6,grid)+t(893,y+7,a,c,21,600,'middle'),.48);
-    });
-    if(!still&&j>=4){
-      s+=line(36,365,1004,365)+g(4,t(38,404,'账号和仓库允许时',amber,20,600)+m(278,404,'GitHub',white,20)+arrow(391,397,463,mid)+m(504,404,'Agents',white,20)+arrow(622,397,694,mid)+t(737,404,'选择 Codex 或 Claude',white,20));
-    } else s+=line(36,365,1004,365)+g(3,t(38,404,'以 OpenCode 为例',mint,20,600)+m(287,404,'/connect',white,20)+arrow(427,397,486,mid)+m(526,404,'GitHub Copilot',white,20)+arrow(745,397,805,mid)+t(839,405,'浏览器授权',white,20),.32);
+    s+=line(32,363,1008,363)+t(35,402,'第 3 镜',mint,21,600)+m(156,402,'00:10 – 00:15',white,19)+arrow(346,395,413,mid)+t(445,402,'只改字幕位置',white,20)+arrow(613,395,678,mid)+t(713,402,'看清 3 毫米的标线了吗？',amber,21,600);
   }
   if(id===6){
     s+=t(36,52,'允许它执行这一步吗？',white,24,600)+t(1005,52,'权限示例　/　清理电脑',mid,19,500,'end')+line(36,79,1004,79);

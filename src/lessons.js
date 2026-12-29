@@ -80,15 +80,15 @@ const lessons=[
  links:[['播放 5 秒样片','cases/planning/sample.mp4'],['看两小时计划','cases/planning/README.html'],['读通用 Skill','cases/planning/skill.html'],['下载 Skill','cases/planning/assess-and-plan.zip']]
 },
 {
- group:1,label:'Agent 比较',title:'Agent 比较 · 查同一篇论文，用哪个？',time:2,
- lead:'DSH、Pi、OpenCode 都能帮我查资料。先看平时在哪儿干活，再看能不能接上我已有的 Copilot。',
- figure:'从自己的用法出发，比较五种助手和各自的 Copilot 接入方式',qa:[
- ['DSH 和 Pi 怎么选？','想把插件组合成工作台，试试 DSH。平时就在终端里写代码，想自己加个命令，试试 Pi。'],
- ['换了助手，还能用 Copilot 吗？','能。Pi 和 OpenCode 可以通过 Copilot API 使用模型。DSH 有社区插件可选。'],
- ['Codex 和 Claude 在哪儿选？','在 GitHub 仓库的 Agents 页选助手，交给它一个任务。先看账号和组织有没有开通。']],
- task:'我已有 GitHub Copilot，想在终端里查论文笔记。请对照 Pi 和 OpenCode 的官方文档，说明怎么选用 Copilot、怎样检验接入成功。列出出处，不要读我的登录信息。',
- note:'同一份笔记，换个助手怎么查？我常在终端工作，就看 Pi。如果想把几种功能拼到一个工作台里，就看 DeepSeek Harness，简称 DSH。再打开“比较表”和“接入方法”。OpenCode 可以选 GitHub Copilot。DSH 这条路用的是社区插件。还有另一种选法。在 GitHub 上，可以直接把任务派给 Codex 或 Claude。前者选的是模型来源，后者选的是谁来做。',
- links:[['看比较表和出处','cases/agents/README.html'],['OpenCode 接入说明','https://github.blog/changelog/2026-01-16-github-copilot-now-supports-opencode/']]
+ group:1,label:'Agent 比较',title:'Agent 比较 · 做这段视频，选哪一个？',time:2,
+ lead:'接着做刚才的 Remotion 动画。瓶口这 5 秒，字幕放右侧还是底部？我想看两版，选一版能看清 3 毫米标线的。',
+ figure:'同一段青釉瓶动画，选哪个助手，取决于我想省下哪一步',qa:[
+ ['今晚就要交，为什么选 Codex？','这台电脑已经能跑项目。它能直接改代码、导出两版。我看过了，底部版露出了尺寸标记。'],
+ ['换个项目还会这样选吗？','刚接手，我想先看计划。每周都要做，就值得把导出命令或检查步骤留下来。'],
+ ['换了助手还能用 Copilot 吗？','Pi 和 OpenCode 可以通过 Copilot API 使用模型。DSH 有社区插件。点“接入方法”看区别。']],
+ task:'在这个 Remotion 项目里，只导出青釉瓶第 3 镜的 5 秒。字幕一版靠右，一版放底部。其余画面、配音和时长都保持一致，另存两份给我对照，保留原片。',
+ note:'还记得刚才那五秒吗？字幕一出来，三毫米的标线还看得清吗？今晚就要交，我会选 Codex，直接改代码、出两版。刚接手别人的项目，我想先看改动范围，就选 OpenCode。每次都在终端敲一长串命令，我会用 Pi 加个短命令。自己搭素材和预览工作台，就用 DSH 配插件。要做一整套课，我会把检查要求写进 Claude Code 的项目说明。现在点“对照两版字幕”，停在第十四秒。右侧版挡住了数字，我选底部版。',
+ links:[['对照两版字幕','cases/agents/compare.html'],['看选型理由和接入说明','cases/agents/README.html'],['回看两小时计划','cases/planning/README.html']]
 },
 {
  group:1,label:'安全与操作权限',title:'弹出“允许执行”，能点吗？',time:4,

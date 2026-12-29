@@ -42,9 +42,11 @@ def main():
             assert (ROOT / "video/public" / shot["file"]).exists()
     assert chapters[-1]["n"] == 900
     assert [s["start"] for s in chapters[-1]["shots"]] == list(range(0,900,150))
-    for num, ch in enumerate(chapters+[{"n":count}], 1):
+    samples = [{"id": "caption-"+side, "n": 150} for side in ("A", "B")]
+    for ch in chapters + [{"n": count}] + samples:
         stem = ch.get("id", "course")
-        file = ROOT / "media" / f"{stem}.mp4"
+        folder = "cases/agents" if stem.startswith("caption-") else "media"
+        file = ROOT / folder / f"{stem}.mp4"
         info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-of", "json", "-show_streams", str(file)]))
         v, = [s for s in info["streams"] if s["codec_type"]=="video"]
         a, = [s for s in info["streams"] if s["codec_type"]=="audio"]

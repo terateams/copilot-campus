@@ -9,7 +9,7 @@
 | [电脑快满了，我该先查什么？](cutmac/README.md) | [四条模拟记录](cutmac/inventory.json) |
 | [换个对话，怎么让 Copilot 接着上次做？](knowledge/README.md) | [上次查到哪一步](cutmac/decision.md) |
 | [做 30 秒的 Remotion 动画，先试哪一镜？](planning/README.md) | [评估与策划 Skill](../.github/skills/assess-and-plan/SKILL.md) · [看 5 秒样片](planning/sample.mp4) · [两小时的安排](../media/05A.mp4) |
-| [常用 Agent 怎么选，怎样用上 Copilot？](agents/README.md) | [看选型图和比较表](../index.html#05B) · [40 秒视频](../media/05B.mp4) |
+| [用哪个 Agent 做这支 Remotion 短片？](agents/README.md) | [看选型图和比较表](../index.html#05B) · [对照两版字幕](agents/compare.html) · [49 秒讲解](../media/05B.mp4) |
 | [第一次跑 Python 作业，怎么知道环境配好了？](environment/README.md) | [看 Copilot 在终端里做了什么](../media/07.mp4) |
 | [魔方用上新技术，旧电脑还能玩吗？](github/README.md) | [GitHub 搜索结果](github/search.txt) · [我们为什么保留原版魔方](knowledge/decision.md) |
 | [怎么写出一个能转、能打乱、能复原的魔方？](cube/README.md) | [离线玩一局](cube/index.html) |

@@ -6,9 +6,9 @@ details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../src/terms.css?v=6"><script defer src="../src/terms-data.js?v=6"></script><script defer src="../src/terms.js?v=6"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>怎么把建模过程讲成一段 30 秒的短片？</h1>
+</style><link rel="stylesheet" href="../src/terms.css?v=7"><script defer src="../src/terms-data.js?v=7"></script><script defer src="../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>怎么把建模过程讲成一段 30 秒的短片？</h1>
 <p><a href="../media/01.mp4">开场清理电脑</a> · <a href="../media/11.mp4">引用论文</a> · <a href="../media/10.mp4">青釉瓶</a> · <a href="../media/course.mp4">全课回放</a> · <a href="../media/course.srt">下载字幕</a> · <a href="script.txt">读口播稿</a> · <a href="../media/12.mp4">石家河 4K</a></p>
-<p>这门课有 15 段短片，每段约 24 到 40 秒，连起来是 7 分 22 秒。用的是 Qwen3-TTS 的「口播男声」，<strong>100% 原速</strong>，带中文字幕。课堂上可以讲到哪儿放到哪儿。</p>
+<p>这门课有 15 段短片，每段约 24 到 49 秒，连起来是 7 分 32 秒。用的是 Qwen3-TTS 的「口播男声」，<strong>100% 原速</strong>，带中文字幕。课堂上可以讲到哪儿放到哪儿。</p>
 <h2>我怎么安排这六个镜头</h2>
 <p>第一步，想好哪个地方最难懂。我可以说“给瓶壁加 3 毫米厚度”，可从侧面看，瓶子几乎没变。所以我把第三个镜头放到瓶口上方。现在能看见两道圆圈，它们之间的距离就是瓶壁的厚度。</p>
 <p>第二步，分好时间。先画半边轮廓，再让它转一圈。接着看瓶壁、磨圆瓶口、上釉，最后转动瓶子看反光。每一步留五秒，加起来正好半分钟。</p>
@@ -17,6 +17,12 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <p>帮我用 Remotion 做一段 30 秒的建模视频。每秒 30 帧，每个镜头五秒。讲到“瓶壁”时，把镜头切到瓶口上方，再显示厚度。旁白按正常速度放，字幕别挡住尺寸线。</p>
 </blockquote>
 <p>在 <a href="../cases/modeling/README.html">Blender 工程</a>里做出瓶子的形状，用 Three.js 按实际模型数据画出变化。最后由 Remotion 把画面、标注、口播和字幕放到同一条时间线上。</p>
+<h2>第 3 镜的两版字幕是怎么做的？</h2>
+<p><a href="../cases/agents/compare.html">同步对照两版字幕</a>。在 <a href="src/CaptionTest.tsx">CaptionTest.tsx</a> 里，两版共用青釉瓶的第 300 到 449 帧和同一段口播。只改变字幕框的位置。停在成片第 14 秒，右侧版挡住了数字，底部版可以看到 3.0 mm。原来的第 10 节成片保持不变。</p>
+<p>安装工程依赖后，在 <code>video</code> 目录运行以下命令即可重新导出这两段样片。</p>
+<pre><code class="language-sh">npx remotion render src/index.tsx CaptionA ../cases/agents/caption-A.mp4 --crf=17 --audio-bitrate=160k --overwrite
+npx remotion render src/index.tsx CaptionB ../cases/agents/caption-B.mp4 --crf=17 --audio-bitrate=160k --overwrite
+</code></pre>
 <h2>课后想改一句话</h2>
 <ol>
 <li>在 <a href="script.txt">script.txt</a> 找到这一句。每段之间空一行，每行对应 public/voice 里的一个 MP3。比如第十章第三句用 10-3.mp3。Copilot 简介用 01A，评估与策划用 05A，Agent 比较用 05B。</li>
