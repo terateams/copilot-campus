@@ -1,72 +1,75 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>青釉瓶的旋转成形</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一条线怎么变成一只青釉瓶？</title><style>
 *{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
-img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>青釉瓶的旋转成形</h1>
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>一条线怎么变成一只青釉瓶？</h1>
 <p><a href="../../media/10.mp4">播放 30 秒短片</a> · <a href="celadon.blend">下载 Blender 工程</a> · <a href="vase.py">查看建模脚本</a></p>
-<p><strong>一条线绕轴一周，为什么还做不出能装水的瓶子？</strong> 旋转生成的是曲面。俯视瓶口，才能看出外壁和内壁之间有没有厚度。</p>
-<p><img alt="从半边轮廓到青瓷瓶的六个镜头" src="shots.jpg" /></p>
-<h2>课堂演示</h2>
-<p>在 Blender 5.2 打开 <code>celadon.blend</code>，选中瓶身。按顺序关闭右侧修改器的显示器图标，从最下面的 Bevel 开始。按 Tab 进入编辑模式查看轮廓线，再按 Tab 返回，从上到下逐项开启。</p>
+<p>要给同学讲「旋转成形」，可以把动画停在第 10 秒。正面看，瓶子已经成形了。<strong>从瓶口往下看，瓶壁有多厚？</strong></p>
+<p>这时还没有厚度。刚才画的是半边轮廓，绕中轴转一圈，得到的只有一层表面。接着往里加厚 3 毫米，瓶口两边各占 3 毫米，外径 60 毫米，里面的开口就只剩约 54 毫米了。</p>
+<p><img alt="从半边轮廓到青釉瓶的六个镜头" src="shots.jpg" /></p>
+<h2>把一个难讲的地方拍清楚</h2>
+<p>这段视频每 5 秒只讲一个变化。最值得换角度拍的地方是瓶口，正面再多看一遍也看不出厚度。</p>
 <div><table>
 <thead>
 <tr>
 <th>时间</th>
-<th>画面</th>
 <th>看哪里</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>00–05 秒</td>
-<td>从瓶底画到瓶口</td>
-<td>只画轴线右侧的轮廓，起点落在轴线上</td>
+<td>沿瓶底、瓶腹、瓶颈画到瓶口，只画右半边。</td>
 </tr>
 <tr>
 <td>05–10 秒</td>
-<td>Screw 绕 Z 轴旋转 360°</td>
-<td>底部收在中心，顶部保留开口</td>
+<td>轮廓绕轴转一圈，瓶底合上，瓶口留空。</td>
 </tr>
 <tr>
 <td>10–15 秒</td>
-<td>Solidify 向内加厚 3 mm</td>
-<td>外径保持 60 mm，内径约 54 mm</td>
+<td>从上往下看，瓶口多了一圈内壁。</td>
 </tr>
 <tr>
 <td>15–20 秒</td>
-<td>Bevel 给瓶口倒角</td>
-<td>放大截面，观察两侧尖角怎样过渡成圆弧</td>
+<td>放大瓶口，原来的尖角磨成了圆边。</td>
 </tr>
 <tr>
 <td>20–25 秒</td>
-<td>施青釉，加入长条柔光</td>
-<td>反光带能显示瓶肩的曲率变化</td>
+<td>加上青釉和灯光，顺着反光看瓶肩的弧度。</td>
 </tr>
 <tr>
 <td>25–30 秒</td>
-<td>环绕观察</td>
-<td>瓶身轮廓与高光是否连续</td>
+<td>绕瓶一周，检查轮廓和反光有没有突然折断。</td>
 </tr>
 </tbody>
 </table></div>
-<h2>给 Copilot 的任务</h2>
+<h2>让 Copilot 改一处</h2>
 <blockquote>
-<p>读一下 vase.py。保持瓶口和底座不变，把瓶腹最大直径从 146 毫米改成 160 毫米。先指出哪些贝塞尔控制点需要一起改，再生成新工程，用正视图和俯视图核对尺寸。</p>
+<p>读一下 vase.py。把瓶身最宽的地方从 146 毫米改到 160 毫米。瓶口和底座都保持原样。先告诉我要改哪几处，在副本里做，再给我看正面和俯视图。</p>
 </blockquote>
-<p>验收时要求两份证据。先看脚本差异，瓶腹两段曲线的连接点和相邻控制点应一起移动。再用 Blender 测量成品，最大直径应为 160 mm，开口内径仍约 54 mm。只看漂亮的渲染图，无法确定尺寸。</p>
-<h2>可选复现</h2>
-<p>把本目录复制到练习文件夹，在副本里运行以下命令。需要把 Blender 5.2 的可执行程序加入 PATH。第一条会重建并覆盖当前文件夹的 <code>celadon.blend</code> 和 <code>sections.json</code>，第二条重新打开工程，输出最大直径并检查网格是否闭合，第三条用 Cycles 渲染一张静帧。</p>
+<p>正面量瓶腹，应为 160 毫米。俯视量瓶口，内径仍约 54 毫米。如果连瓶口都变大了，很可能是整个模型都被放大了。</p>
+<details>
+<summary>课后动手 · 在 Blender 里拆开看，再重做动画</summary>
+<p>用 Blender 5.2 打开 <code>celadon.blend</code>，选中瓶身。右侧有三道可开关的加工步骤，Blender 把它们叫作「修改器」。从下往上点显示器图标逐个关闭，按 Tab 进入编辑模式就能看到最初的轮廓线。再按 Tab 返回，从上往下逐个打开。</p>
+<ul>
+<li><strong>Screw</strong> 让轮廓绕竖直的 Z 轴旋转 360°。</li>
+<li><strong>Solidify</strong> 向内加厚 3 毫米。</li>
+<li><strong>Bevel</strong> 把瓶口尖角修圆，也叫倒角。</li>
+</ul>
+<p>检查 Copilot 改过的脚本时，找 <code>PROFILE</code> 里两段曲线相接的地方。瓶腹的半径应从 73 改为 80 毫米。相邻的贝塞尔控制点决定曲线怎么弯，也要一起调整，才能让两段曲线接得平滑。</p>
+<p><strong>先把整个目录复制到练习文件夹。</strong> 在副本中运行以下命令，确保终端能找到 Blender 5.2 的 <code>blender</code> 命令。第一条会覆盖当前目录的 <code>celadon.blend</code> 和 <code>sections.json</code>。第二条重开工程，报告最大直径并检查网格是否闭合。第三条用 Cycles 渲染一张静帧。</p>
 <pre><code class="language-sh">blender --background --factory-startup --python-exit-code 1 --python vase.py
 blender --background celadon.blend --python-exit-code 1 --python inspect_model.py
 blender --background celadon.blend -o //vase -F PNG -f 1
 </code></pre>
-<p>要重录镜头，请准备 Node.js 22 或更新版本、Google Chrome 和支持 libx264 的 FFmpeg。原始截面数据已附在目录中，可以直接运行。</p>
+<p>只想重做动画时，可以直接使用附带的截面数据。准备 Node.js 22 或更新版本、Google Chrome 和支持 libx264 的 FFmpeg，在练习文件夹运行以下命令。</p>
 <pre><code class="language-sh">cd film
 npm install
 npm run render
 </code></pre>
-<p><code>vase.py</code> 从 Blender 修改器计算后的网格提取截面。<code>film/studio.mjs</code> 用 Three.js 还原旋转体、演示参数变化，并绘制标注和釉面反射。<code>film/capture.mjs</code> 把 900 帧按 30 fps 编成无声 <code>model.mp4</code>。课堂版另用 Remotion 加入口播和字幕。实时材质与 Blender 的 Cycles 静帧会有光照差异。</p></article></html>
+<p><code>vase.py</code> 从 Blender 模型提取截面。<code>film/studio.mjs</code> 用 Three.js 把截面转成瓶子，画出尺寸标注和釉面反光。<code>film/capture.mjs</code> 把 900 帧按每秒 30 帧编成无声的 <code>model.mp4</code>。课堂版再用 Remotion 加入口播和字幕。两套软件处理光照的方式不同，动画与 Blender 静帧的反光会有差别。</p>
+</details></article></html>

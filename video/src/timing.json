@@ -1,618 +1,623 @@
 [
   {
-    "n": 644,
+    "n": 742,
     "start": 0,
     "shots": [
       {
         "start": 0,
-        "n": 137,
+        "n": 168,
         "offset": 12,
         "file": "voice/01-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 75,
-            "text": "用过聊天工具，再打开一个项目"
+            "toFrame": 74,
+            "text": "我给这个魔方做了个检查"
           },
           {
-            "fromFrame": 75,
-            "toFrame": 136,
-            "text": "你会发现一个关键的区别"
+            "fromFrame": 74,
+            "toFrame": 167,
+            "text": "右面转四次，应该回到原位，对吧？"
           }
         ]
       },
       {
-        "start": 137,
-        "n": 157,
+        "start": 168,
+        "n": 181,
         "offset": 12,
         "file": "voice/01-2.mp3",
         "subs": [
           {
-            "fromFrame": 149,
-            "toFrame": 213,
-            "text": "在编辑器里，初次接触一段代码"
+            "fromFrame": 180,
+            "toFrame": 267,
+            "text": "后来我故意把转动的那段代码关了"
           },
           {
-            "fromFrame": 213,
-            "toFrame": 293,
-            "text": "可以先请它解释数据是怎么流动的"
+            "fromFrame": 267,
+            "toFrame": 348,
+            "text": "再跑一次，居然还显示通过"
           }
         ]
       },
       {
-        "start": 294,
-        "n": 175,
+        "start": 349,
+        "n": 163,
         "offset": 12,
         "file": "voice/01-3.mp3",
         "subs": [
           {
-            "fromFrame": 306,
-            "toFrame": 367,
-            "text": "当你让智能体修复一个问题"
+            "fromFrame": 361,
+            "toFrame": 440,
+            "text": "你想啊，魔方压根儿没动过"
           },
           {
-            "fromFrame": 367,
-            "toFrame": 468,
-            "text": "它还可以修改文件，调用终端，运行测试"
+            "fromFrame": 440,
+            "toFrame": 511,
+            "text": "最后可不就在原位吗？"
           }
         ]
       },
       {
-        "start": 469,
-        "n": 175,
+        "start": 512,
+        "n": 230,
         "offset": 12,
         "file": "voice/01-4.mp3",
         "subs": [
           {
-            "fromFrame": 481,
-            "toFrame": 545,
-            "text": "我的习惯是先看它准备动哪里"
+            "fromFrame": 524,
+            "toFrame": 630,
+            "text": "这时候我会请编程助手帮个忙。先帮我查查"
           },
           {
-            "fromFrame": 545,
-            "toFrame": 643,
-            "text": "做完以后，逐行看改动，再看测试的证据"
+            "fromFrame": 630,
+            "toFrame": 741,
+            "text": "第一次按下去，右上角那一块到底动没动？"
           }
         ]
       }
     ]
   },
   {
-    "n": 620,
-    "start": 644,
+    "n": 717,
+    "start": 742,
     "shots": [
       {
         "start": 0,
-        "n": 157,
+        "n": 145,
         "offset": 12,
         "file": "voice/02-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 69,
-            "text": "先登录自己的 GitHub 账号"
-          },
-          {
-            "fromFrame": 69,
-            "toFrame": 105,
-            "text": "刚开始可以用免费方案"
-          },
-          {
-            "fromFrame": 105,
-            "toFrame": 156,
-            "text": "学生还可以申请教育权益"
+            "toFrame": 144,
+            "text": "第一次用，看到三个下载按钮，先别急着全装"
           }
         ]
       },
       {
-        "start": 157,
-        "n": 126,
+        "start": 145,
+        "n": 202,
         "offset": 12,
         "file": "voice/02-2.mp3",
         "subs": [
           {
-            "fromFrame": 169,
-            "toFrame": 195,
-            "text": "写代码的时候"
+            "fromFrame": 157,
+            "toFrame": 256,
+            "text": "要是你已经在用编辑器写代码，登录账号"
           },
           {
-            "fromFrame": 195,
-            "toFrame": 282,
-            "text": "我通常在编辑器里选中一段函数，直接问它"
+            "fromFrame": 256,
+            "toFrame": 346,
+            "text": "选中看不懂的几行，直接问就行"
           }
         ]
       },
       {
-        "start": 283,
-        "n": 147,
+        "start": 347,
+        "n": 217,
         "offset": 12,
         "file": "voice/02-3.mp3",
         "subs": [
           {
-            "fromFrame": 295,
-            "toFrame": 364,
-            "text": "如果手上有几个项目，可以用桌面应用"
+            "fromFrame": 359,
+            "toFrame": 474,
+            "text": "不常写代码也没关系。用桌面版打开课程文件夹"
           },
           {
-            "fromFrame": 364,
-            "toFrame": 429,
-            "text": "把不同的任务分到不同的会话"
+            "fromFrame": 474,
+            "toFrame": 563,
+            "text": "让它告诉你，魔方游戏放在哪儿"
           }
         ]
       },
       {
-        "start": 430,
-        "n": 190,
+        "start": 564,
+        "n": 153,
         "offset": 12,
         "file": "voice/02-4.mp3",
         "subs": [
           {
-            "fromFrame": 442,
-            "toFrame": 492,
-            "text": "平时就在终端工作的同学"
+            "fromFrame": 576,
+            "toFrame": 606,
+            "text": "至于命令行"
           },
           {
-            "fromFrame": 492,
-            "toFrame": 554,
-            "text": "可以在项目目录启动命令行助手"
-          },
-          {
-            "fromFrame": 554,
-            "toFrame": 619,
-            "text": "三个入口，挑一个用熟就好"
+            "fromFrame": 606,
+            "toFrame": 716,
+            "text": "等你需要让它帮忙跑程序的时候，我们再看"
           }
         ]
       }
     ]
   },
   {
-    "n": 616,
-    "start": 1264,
+    "n": 701,
+    "start": 1459,
     "shots": [
       {
         "start": 0,
-        "n": 93,
+        "n": 113,
         "offset": 12,
         "file": "voice/03-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 92,
+            "toFrame": 112,
             "text": "我常说，大模型是经验的收割机"
           }
         ]
       },
       {
-        "start": 93,
-        "n": 168,
+        "start": 113,
+        "n": 211,
         "offset": 12,
         "file": "voice/03-2.mp3",
         "subs": [
           {
-            "fromFrame": 105,
-            "toFrame": 160,
-            "text": "辛苦调出来的一大段提示词"
+            "fromFrame": 125,
+            "toFrame": 235,
+            "text": "今天你琢磨了一晚上，写了好长一段提示词"
           },
           {
-            "fromFrame": 160,
-            "toFrame": 260,
-            "text": "可能过不了一个月，效果就赶不上一句大白话"
+            "fromFrame": 235,
+            "toFrame": 323,
+            "text": "说不定下个月，一句话就够了"
           }
         ]
       },
       {
-        "start": 261,
-        "n": 192,
+        "start": 324,
+        "n": 210,
         "offset": 12,
         "file": "voice/03-3.mp3",
         "subs": [
           {
-            "fromFrame": 273,
-            "toFrame": 359,
-            "text": "要让它修魔方游戏，我只说，右面转四次"
+            "fromFrame": 336,
+            "toFrame": 419,
+            "text": "就拿刚才的魔方来说。我按了一下"
           },
           {
-            "fromFrame": 359,
-            "toFrame": 452,
-            "text": "应该回到原样。请找出哪一块没有归位"
+            "fromFrame": 419,
+            "toFrame": 533,
+            "text": "右上角那块没动。帮我看看，哪儿出了问题？"
           }
         ]
       },
       {
-        "start": 453,
-        "n": 163,
+        "start": 534,
+        "n": 167,
         "offset": 12,
         "file": "voice/03-4.mp3",
         "subs": [
           {
-            "fromFrame": 465,
-            "toFrame": 528,
-            "text": "模型会换，能复现问题的那四步"
+            "fromFrame": 546,
+            "toFrame": 623,
+            "text": "这句话好用，靠的是你告诉了它"
           },
           {
-            "fromFrame": 528,
-            "toFrame": 615,
-            "text": "以及你判断对错的标准，值得一直保留"
+            "fromFrame": 623,
+            "toFrame": 700,
+            "text": "你按了什么，又看到了什么"
           }
         ]
       }
     ]
   },
   {
-    "n": 621,
-    "start": 1880,
+    "n": 721,
+    "start": 2160,
     "shots": [
       {
         "start": 0,
-        "n": 128,
+        "n": 166,
         "offset": 12,
         "file": "voice/04-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 62,
-            "text": "对我来说，最好的知识库"
+            "toFrame": 92,
+            "text": "小组作业做到一半，换个对话"
           },
           {
-            "fromFrame": 62,
-            "toFrame": 127,
-            "text": "就是一个放在本地的文件夹"
+            "fromFrame": 92,
+            "toFrame": 165,
+            "text": "难道又得从头介绍一遍？"
           }
         ]
       },
       {
-        "start": 128,
-        "n": 158,
+        "start": 166,
+        "n": 172,
         "offset": 12,
         "file": "voice/04-2.mp3",
         "subs": [
           {
-            "fromFrame": 140,
-            "toFrame": 203,
-            "text": "把项目从 GitHub 克隆下来"
+            "fromFrame": 178,
+            "toFrame": 213,
+            "text": "我的办法很简单"
           },
           {
-            "fromFrame": 203,
-            "toFrame": 285,
-            "text": "打开文件夹，先看说明，再看案例和测试"
+            "fromFrame": 213,
+            "toFrame": 291,
+            "text": "把项目从 GitHub 拉到电脑上"
+          },
+          {
+            "fromFrame": 291,
+            "toFrame": 337,
+            "text": "打开这个文件夹"
           }
         ]
       },
       {
-        "start": 286,
-        "n": 186,
+        "start": 338,
+        "n": 208,
         "offset": 12,
         "file": "voice/04-3.mp3",
         "subs": [
           {
-            "fromFrame": 298,
-            "toFrame": 372,
-            "text": "我会把为什么这样做，写进决策记录"
+            "fromFrame": 350,
+            "toFrame": 427,
+            "text": "比如上回试了两种画魔方的办法"
           },
           {
-            "fromFrame": 372,
-            "toFrame": 471,
-            "text": "以后改了主意，也能从提交历史里找到原因"
+            "fromFrame": 427,
+            "toFrame": 545,
+            "text": "我就写上一句，两种都能转，哪种更快还没测"
           }
         ]
       },
       {
-        "start": 472,
-        "n": 149,
+        "start": 546,
+        "n": 175,
         "offset": 12,
         "file": "voice/04-4.mp3",
         "subs": [
           {
-            "fromFrame": 484,
-            "toFrame": 543,
-            "text": "下次换个模型，打开同一个目录"
+            "fromFrame": 558,
+            "toFrame": 620,
+            "text": "下次接着做，我只要说"
           },
           {
-            "fromFrame": 543,
-            "toFrame": 620,
-            "text": "新的助手也能顺着文件把工作接下去"
+            "fromFrame": 620,
+            "toFrame": 720,
+            "text": "先看看上回的记录，还有什么没测？"
           }
         ]
       }
     ]
   },
   {
-    "n": 624,
-    "start": 2501,
+    "n": 886,
+    "start": 2881,
     "shots": [
       {
         "start": 0,
-        "n": 102,
+        "n": 220,
         "offset": 12,
         "file": "voice/05-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 101,
-            "text": "有一套查论文的办法，每次都要从头交代吗？"
+            "toFrame": 98,
+            "text": "我每次查论文，都得交代三件事"
+          },
+          {
+            "fromFrame": 98,
+            "toFrame": 219,
+            "text": "找原文，找不同的说法，再把数字算一遍"
           }
         ]
       },
       {
-        "start": 102,
-        "n": 182,
+        "start": 220,
+        "n": 184,
         "offset": 12,
         "file": "voice/05-2.mp3",
         "subs": [
           {
-            "fromFrame": 114,
-            "toFrame": 206,
-            "text": "把它写成一个技能文件。开头说明什么时候用"
+            "fromFrame": 232,
+            "toFrame": 296,
+            "text": "每回都说一遍，挺麻烦的"
           },
           {
-            "fromFrame": 206,
-            "toFrame": 283,
-            "text": "正文写清先查原文，再复算数字"
+            "fromFrame": 296,
+            "toFrame": 403,
+            "text": "我就把这三步写下来，下次让它照着做"
           }
         ]
       },
       {
-        "start": 284,
-        "n": 159,
+        "start": 404,
+        "n": 225,
         "offset": 12,
         "file": "voice/05-3.mp3",
         "subs": [
           {
-            "fromFrame": 296,
-            "toFrame": 365,
-            "text": "如果还需要查询资料，就接入一个工具"
+            "fromFrame": 416,
+            "toFrame": 491,
+            "text": "可我整理的两篇论文放在哪儿呢？"
           },
           {
-            "fromFrame": 365,
-            "toFrame": 442,
-            "text": "这里的服务只允许按编号读取证据卡"
+            "fromFrame": 491,
+            "toFrame": 547,
+            "text": "我又给它接了个小工具"
+          },
+          {
+            "fromFrame": 547,
+            "toFrame": 628,
+            "text": "输入论文编号，就能查到笔记"
           }
         ]
       },
       {
-        "start": 443,
-        "n": 181,
+        "start": 629,
+        "n": 257,
         "offset": 12,
         "file": "voice/05-4.mp3",
         "subs": [
           {
-            "fromFrame": 455,
-            "toFrame": 533,
-            "text": "技能负责研究步骤，工具提供数据"
+            "fromFrame": 641,
+            "toFrame": 760,
+            "text": "现在试一句，帮我查查，作者说的百分之十九"
           },
           {
-            "fromFrame": 533,
-            "toFrame": 623,
-            "text": "两者分开，哪一步出了错就很好查"
+            "fromFrame": 760,
+            "toFrame": 885,
+            "text": "在哪一页？拿到页码，我再打开原文看一眼"
           }
         ]
       }
     ]
   },
   {
-    "n": 625,
-    "start": 3125,
+    "n": 727,
+    "start": 3767,
     "shots": [
       {
         "start": 0,
-        "n": 95,
+        "n": 186,
         "offset": 12,
         "file": "voice/06-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 94,
-            "text": "电脑快满了，我给自己做了一个清理工具"
+            "toFrame": 85,
+            "text": "电脑快满了。我做了个小工具"
+          },
+          {
+            "fromFrame": 85,
+            "toFrame": 185,
+            "text": "帮我看清楚，到底什么东西占了空间"
           }
         ]
       },
       {
-        "start": 95,
-        "n": 178,
+        "start": 186,
+        "n": 177,
         "offset": 12,
         "file": "voice/06-2.mp3",
         "subs": [
           {
-            "fromFrame": 107,
-            "toFrame": 193,
-            "text": "以缓存为例。先给助手一份脱敏的占用摘要"
+            "fromFrame": 198,
+            "toFrame": 256,
+            "text": "我先给助手看一张清单"
           },
           {
-            "fromFrame": 193,
-            "toFrame": 272,
-            "text": "请它把九十天以上的旧缓存列出来"
+            "fromFrame": 256,
+            "toFrame": 362,
+            "text": "只有文件类型、大小，还有放了多少天"
           }
         ]
       },
       {
-        "start": 273,
-        "n": 195,
+        "start": 363,
+        "n": 199,
         "offset": 12,
         "file": "voice/06-3.mp3",
         "subs": [
           {
-            "fromFrame": 285,
-            "toFrame": 368,
-            "text": "聊天记录和配置文件保留。清单交给人审阅"
+            "fromFrame": 375,
+            "toFrame": 458,
+            "text": "再看这条聊天记录，已经两百多天了"
           },
           {
-            "fromFrame": 368,
-            "toFrame": 467,
-            "text": "真正执行前，程序还要再检查文件有没有变化"
+            "fromFrame": 458,
+            "toFrame": 561,
+            "text": "万一里面有老师给的修改意见呢？得留着"
           }
         ]
       },
       {
-        "start": 468,
-        "n": 157,
+        "start": 562,
+        "n": 165,
         "offset": 12,
         "file": "voice/06-4.mp3",
         "subs": [
           {
-            "fromFrame": 480,
-            "toFrame": 562,
-            "text": "确认后才移到废纸篓。大文件只是值得看"
+            "fromFrame": 574,
+            "toFrame": 652,
+            "text": "最后只挑出一份旧缓存。看清楚"
           },
           {
-            "fromFrame": 562,
-            "toFrame": 624,
-            "text": "不能光凭大小决定删不删"
+            "fromFrame": 652,
+            "toFrame": 726,
+            "text": "这会儿还没删掉一个文件"
           }
         ]
       }
     ]
   },
   {
-    "n": 563,
-    "start": 3750,
+    "n": 745,
+    "start": 4494,
     "shots": [
       {
         "start": 0,
-        "n": 135,
+        "n": 189,
         "offset": 12,
         "file": "voice/07-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 79,
-            "text": "我把一个带测试文件的目录交给智能体"
+            "toFrame": 105,
+            "text": "同学发来一份代码，说在他电脑上能跑"
           },
           {
-            "fromFrame": 79,
-            "toFrame": 134,
-            "text": "请它搭好独立的开发环境"
+            "fromFrame": 105,
+            "toFrame": 188,
+            "text": "到了你这儿，第一步该干什么？"
           }
         ]
       },
       {
-        "start": 135,
-        "n": 118,
+        "start": 189,
+        "n": 126,
         "offset": 12,
         "file": "voice/07-2.mp3",
         "subs": [
           {
-            "fromFrame": 147,
-            "toFrame": 192,
-            "text": "先查本机的解释器版本"
+            "fromFrame": 201,
+            "toFrame": 232,
+            "text": "我让助手先查查"
           },
           {
-            "fromFrame": 192,
-            "toFrame": 252,
-            "text": "再在项目里创建虚拟环境"
+            "fromFrame": 232,
+            "toFrame": 314,
+            "text": "电脑上装了哪个版本的 Python"
           }
         ]
       },
       {
-        "start": 253,
-        "n": 148,
+        "start": 315,
+        "n": 192,
         "offset": 12,
         "file": "voice/07-3.mp3",
         "subs": [
           {
-            "fromFrame": 265,
-            "toFrame": 345,
-            "text": "注意最后这条命令。它用的是刚创建的环境"
+            "fromFrame": 327,
+            "toFrame": 414,
+            "text": "接着，给这个项目单独建个环境"
           },
           {
-            "fromFrame": 345,
-            "toFrame": 400,
-            "text": "直接运行项目里的测试"
+            "fromFrame": 414,
+            "toFrame": 506,
+            "text": "以后它要用的包，就装在这里"
           }
         ]
       },
       {
-        "start": 401,
-        "n": 162,
+        "start": 507,
+        "n": 238,
         "offset": 12,
         "file": "voice/07-4.mp3",
         "subs": [
           {
-            "fromFrame": 413,
-            "toFrame": 497,
-            "text": "看到测试通过，才知道这个环境能跑我们的代码"
+            "fromFrame": 519,
+            "toFrame": 612,
+            "text": "最后让它跑一次自带的测试。看这里"
           },
           {
-            "fromFrame": 497,
-            "toFrame": 562,
-            "text": "整个过程不需要改动系统配置"
+            "fromFrame": 612,
+            "toFrame": 744,
+            "text": "跑了一项，通过了。这个小程序在我这儿也能跑"
           }
         ]
       }
     ]
   },
   {
-    "n": 635,
-    "start": 4313,
+    "n": 838,
+    "start": 5239,
     "shots": [
       {
         "start": 0,
-        "n": 142,
+        "n": 190,
         "offset": 12,
         "file": "voice/08-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 75,
-            "text": "听说浏览器里也能跑新的图形技术"
+            "toFrame": 84,
+            "text": "有人说，换个新办法画魔方"
           },
           {
-            "fromFrame": 75,
-            "toFrame": 141,
-            "text": "怎么判断自己的项目能不能用？"
+            "fromFrame": 84,
+            "toFrame": 189,
+            "text": "游戏会更流畅。我要不要把代码改了？"
           }
         ]
       },
       {
-        "start": 142,
-        "n": 166,
+        "start": 190,
+        "n": 189,
         "offset": 12,
         "file": "voice/08-2.mp3",
         "subs": [
           {
-            "fromFrame": 154,
-            "toFrame": 219,
-            "text": "我会让助手搜开源项目的变更记录"
+            "fromFrame": 202,
+            "toFrame": 287,
+            "text": "我让助手去查，谁改过，改了哪里"
           },
           {
-            "fromFrame": 219,
-            "toFrame": 307,
-            "text": "沿着讨论找到合并的代码，再查发布版本"
+            "fromFrame": 287,
+            "toFrame": 378,
+            "text": "哪一版能用。它找到了两次改动"
           }
         ]
       },
       {
-        "start": 308,
-        "n": 163,
+        "start": 379,
+        "n": 246,
         "offset": 12,
         "file": "voice/08-3.mp3",
         "subs": [
           {
-            "fromFrame": 320,
-            "toFrame": 390,
-            "text": "接下来，拿自己的魔方做一个小实验"
+            "fromFrame": 391,
+            "toFrame": 491,
+            "text": "接下来，拿同一个魔方试。新办法能转"
           },
           {
-            "fromFrame": 390,
-            "toFrame": 470,
-            "text": "比较两种渲染方式，记录设备和结果"
+            "fromFrame": 491,
+            "toFrame": 624,
+            "text": "旧办法也能转。电脑不支持新的，还能换回旧的"
           }
         ]
       },
       {
-        "start": 471,
-        "n": 164,
+        "start": 625,
+        "n": 213,
         "offset": 12,
         "file": "voice/08-4.mp3",
         "subs": [
           {
-            "fromFrame": 483,
-            "toFrame": 553,
-            "text": "把发现写进项目议题，提交改动"
+            "fromFrame": 637,
+            "toFrame": 713,
+            "text": "可这就能说它更快吗？还不能"
           },
           {
-            "fromFrame": 553,
-            "toFrame": 634,
-            "text": "让自动测试和同伴审查一起把关"
+            "fromFrame": 713,
+            "toFrame": 837,
+            "text": "得在同一台电脑上，做同样的动作，多测几次"
           }
         ]
       }
@@ -620,23 +625,18 @@
   },
   {
     "n": 900,
-    "start": 4948,
+    "start": 6077,
     "shots": [
       {
         "start": 0,
         "n": 150,
-        "offset": 20,
+        "offset": 22,
         "file": "voice/09-1.mp3",
         "subs": [
           {
-            "fromFrame": 20,
-            "toFrame": 66,
-            "text": "做第一个三维小游戏"
-          },
-          {
-            "fromFrame": 66,
-            "toFrame": 141,
-            "text": "先把转动视角和转动魔方分开"
+            "fromFrame": 22,
+            "toFrame": 139,
+            "text": "先拖一下鼠标。我换了个角度，步数没变"
           }
         ]
       },
@@ -648,8 +648,8 @@
         "subs": [
           {
             "fromFrame": 173,
-            "toFrame": 257,
-            "text": "看右面和顶面，按相反的顺序转回来"
+            "toFrame": 282,
+            "text": "现在转右面，再转顶面。倒着转回来"
           }
         ]
       },
@@ -661,21 +661,21 @@
         "subs": [
           {
             "fromFrame": 323,
-            "toFrame": 420,
-            "text": "打乱的时候，每一步都记下转轴、层和方向"
+            "toFrame": 442,
+            "text": "我把它打乱。看下面，每一步都记下来了"
           }
         ]
       },
       {
         "start": 480,
         "n": 90,
-        "offset": 6,
+        "offset": 7,
         "file": "voice/09-4.mp3",
         "subs": [
           {
-            "fromFrame": 486,
+            "fromFrame": 487,
             "toFrame": 569,
-            "text": "撤销一步，就把最后一次转动反过来"
+            "text": "撤销一步，还剩十五步"
           }
         ]
       },
@@ -687,21 +687,21 @@
         "subs": [
           {
             "fromFrame": 593,
-            "toFrame": 673,
-            "text": "倒着走完剩下的记录，检查每个色块"
+            "toFrame": 711,
+            "text": "让它照着记录，从后往前，一步步转回去"
           }
         ]
       },
       {
         "start": 780,
         "n": 120,
-        "offset": 23,
+        "offset": 4,
         "file": "voice/09-6.mp3",
         "subs": [
           {
-            "fromFrame": 803,
-            "toFrame": 866,
-            "text": "这次复原靠的是历史记录"
+            "fromFrame": 784,
+            "toFrame": 899,
+            "text": "把记录拿走，它还会解吗？这一版不会"
           }
         ]
       }
@@ -709,7 +709,7 @@
   },
   {
     "n": 900,
-    "start": 5848,
+    "start": 6977,
     "shots": [
       {
         "start": 0,
@@ -719,8 +719,8 @@
         "subs": [
           {
             "fromFrame": 23,
-            "toFrame": 109,
-            "text": "先画出瓶身的一半轮廓，对齐中轴"
+            "toFrame": 107,
+            "text": "画一只瓶子，我只画右边这条线"
           }
         ]
       },
@@ -732,21 +732,21 @@
         "subs": [
           {
             "fromFrame": 173,
-            "toFrame": 254,
-            "text": "绕轴旋转一圈，轮廓就成了曲面"
+            "toFrame": 279,
+            "text": "让它转一圈。看，瓶身出来了"
           }
         ]
       },
       {
         "start": 300,
         "n": 150,
-        "offset": 23,
+        "offset": 15,
         "file": "voice/10-3.mp3",
         "subs": [
           {
-            "fromFrame": 323,
-            "toFrame": 411,
-            "text": "从瓶口往里看，给瓶壁加三毫米厚度"
+            "fromFrame": 315,
+            "toFrame": 446,
+            "text": "从上面看，瓶壁得有厚度。这里加三毫米"
           }
         ]
       },
@@ -758,8 +758,8 @@
         "subs": [
           {
             "fromFrame": 473,
-            "toFrame": 561,
-            "text": "放大瓶口，给锋利的边缘做个倒角"
+            "toFrame": 567,
+            "text": "瓶口太尖了，把这圈边磨圆一点"
           }
         ]
       },
@@ -771,8 +771,8 @@
         "subs": [
           {
             "fromFrame": 623,
-            "toFrame": 705,
-            "text": "加上青釉，用一条柔光观察反射"
+            "toFrame": 717,
+            "text": "加上青釉，看那条亮光落在哪儿"
           }
         ]
       },
@@ -784,91 +784,101 @@
         "subs": [
           {
             "fromFrame": 773,
-            "toFrame": 851,
-            "text": "转动成品，看高光过渡是否连贯"
+            "toFrame": 865,
+            "text": "转一转瓶子，亮光也跟着滑过去了"
           }
         ]
       }
     ]
   },
   {
-    "n": 777,
-    "start": 6748,
+    "n": 972,
+    "start": 7877,
     "shots": [
       {
         "start": 0,
-        "n": 157,
+        "n": 173,
         "offset": 12,
         "file": "voice/11-1.mp3",
         "subs": [
           {
             "fromFrame": 12,
-            "toFrame": 96,
-            "text": "同样研究编程助手，两篇论文的数字"
+            "toFrame": 73,
+            "text": "写论文时，我能不能说"
           },
           {
-            "fromFrame": 96,
-            "toFrame": 156,
-            "text": "看起来方向完全相反"
+            "fromFrame": 73,
+            "toFrame": 172,
+            "text": "用编程助手，写代码能省一半时间？"
           }
         ]
       },
       {
-        "start": 157,
-        "n": 206,
+        "start": 173,
+        "n": 305,
         "offset": 12,
         "file": "voice/11-2.mp3",
         "subs": [
           {
-            "fromFrame": 169,
-            "toFrame": 262,
-            "text": "第一篇让人完成同一道编程题。只看完成者"
+            "fromFrame": 185,
+            "toFrame": 294,
+            "text": "先看第一篇。做同一道题，只看做完的人"
           },
           {
-            "fromFrame": 262,
-            "toFrame": 362,
-            "text": "助手组的平均用时少了百分之五十五点八"
+            "fromFrame": 294,
+            "toFrame": 391,
+            "text": "用助手的那组，平均花了七十一分钟"
+          },
+          {
+            "fromFrame": 391,
+            "toFrame": 477,
+            "text": "另一组呢，一百六十一分钟"
           }
         ]
       },
       {
-        "start": 363,
-        "n": 204,
+        "start": 478,
+        "n": 248,
         "offset": 12,
         "file": "voice/11-3.mp3",
         "subs": [
           {
-            "fromFrame": 375,
-            "toFrame": 446,
-            "text": "另一篇让资深开发者维护熟悉的仓库"
+            "fromFrame": 490,
+            "toFrame": 583,
+            "text": "再看第二篇。老手改自己熟悉的项目"
           },
           {
-            "fromFrame": 446,
-            "toFrame": 496,
-            "text": "允许使用智能工具的任务"
+            "fromFrame": 583,
+            "toFrame": 627,
+            "text": "允许用这些工具"
           },
           {
-            "fromFrame": 496,
-            "toFrame": 566,
-            "text": "估计多花了百分之十九的时间"
+            "fromFrame": 627,
+            "toFrame": 725,
+            "text": "估计反而多花了百分之十九的时间"
           }
         ]
       },
       {
-        "start": 567,
-        "n": 210,
+        "start": 726,
+        "n": 246,
         "offset": 12,
         "file": "voice/11-4.mp3",
         "subs": [
           {
-            "fromFrame": 579,
-            "toFrame": 672,
-            "text": "把人群、任务、工具和计时方法逐项对齐"
+            "fromFrame": 738,
+            "toFrame": 830,
+            "text": "换了人，换了任务，连工具也不一样"
           },
           {
-            "fromFrame": 672,
-            "toFrame": 776,
-            "text": "才能写清楚，这两组数字各自说明了什么"
+            "fromFrame": 830,
+            "toFrame": 900,
+            "text": "所以我写进论文的第一句话"
+          },
+          {
+            "fromFrame": 900,
+            "toFrame": 971,
+            "text": "得先交代，谁在做什么"
           }
         ]
       }
@@ -876,7 +886,7 @@
   },
   {
     "n": 900,
-    "start": 7525,
+    "start": 8849,
     "shots": [
       {
         "start": 0,
@@ -886,8 +896,8 @@
         "subs": [
           {
             "fromFrame": 23,
-            "toFrame": 105,
-            "text": "石家河这个项目，从一张地形图开始"
+            "toFrame": 137,
+            "text": "我想在电脑上，建一座能走进去的石家河"
           }
         ]
       },
@@ -899,8 +909,8 @@
         "subs": [
           {
             "fromFrame": 173,
-            "toFrame": 256,
-            "text": "贴近稻田，检查地面和作物的高度"
+            "toFrame": 278,
+            "text": "飞低一点，就能看见稻田中间的小路"
           }
         ]
       },
@@ -912,8 +922,8 @@
         "subs": [
           {
             "fromFrame": 323,
-            "toFrame": 403,
-            "text": "来到馆前，用入口校对建筑的比例"
+            "toFrame": 423,
+            "text": "从门口往上看，才知道这座馆有多大"
           }
         ]
       },
@@ -925,8 +935,8 @@
         "subs": [
           {
             "fromFrame": 473,
-            "toFrame": 556,
-            "text": "沿着水岸，复查水面和地形的交界"
+            "toFrame": 573,
+            "text": "哪天我改了河岸，就从这里再拍一次"
           }
         ]
       },
@@ -938,21 +948,21 @@
         "subs": [
           {
             "fromFrame": 623,
-            "toFrame": 709,
-            "text": "走进街区，逐个补齐沿街的细节"
+            "toFrame": 718,
+            "text": "今天做一家店，慢慢就有了这条街"
           }
         ]
       },
       {
         "start": 750,
         "n": 150,
-        "offset": 23,
+        "offset": 18,
         "file": "voice/12-6.mp3",
         "subs": [
           {
-            "fromFrame": 773,
-            "toFrame": 857,
-            "text": "到了夜晚，这是我想象中的二零四六"
+            "fromFrame": 768,
+            "toFrame": 892,
+            "text": "天快黑了。这是我想象中的二零四六年"
           }
         ]
       }

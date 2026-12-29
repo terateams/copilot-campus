@@ -1,43 +1,74 @@
-# 写一个能核查论文的 Skill
+# “用 AI 写程序能省一半时间”，这句话能写进论文吗？
 
-“用 AI 写程序可以节省一半时间。”这句话能放进论文吗？
+你在写文献综述，搜到一篇论文说省了 **55.8%** 的时间，另一篇却说多花了 **19%**。该引用哪一篇？
 
-## 先让 Agent 追到原文
+两篇都能引用，关键是交代清楚谁在做什么。先打开[两篇论文的笔记](evidence.md)，看看两项实验各自让开发者做了什么。
 
-在仓库根目录打开 Copilot，给出一句要求。
+| 第一篇 | 第二篇 |
+| --- | --- |
+| 职业开发者做同一道编程题 | 资深开发者维护自己熟悉的开源项目 |
+| 用的是 GitHub Copilot | 主要用 Cursor 和 Claude |
+| 只比较做完题的人，允许用 Copilot 的一组平均耗时少 55.8% | 按每项任务的用时和难度估算，允许用 AI 时耗时多 19% |
 
-> 用 research-audit 核查“用 AI 写程序可以节省一半时间”。从 55.8% 追到原文，再找一项开发者反而变慢的研究。列出分母、计时方法和页码，运行复算，最后写两句能放进综述的话。
+两项研究都没有测你们班的课程作业，拿其中一个百分数来预测全班能省多久，依据还不够。
 
-联网时可分别搜索 `"GitHub Copilot" "55.8%" completion time` 和 `"experienced developers" AI slowdown randomized`。打开 PDF 查结果、脚注和附录，再追到数据仓库。断网时可先读[两张证据卡](evidence.md)，将原文核对标为待办。
+## 让 Copilot 帮你找原文
 
-[本例的 SKILL.md](../../.github/skills/research-audit/SKILL.md)只有四步。要写自己的版本，在 `.github/skills/` 下新建一个目录，把文件复制为 `SKILL.md`，将 `name` 改成目录名，在 `description` 写何时使用。再把最后一节换成自己的资料位置、检验方法和验收条件。[GitHub 的 Skill 配置说明](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
+在课程文件夹里打开 Copilot，试着这样说。
 
-## 用结果检查结论
+> 用 research-audit 查一下“用 AI 写程序能省一半时间”这句话。找到 55.8% 的出处，再找一篇用了 AI 反而更慢的研究。告诉我页码、怎么算的，最后写两句话放进综述。
 
-在仓库根目录运行第一行即可离线复算。第二行会联网读取作者发布的固定版本 CSV，并核对文件指纹和两组统计量。两行都只用 Python 标准库。
+我们把平时查论文的步骤写进一个文件，给它取名 **research-audit**。Copilot 可以反复照着这些步骤做，这就是一个 **Skill**。打开[这份文件](../../.github/skills/research-audit/SKILL.md)，就能看到它会提醒助手去找原文、查反例、重算数字，再动笔。
+
+联网搜索时，可以分别试 `"GitHub Copilot" "55.8%" completion time` 和 `"experienced developers" AI slowdown randomized`。找到论文后打开正文，看结果、脚注和附录。断网时先读本地笔记，把还没看的原文标出来。
+
+## 综述里可以这样写
+
+在一项用 JavaScript 编写服务器的实验中，研究者比较了完成任务的开发者，发现允许使用 Copilot 的一组平均少用 55.8% 的时间（[Peng 等，2023](https://arxiv.org/pdf/2302.06590v1#page=5)）。在另一项实验中，资深开发者维护自己熟悉的开源项目，研究者估计允许使用 2025 年初的 AI 工具时，完成任务所需的时间增加了 19%（[Becker 等，2025](https://arxiv.org/pdf/2507.09089v2#page=8)）。
+
+## 查到 19% 以后，为什么还要往下翻一页？
+
+我们在 Copilot 的命令行里实际问过一次。它通过一个叫 `get_evidence` 的工具，按论文编号翻出了本地笔记。让 Copilot 调用这种自定义工具，用的就是 **MCP** 这套通信规则。
+
+| 当时做了什么 | 看到什么 |
+| --- | --- |
+| 请 Copilot 查 2507.09089v2，找出多花了多少时间、写在哪一页 | 工具 `researchCards-get_evidence` 收到 `{"paper_id":"2507.09089v2"}`，查询成功。 |
+| 看 Copilot 的回答 | 多花 19%，见第 2 页图 1 和第 8 页研究结果。 |
+| 自己翻到[第 9 页脚注 12](https://arxiv.org/pdf/2507.09089v2#page=9) | 同一篇论文还写了 34%。直接比较两组的平均用时，得到的就是这个数。 |
+| 看[附录 D.1](https://arxiv.org/pdf/2507.09089v2#page=28)，用作者的数据再算一次 | 按论文的方法把任务难度考虑进去，结果是 18.84%，四舍五入就是 19%。 |
+
+这次只在临时会话中接入了这一个本地查询工具，已有的客户端配置没有改动。工具读的是我们写的笔记。万一笔记抄错了，Copilot 也可能跟着答错，所以还得看原文。
+
+## 课后练习一　自己把数字算一遍
+
+在仓库根目录运行第一行，电脑用已整理好的数字离线计算。第二行会联网读取作者发布的数据，核对文件版本和两组统计量。两行都只用 Python 自带的功能。
 
 ```sh
 python3 cases/research/verify.py
 python3 cases/research/verify.py --online
 ```
 
-| 核验点 | 原文 | 独立复算 |
+| 要检查什么 | 论文里的数字 | 本次计算 |
 | --- | --- | --- |
-| A 完成任务者的平均用时 | [第 5 页](https://arxiv.org/pdf/2302.06590v1#page=5)少 55.8% | (160.89 − 71.17) ÷ 160.89 ≈ 55.7648% |
-| B 两组平均用时直接相比 | [第 9 页脚注 12](https://arxiv.org/pdf/2507.09089v2#page=9)多 34% | 134.4853 ÷ 100.6087 − 1 ≈ 33.67% |
-| B 按论文模型估计 | [附录 D.1](https://arxiv.org/pdf/2507.09089v2#page=28)的模型，[第 8 页](https://arxiv.org/pdf/2507.09089v2#page=8)报告多 19% | 从 [246 项任务](https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/tree/7ff2d7670235f531dff77eff58355bd77392f396)独立计算回归系数，换算后多 18.84% |
+| 第一篇，两组完成者平均用时相差多少 | [第 5 页](https://arxiv.org/pdf/2302.06590v1#page=5)少 55.8% | (160.89 − 71.17) ÷ 160.89 ≈ 55.7648% |
+| 第二篇，直接比较两组平均用时 | [第 9 页脚注 12](https://arxiv.org/pdf/2507.09089v2#page=9)多 34% | 134.4853 ÷ 100.6087 − 1 ≈ 33.67% |
+| 第二篇，按作者的统计模型计算 | [第 8 页](https://arxiv.org/pdf/2507.09089v2#page=8)多 19% | 根据 [246 项任务的数据](https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/tree/7ff2d7670235f531dff77eff58355bd77392f396)计算回归系数，换算后多 18.84% |
 
-A 只核对论文给出的均值。B 的[作者脚本](https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/blob/7ff2d7670235f531dff77eff58355bd77392f396/regression.py)调用统计库，[课堂脚本](verify.py)用组内数据先算共同斜率，再计算两组截距差。两种方法核对同一个点估计，本例未复算置信区间。
+第一篇只核对了作者公布的两个均值。第二篇的[作者脚本](https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/blob/7ff2d7670235f531dff77eff58355bd77392f396/regression.py)使用统计软件包，[课堂脚本](verify.py)用同一模型，先算出两组共同的斜率，再求两组截距之差。这次核对的是估计值，没重算置信区间。
 
-**可写入综述的两句话**
+## 课后练习二　写一份自己用的 Skill
 
-在一项指定 JavaScript 服务器任务的实验中，完成任务的开发者里，获准使用 Copilot 的一组平均耗时少 55.8%（[Peng 等，2023](https://arxiv.org/pdf/2302.06590v1#page=5)）。另一项针对资深开发者维护熟悉开源项目的实验发现，允许使用 2025 年初的 AI 工具时，估计用时增加 19%（[Becker 等，2025](https://arxiv.org/pdf/2507.09089v2#page=8)）。
+1. 在 `.github/skills/` 下建一个目录，例如 `my-paper-check`。
+2. 把[示例](../../.github/skills/research-audit/SKILL.md)复制进去，文件名保留 `SKILL.md`。把 `name` 改为目录名，在 `description` 里写什么时候用它。
+3. 把最后一节换成自己的做法。比如“每张图都要能找到原始数据，图上的百分数要能重新算出来”。再写清数据放在哪、运行哪个脚本、怎样核对结果。
 
-B 主要使用 Cursor 与 Claude，可以质疑“所有 AI 编程任务都能省时”的推广。两篇研究的任务、工具和样本都不同，不能据此推算本班学生用 Copilot 会省多少时间。
+具体格式见 [GitHub 的 Skill 配置说明](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)。
 
-## 可选扩展 · 把本地证据卡接入 MCP
+## 课后练习三　让 Copilot 按编号查你的笔记
 
-Skill 规定核查步骤。MCP 在这里提供一个只读工具，按带版本号的论文编号查卡，数据来自同一份 `evidence.md`。查卡本身不联网。先在仓库根目录运行以下命令，使用 Python 3.11 以上版本。首次安装依赖需联网。
+### 先试试工具能否工作
+
+准备 Python 3.11 或更新版本，在仓库根目录运行下面三行。第一次安装依赖需要联网。查笔记只读本地的 `evidence.md`。
 
 ```sh
 python3 -m venv .venv
@@ -45,24 +76,17 @@ python3 -m venv .venv
 .venv/bin/python cases/research/check_mcp.py
 ```
 
-Windows 将 `python3` 换成 `py -3`，将 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。测试会启动本地服务，依次握手、列出工具、读两张卡，再故意传入未收录的版本。末尾显示“已拒绝”即符合预期。
+Windows 把 `python3` 换为 `py -3`，把 `.venv/bin/python` 换为 `.venv\Scripts\python.exe`。
 
-- **Copilot CLI**　在已克隆的 Git 仓库根目录执行 `.venv/bin/python cases/research/configure_mcp.py` 预览，核对路径后追加 `--write` 新建本机 `.mcp.json`。已有配置会原样保留，此时手动合并预览中的 `researchCards` 到 `mcpServers` 下。重新打开受信任的项目，用 `/mcp` 检查连接。[CLI 配置文档](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers)
-- **VS Code**　也可只用[编辑器配置示例](vscode.example.json)，将 `researchCards` 合并到 `.vscode/mcp.json` 的 `servers` 下。Windows 的解释器路径用 `${workspaceFolder}/.venv/Scripts/python.exe`。核对启动命令后再启用服务。[编辑器配置文档](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+测试会启动本地服务，连接后列出工具、查两篇论文，再故意输入一个没收录的版本。最后一行显示“已拒绝”，说明它能识别不在清单里的版本。
 
-连接后试一句“用 get_evidence 查 2507.09089v2，说明 34% 与 19% 的区别”。在工具调用详情中确认参数和返回的原文链接。
+### 选一个常用的入口接上工具
 
-**加自己的论文**　在 `evidence.md` 新增以 `## C　论文标题` 开始的段落，标题中字母后保留全角空格，正文写入带版本号的 arXiv 编号。在 [server.py](server.py) 的 `CARDS` 为该编号添加值 `"C"`，并在 [check_mcp.py](check_mcp.py) 加入能验证该卡内容的数值。重启服务后重新测试。沿用固定文件和编号清单，让工具只读选定的材料。
+- **Copilot CLI**　在克隆下来的 Git 仓库根目录执行 `.venv/bin/python cases/research/configure_mcp.py` 看配置。确认路径后，在同一条命令末尾加 `--write` 新建本机 `.mcp.json`。已有文件会保留，请手动把预览里的 `researchCards` 加到 `mcpServers` 下。重新打开受信任的项目，用 `/mcp` 检查连接。参见 [CLI 配置文档](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers)。
+- **VS Code**　把[编辑器配置示例](vscode.example.json)中的 `researchCards` 加到 `.vscode/mcp.json` 的 `servers` 下。Windows 的解释器路径用 `${workspaceFolder}/.venv/Scripts/python.exe`。核对启动命令后再启用服务。参见 [编辑器配置文档](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)。
 
-## 在 Copilot CLI 里实测一次
+连上以后，试着问“用 get_evidence 查 2507.09089v2，说明 34% 与 19% 的区别”。展开工具调用详情，看看传入的编号和返回的论文链接是否对应。
 
-本次只给临时会话附加上面生成的配置，允许调用一个本地查询工具。工具连接成功，未修改已有客户端配置。课堂可以直接展示这段调用摘录。
+### 添一篇自己的论文
 
-| 环节 | 观察结果 |
-| --- | --- |
-| 发给助手 | 查 2507.09089v2，指出允许用 AI 后多花的百分数和原文定位。 |
-| 调用详情 | `researchCards-get_evidence` 接收 `{"paper_id":"2507.09089v2"}`，调用成功。 |
-| 助手根据本地卡片作答 | 平均多花 19%。定位到第 2 页图 1 及第 8 页结果。 |
-| 人的复核 | 再读第 9 页脚注 12 和附录 D.1。用作者数据重算，调整后 18.84% 可四舍五入为 19%。 |
-
-工具调用成功只能说明读到了这张卡。卡片有错时，回答很可能跟着错。所以检索以后仍要保留回到论文和重算的步骤。
+在 `evidence.md` 里另起一段，标题写成 `## C　论文标题`，字母后保留一个全角空格。正文写上带版本号的 arXiv 编号。在 [server.py](server.py) 的 `CARDS` 里给这个编号填上 `"C"`。在 [check_mcp.py](check_mcp.py) 里加上编号和这篇论文特有的数值。重启服务，重新测试。这样工具仍然只会读取清单中指定的笔记。

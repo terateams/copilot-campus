@@ -7,10 +7,10 @@ import './art.js';
 const font='-apple-system, BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
 const mono='Menlo,Consolas,monospace';
 const num=(n:number)=>String(n).padStart(2,'0');
-const titles=['GitHub Copilot 的工作方式','账号、安装与三个入口','提示词与验收标准','本地仓库里的知识库','自定义 Skill 与 MCP','CutMac 的清理边界','Agent 搭建开发环境','从 GitHub 搜索到代码审查','Three.js 魔方','Blender 建模与 Remotion','研究写作与交叉验证','石家河里 · 2046'];
+const titles=['Copilot 能帮我做什么？','第一次用，装哪个就够了？','怎么说，它才知道哪里错了？','换个对话，还要从头讲吗？','怎样让它按我的方法查论文？','电脑快满了，哪些文件能删？','下载了代码，怎么跑起来？','听说新技术更快，值得换吗？','做个能转、能撤销的魔方','一条线怎么变成一只瓶子？','论文里的数字，能直接引用吗？','石家河里 · 2046'];
 const film:Record<number,string[]>={
- 9:['观察视角','转层与逆操作','打乱 16 步','撤销一步','逆序复原','六面复核'],
- 10:['半剖面','旋转成面','瓶壁厚度','瓶口倒角','青釉反射','环绕检查'],
+ 9:['换个角度看','按相反顺序转回来','打乱 16 步','撤销一步','倒着走回去','没有记录怎么办？'],
+ 10:['画半边轮廓','转一圈','瓶壁厚 3 毫米','磨圆瓶口','上釉','看反光'],
  12:['两馆上空','稻田低飞','博物馆入口','朱家泊水岸','石北路街铺','东河夜景']
 };
 const ease=(x:number)=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);

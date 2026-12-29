@@ -1,171 +1,140 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Copilot 教师手册</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Copilot 讲课稿</title><style>
 *{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
-img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 教师手册</h1>
-<p><strong>90 分钟由教师主讲。</strong> 12 章讲解共 60 分钟，第 06 到 12 章穿插 25 分钟可选演示，最后 5 分钟收束。学生不必带电脑、注册账号或当场回答问题。</p>
-<p><a href="../index.html#01">打开课件</a> · <a href="atlas.pdf">十二页投影备用 PDF</a> · <a href="lectern.pdf">一页讲台速查</a> · <a href="setup.html">安装指南</a> · <a href="https://terateams.github.io/copilot-campus/">线上课件</a> · <a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载 ZIP</a></p>
-<h2>上台前检查</h2>
-<ol>
-<li>完整解压项目，打开根目录的 <code>index.html</code>。试用 <strong>← →</strong> 翻页、<strong>F</strong> 全屏、<strong>N</strong> 讲稿、<strong>Q</strong> 二维码。讲稿在同一屏幕显示，投影前关掉讲稿。</li>
-<li>接上教室音响，试播第 07、10、12 章，检查口播音量和字幕。播放时暂停解说。若 4K 播放不顺，在播放器下方点“改播 1080p”，会从合辑的最后一章开始。也可打开<a href="../cases/shijiahe/shots.jpg">六镜头图</a>。</li>
-<li>另开<a href="../cases/environment/test_duration.py">用时测试</a>、<a href="../cases/cube/index.html">本地魔方</a>和<a href="../cases/research/evidence.html">研究证据卡</a>。如准备在线问答，提前登录并关闭通知。登录码和个人文件不要投屏。</li>
-</ol>
-<h2>开场照读，计入第 01 章</h2>
+</style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 讲课稿</h1>
+<p><a href="../cases/cube/index.html">先打开魔方</a> · <a href="../index.html#01">打开课件</a> · <a href="lectern.pdf">单页讲台速查</a> · <a href="atlas.pdf">投影备用 PDF</a> · <a href="setup.html">安装指南</a></p>
+<p><strong>90 分钟。</strong> 下面的引文可以直接讲，粗体小字是台上动作。每节标题前的时间从开讲起算，已经算进演示。全程由老师操作，学生看屏幕即可。</p>
+<h2>00–04　<a href="../index.html#01">01　Copilot 能帮我做什么？</a></h2>
+<p><strong>先投魔方。</strong> 点一下 R，停住，让大家看正面右边那一列。再点三次，每次等转完再点。指一下“已复原”。</p>
 <blockquote>
-<p>大家好。今天讲 GitHub Copilot。我自己用它做过清理电脑的工具，也用它长期维护一个三维场景。先从四行代码看起。这里有两个数，71.17 和 160.89。请助手解释这行代码，它很快就能说出谁是分母。可如果让它把这个百分比写进论文，还缺什么证据？今天我们顺着这个例子，从读代码讲到验证结果。</p>
+<p>我给这个魔方做过一个小实验。我故意把转动的那段程序改坏了。按钮还能按，魔方一下都不转。结果有一项检查居然通过了。它检查的是，点四次以后，魔方有没有回到原样。它压根儿就没动过，当然还是原样。</p>
+<p>刚才屏幕上这个是好的。坏掉的那一版，我把结果留在这里了。今天讲的 GitHub Copilot，可以帮我读懂这段程序，找出漏查了哪一步，还能动手改、改完再试。咱们先看看，我在哪儿跟它说话。</p>
 </blockquote>
-<h2>讲课顺序</h2>
-<p>第一列从开讲起算，已把可选演示放回各章。时长列分别列讲解和演示分钟数。短片计入演示时间，不在课上等待生成。</p>
+<p><strong>切到<a href="../cases/cube/README.html">实验记录</a>。</strong> 指出“转动失效时”那一列，第一行失败，第二行通过。现场不用改坏代码。</p>
+<h2>04–09　<a href="../index.html#02">02　第一次用，装哪个就够了？</a></h2>
+<p><strong>打开 VS Code。</strong> 左边展开课程文件夹，右边打开聊天框，指一下登录账号。安装过程留到课后。</p>
+<blockquote>
+<p>我这边左手是文件，右手是聊天框。我把刚才魔方的文件拖过来，就能问它。第一次用，装这一个就够了。GitHub 账号可以先用免费版，学生还可以申请教育权益。</p>
+<p>我同时做几个项目时，会用桌面 App 把它们分开聊。等会儿你们还会看到我在一个黑窗口里敲命令，那是终端，里面也能用 Copilot。换了地方，刚才那个问题还是一样问。</p>
+</blockquote>
+<h2>09–14　<a href="../index.html#03">03　怎么说，它才知道哪里错了？</a></h2>
+<p><strong>打开<a href="../cases/cube/src/logic.test.js">魔方测试</a>。</strong> 在聊天框输入下段第一句。若网络慢，直接指向文件里第一条中文说明。</p>
+<blockquote>
+<p>我点一下 R，魔方没动，点四下，检查却通过了。帮我看看，第一次点完，正面右上角那一格应该去哪儿？</p>
+<p>它得从正面转到顶面。我把这一步也加进检查里，按钮失灵就藏不住了。我常说，大模型是经验的收割机。今天花半天调出来的提示词，可能过不了一个月，就赶不上一句大白话。倒是刚才这个错，值得记下来。下回换个助手，我也希望它知道。</p>
+</blockquote>
+<h2>14–18　<a href="../index.html#04">04　换个对话，还要从头讲吗？</a></h2>
+<p><strong>同一个文件夹里依次打开<a href="../cases/cube/README.html">魔方说明</a>、<a href="../cases/cube/src/logic.test.js">检查代码</a>和<a href="../cases/knowledge/decision.html">选择记录</a>。</strong> 重点看最后一份里的选择理由。</p>
+<blockquote>
+<p>对我来说，最好的知识库，就是把一个 GitHub 仓库拉到电脑上，变成这么一个文件夹。怎么玩、出过什么错、当时为什么没换新技术，都在里面。</p>
+<p>明天换台电脑，我跟新助手说，先读这三份文件，再告诉我还有什么没试过。它就有地方找了。资料多了以后，我还想把自己查资料的方法也交给它。</p>
+</blockquote>
+<h2>18–23　<a href="../index.html#05">05　怎样让它按我的方法查论文？</a></h2>
+<p><strong>并排打开<a href="../cases/research/skill.html">核查步骤</a>和<a href="../cases/research/evidence.html">证据卡</a>。</strong> 先指步骤，再指卡片上带版本号的论文编号。</p>
+<blockquote>
+<p>我写论文，看到“用 AI 能省一半时间”，第一件事是找原文。接下来我会特意找一篇结论相反的，看看它研究的是谁。最后把数字自己算一次。</p>
+<p>我把这几步写进一个叫 SKILL.md 的文件，开头写明查论文时用。这就做成了自己的 Skill。旁边还有个小工具，给它论文编号，它就把我整理好的那张卡找出来。Copilot 跟这个工具打交道，用的约定叫 MCP。这个工具只认两个编号，没必要让它翻我的整台电脑。</p>
+</blockquote>
+<h2>23–30　<a href="../index.html#06">06　电脑快满了，哪些文件能删？</a></h2>
+<p><strong>可选演示 2 分钟。</strong> 打开 <a href="../cases/cutmac/README.html">CutMac 样本</a>。先指 放了 210 天的聊天记录 C，再指 120 天的缓存 A。只展示样本。</p>
+<blockquote>
+<p>我自己做了个清理电脑的工具，叫 CutMac。看这两条，底下这个放了两百多天，够老吧？可它是以前的会话，哪天要翻回去，还得靠它。上面这个缓存可以重新生成，我才把它列出来。</p>
+<p>屏幕上写着 3.2 GB，我现在一丁点空间都没腾出来。这只是张清单。真要动文件，我先看一遍，程序再检查它有没有变，最后才移到废纸篓。下面换件小事，让助手真的动一次手。</p>
+</blockquote>
+<h2>30–38　<a href="../index.html#07">07　下载了代码，怎么跑起来？</a></h2>
+<p><strong>可选演示 3 分钟。</strong> 播<a href="../media/07.mp4">终端短片</a>。再开<a href="../cases/environment/terminal.txt">命令记录</a>，从上到下指版本号、<code>.venv</code>、<code>Ran 1 test</code> 和 <code>OK</code>。</p>
+<blockquote>
+<p>假设同学发我一份 Python 程序。我让 Copilot 先看看，我电脑上有没有跑它的软件。然后给这个小项目单独建个文件夹，把它要用的东西放进去，别把别的课的作业搅乱了。</p>
+<p>最后这一行我会多看一眼。它确实用刚建好的环境跑了一项检查，结果是 OK。我再打开文件，发现它只检查了一道算术题。这说明程序能跑，题里的数字从哪儿来，咱们等会儿再查。</p>
+</blockquote>
+<p><strong>提醒一句。</strong> 这种独立环境方便把各项目用的软件分开，陌生程序仍可能读写电脑里的文件。先看要执行的命令。</p>
+<h2>38–48　<a href="../index.html#08">08　听说新技术更快，值得换吗？</a></h2>
+<p><strong>可选演示 4 分钟。</strong> 打开 <a href="../cases/github/README.html">GitHub 检索记录和两张对照图</a>。从两个已合并的改动找到 r171 的发布记录，再看魔方同一步的截图。</p>
+<blockquote>
+<p>有人说，浏览器里画三维图换成 WebGPU 会更快。我最关心的是，换了以后，教室这台电脑还能不能把魔方画出来。</p>
+<p>我请 Copilot 去 GitHub 找开发者讨论的原帖，看看他们后来改了什么，哪个版本才有。再拿我的魔方试。两张图都画出来了，右面也能转。哪张更快？光看截图，我可说不出来。所以课堂上我还是用原来的版本。</p>
+<p>在 GitHub 上，我会先开一条 Issue，把要解决的问题写下来。改完发个 PR，请同伴看改动，电脑也把原来的检查再跑一遍。接下来咱们就自己验一次。</p>
+</blockquote>
+<h2>48–59　<a href="../index.html#09">09　做个能转、能撤销的魔方</a></h2>
+<p><strong>可选演示 5 分钟。</strong> 重新打开<a href="../cases/cube/index.html">本地魔方</a>，从零步开始。若浏览器显示空白，直接播<a href="../media/09.mp4">短片</a>。</p>
+<blockquote>
+<p>第一次写小游戏，可以挑个大家见过的东西。Three.js 帮我在网页上画出这个立体魔方。我先拖着它看一圈，下面还是零步。刚才换的是我看它的角度。现在点 R，右边这一层真的转了，这才算一步。</p>
+<p>我把准备怎么试、应该看到什么、实际看到什么，放在同一行。这张小表就叫验收矩阵。</p>
+</blockquote>
 <div><table>
 <thead>
 <tr>
-<th>完整路线</th>
-<th>主题</th>
-<th>讲解＋演示</th>
-<th>主讲例子与承接</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>00–04</td>
-<td><a href="../index.html#01">01 GitHub Copilot 的工作方式</a></td>
-<td>4＋0</td>
-<td>读一行公式、修改文件、运行测试，分别会动到什么？先展示只读问题，再指出执行命令需要检查范围。接着介绍入口。</td>
-</tr>
-<tr>
-<td>04–09</td>
-<td><a href="../index.html#02">02 账号、安装与三个入口</a></td>
-<td>5＋0</td>
-<td>VS Code 读写代码，App 分开管理任务，CLI 在目录里工作。Free 可先试，学生认证后再激活权益。只展示一个入口。</td>
-</tr>
-<tr>
-<td>09–14</td>
-<td><a href="../index.html#03">03 提示词与验收标准</a></td>
-<td>5＋0</td>
-<td>“大模型是经验的收割机。”长提示可能很快过时，魔方右面转四次必须归位的标准可以长期保留。把这条规则写进测试。</td>
-</tr>
-<tr>
-<td>14–18</td>
-<td><a href="../index.html#04">04 本地仓库里的知识库</a></td>
-<td>4＋0</td>
-<td>从<a href="../cases/cube/README.html">魔方说明</a>找到<a href="../cases/cube/src/logic.test.js">转动测试</a>。克隆保留提交历史，ZIP 适合离线看。把选择方案的原因写下来，下一次就能接着做。</td>
-</tr>
-<tr>
-<td>18–23</td>
-<td><a href="../index.html#05">05 自定义 Skill 与 MCP</a></td>
-<td>5＋0</td>
-<td><a href="../cases/research/skill.html">Skill</a> 写清何时查原文、找反例、复算。<a href="../cases/research/server.py">MCP 工具</a>按论文编号查本地卡片。两次读取同一张卡只有一个来源。引出工具权限。</td>
-</tr>
-<tr>
-<td>23–30</td>
-<td><a href="../index.html#06">06 CutMac 的清理边界</a></td>
-<td>5＋2</td>
-<td>过期缓存可以列入清单，旧会话和配置要保留。人审阅、执行前再检查的思路也适合运行终端命令。</td>
-</tr>
-<tr>
-<td>30–38</td>
-<td><a href="../index.html#07">07 Agent 搭建开发环境</a></td>
-<td>5＋3</td>
-<td>确认解释器，在项目里建独立环境，再由这个环境运行测试。核对命令和结果后，才能把验证步骤交给同伴复用。</td>
-</tr>
-<tr>
-<td>38–48</td>
-<td><a href="../index.html#08">08 从 GitHub 搜索到代码审查</a></td>
-<td>6＋4</td>
-<td>从 Three.js 的问题、合并记录追到发布版本。回到自己的设备做一次小实验，结果进入 Issue，改动交给 PR、自动测试和同伴审查。</td>
-</tr>
-<tr>
-<td>48–59</td>
-<td><a href="../index.html#09">09 Three.js 魔方</a></td>
-<td>6＋5</td>
-<td>区分转动相机和转动一层。把动作、预期、实测列成验收矩阵。程序状态能测，下一章再看几何和材质怎么验。</td>
-</tr>
-<tr>
-<td>59–66</td>
-<td><a href="../index.html#10">10 Blender 建模与 Remotion</a></td>
-<td>4＋3</td>
-<td>半边轮廓旋转成面，俯视瓶口查厚度。把建模步骤按镜头排入时间线。回到研究，同样要说明每个数字如何产生。</td>
-</tr>
-<tr>
-<td>66–77</td>
-<td><a href="../index.html#11">11 研究写作与交叉验证</a></td>
-<td>6＋5</td>
-<td>回收开头的 55.8%。换一篇维护任务研究，区分组均值与模型估计。保留原文版本和计算过程，下一次才能复核。</td>
-</tr>
-<tr>
-<td>77–85</td>
-<td><a href="../index.html#12">12 石家河里 · 2046</a></td>
-<td>5＋3</td>
-<td>长期项目每次只验收一个变化。对照朱家泊固定机位，看水面和岸线能否接上。把版本、截图和结论留在仓库。</td>
-</tr>
-<tr>
-<td>85–90</td>
-<td>收束与资料</td>
-<td>5</td>
-<td>回到分母、权限、验收各举一例，按 Q 展示资料入口。</td>
-</tr>
-</tbody>
-</table></div>
-<h2>第 01 章的只读示范</h2>
-<p>在 VS Code 附上 <code>cases/environment/test_duration.py</code>，读出这一句即可。若在线响应慢，直接在屏幕上指向算式。</p>
-<blockquote>
-<p>只读 cases/environment/test_duration.py。71.17 和 160.89 哪个是分母？只凭这个文件，能知道两组人的身份吗？不要改文件、运行命令或查别的资料。</p>
-</blockquote>
-<p>分母是 <strong>160.89</strong>。差值 89.72 除以 160.89，约为 55.8%。文件没有单位和组名。先停在这里，第 11 章再用原文补全。</p>
-<h2>第 03 章的反例</h2>
-<p>把转动函数改成直接返回，魔方完全不会动。四项测试里有两项仍然通过，因为它们只看最终状态或位置是否合法。恢复正确实现后，四项全过。可直接打开<a href="../cases/cube/README.html">两次运行的对照</a>。</p>
-<h2>七段可选演示</h2>
-<ul>
-<li><strong>06 · 2 分钟</strong>　展示 <a href="../cases/cutmac/README.html">CutMac 虚构样本</a>。先指出 210 天的会话 C 仍应保留，再圈出唯一候选 A。候选 3.2 GB，课堂实际释放 0 GB。全程不扫描电脑。</li>
-<li><strong>07 · 3 分钟</strong>　播放<a href="../media/07.mp4">环境短片</a>，再看<a href="../cases/environment/terminal.txt">终端记录</a>。用手指出 <code>.venv/bin/python</code> 与 <code>Ran 1 test</code>。测试通过证明环境能跑这段代码，论文中的数字仍需另查。</li>
-<li><strong>08 · 4 分钟</strong>　打开<a href="../cases/github/README.html">检索与实验</a>。按 #29404、#29644、r171 的顺序追溯，比较两种渲染后端的同一步截图。当前机器能转动魔方，教室旧设备的兼容性和速度留作待测。</li>
-<li><strong>09 · 5 分钟</strong>　打开<a href="../cases/cube/index.html">魔方</a>，从复原状态按下表操作。先说预期，再报实测。若无法启动，改播<a href="../media/09.mp4">预录短片</a>。</li>
-<li><strong>10 · 3 分钟</strong>　播放<a href="../media/10.mp4">青釉瓶短片</a>。在 10–15 秒看 3 mm 瓶壁，15–20 秒看截面倒角。用<a href="../cases/modeling/README.html">工程与分镜</a>解释 Blender 负责建模，Three.js 绘制动画，Remotion 合成旁白和字幕。</li>
-<li><strong>11 · 5 分钟</strong>　先看<a href="../cases/research/evidence.html">证据卡 A</a>的完成者范围，再看 B 的第 9 页脚注 12 和附录 D.1。对照<a href="../cases/research/README.html">复算说明</a>，讲清下文两个口径。不现场推导回归。</li>
-<li><strong>12 · 3 分钟</strong>　播放<a href="../media/12.mp4">石家河 4K 短片</a>，六个镜头各 5 秒。第 4 镜看朱家泊。演示片有运镜，跨版本复核用<a href="../cases/shijiahe/README.html">固定机位</a>，统一天气与窗口尺寸。2046 夜景属于创作设想。</li>
-</ul>
-<h3>魔方演示的验收矩阵</h3>
-<div><table>
-<thead>
-<tr>
-<th>操作</th>
+<th>台上操作</th>
 <th>预期</th>
-<th>现场检查</th>
+<th>现场指给大家看</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>拖动视角</td>
-<td>步数不增加</td>
-<td>指向计数器，再重置视角</td>
+<td>拖动魔方，点“重置视角”</td>
+<td>步数不变</td>
+<td>底部仍是 0 步</td>
 </tr>
 <tr>
-<td>R、U、U′、R′</td>
-<td>六面复原，保留四步</td>
-<td>看背面、底面和记录</td>
+<td>点 R，再点 U</td>
+<td>右面、顶面各转一次</td>
+<td>第一次点完，正面右上那一格到了顶面</td>
 </tr>
 <tr>
-<td>逆序复原后再打乱、撤销一步</td>
-<td>16 步变为 15 步</td>
-<td>看最后一条记录消失</td>
+<td>点 U′，再点 R′</td>
+<td>先退最后一步，再退第一步</td>
+<td>六面复原，仍有 4 步记录</td>
 </tr>
 <tr>
-<td>逆序复原</td>
-<td>六面归位，步数归零</td>
-<td>解释它依赖操作历史，不能直接解任意外部局面</td>
+<td>点“打乱”，等它停下，再点“撤销一步”</td>
+<td>16 步变成 15 步</td>
+<td>最后一条记录消失</td>
+</tr>
+<tr>
+<td>点“逆序复原”</td>
+<td>回到 0 步</td>
+<td>拖动检查背面和底面</td>
 </tr>
 </tbody>
 </table></div>
-<h3>研究结果可直接这样说</h3>
 <blockquote>
-<p>在第一项研究中，完成同一服务器任务的人里面，Copilot 组平均用时比对照组少 55.8%。另一项研究让资深开发者维护熟悉的开源项目。允许使用 AI 的任务，按两组平均用时直接比较多了 33.67%，考虑任务难度的模型估计约多 19%。两项研究的人群、工具和任务都不同，不能拿这几个数预测自己的作业用时。</p>
+<p>它能转回来，是因为每一步都记着。你从外面拿个打乱的魔方给它，它可没这本账。刚才我们用动画看清楚了怎么转，下面用同一个办法讲一道建模题。</p>
 </blockquote>
-<h2>时间取舍与结尾</h2>
-<p><strong>看表控时。</strong> 讲到第 08 章末应为 48 分钟，第 10 章末应为 66 分钟。若落后 5 分钟，把下一个 5 分钟操作演示改为口述。若只剩 60 分钟总课时，取消 25 分钟演示，第 02、04、05、08、10 章各缩短 1 分钟，保留末尾 5 分钟。不要压缩权限边界和证据核对。</p>
-<p><strong>85–87 分钟</strong>　用一句话回顾。分母可以从代码里读出，组名要回论文找，清理电脑要看可恢复性，玩魔方要验六面。</p>
-<p><strong>87–90 分钟</strong>　按 Q 展示二维码，同时读出仓库名 <a href="https://github.com/terateams/copilot-campus">terateams/copilot-campus</a>。课后可任选一个案例，只改一个参数，连同预期和实测一起保存。把这个文件夹留下来，下次换模型也能继续。</p></article></html>
+<h2>59–66　<a href="../index.html#10">10　一条线怎么变成一只瓶子？</a></h2>
+<p><strong>可选演示 3 分钟。</strong> 播<a href="../media/10.mp4">青釉瓶短片</a>。到第 10 秒暂停，看瓶口。第 15 秒以后看右边的截面放大图。</p>
+<blockquote>
+<p>在纸上画半个瓶子的外轮廓，绕中间那条线转一圈，就有了瓶子的外形。从上面看，瓶口薄得跟纸一样。我再往里加三毫米，把瓶口那道尖边磨圆，最后上釉。</p>
+<p>以前我用 Blender 讲建模，这次我把最难想象的几步挑出来，每步拍五秒。可以请 Copilot 用 Remotion 把画面、讲解和字幕排在一起。刚才讲三毫米，画面就得让人看见那三毫米。写论文也一样，报出一个数，得能指给人看它是怎么来的。</p>
+</blockquote>
+<h2>66–77　<a href="../index.html#11">11　论文里的数字，能直接引用吗？</a></h2>
+<p><strong>可选演示 5 分钟。</strong> 打开第 07 章那道<a href="../cases/environment/test_duration.py">算术题</a>和<a href="../cases/research/evidence.html">两张证据卡</a>。先看 A 的组名和单位，再看 B 的脚注。</p>
+<blockquote>
+<p>现在回头看这两个数。完成同一道编程题的人里，可以用 Copilot 的那组平均花了 71 分钟左右，对照组大约花了 161 分钟。拿对照组的时间作分母，少了 55.8%。我能在论文里写“用 AI 写代码，时间就能省一半”吗？我会把刚才那句“完成同一道题的人”留着。</p>
+<p>我还找到了另一组人。他们很熟悉自己维护的项目，允许用 AI 的任务反而花了更多时间。把两组平均用时直接一比，多了 33.67%。研究者把任务难度也考虑进去，用模型估计，多了大约 19%。这两个数字出自同一项研究，算法不一样。</p>
+<p>以后有人问我凭什么这么写，我可以打开原文，翻到那一页，再把计算过程给他看。做一个持续好几年的项目，也得给以后的人留点这样的东西。</p>
+</blockquote>
+<p><strong>备查。</strong> A 用 <code>(160.89 − 71.17) ÷ 160.89</code>。B 的两个算法见<a href="../cases/research/evidence.html">第 9 页脚注 12 和附录 D.1</a>。时间紧就保留研究对象、任务差别和原文位置。</p>
+<h2>77–85　<a href="../index.html#12">12　石家河里 · 2046</a></h2>
+<p><strong>可选演示 3 分钟。</strong> 播<a href="../media/12.mp4">30 秒短片</a>。六个镜头每个 5 秒，15–20 秒看朱家泊岸线。片尾停在夜景。</p>
+<blockquote>
+<p>这是我一直在做的石家河。从一张地形图开始，后来有了稻田、博物馆、街道。最后那个夜景，是我想象里的 2046 年。</p>
+<p>这么大的地方，我今天只让 Copilot 帮我看一小段水岸。上次改好以后，水和岸接上了。这次再改，怎么知道那条缝没回来？我把相机放回同一个位置，天气、窗口大小也跟上次一样，再拍一张。两张图连同版本号存到一起。哪怕过半年再打开，我也知道从哪儿接着往下做。</p>
+</blockquote>
+<p><strong>比较时用<a href="../cases/shijiahe/README.html">固定机位</a>。</strong> 短片里的相机会移动。没有同一机位的两张图，就先留待核实。</p>
+<h2>85–90　收尾</h2>
+<p><strong>回到魔方。</strong> 再点一次 R，停住，指一下那一格。</p>
+<blockquote>
+<p>开头那个坏按钮，点四次我们还发现不了，点一次反倒看出来了。以后把一件事交给 Copilot，可以先想想，做到哪一步，我就能看出它走对了没有？然后把这一步写下来，跟作品放在一个文件夹里。下次打开，接着做。</p>
+</blockquote>
+<p><strong>按 Q 展示二维码。</strong> 仓库名是 <a href="https://github.com/terateams/copilot-campus">terateams/copilot-campus</a>。学生课后可下载整个文件夹，挑一个案例改一处，留下自己的检查结果。</p>
+<h2>课前准备与时间取舍</h2>
+<ul>
+<li><strong>60 分钟讲解，25 分钟可选演示，5 分钟收尾。</strong> 第 08 章讲完看表，应到第 48 分钟。第 10 章讲完应到第 66 分钟。迟了 5 分钟就跳过下一段 5 分钟的现场操作，保留讲解。短片都已做好，播放时让旁白说完。</li>
+<li>预先<a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载并完整解压</a>。打开本地魔方、课件和研究证据卡，试播 07、10、12。4K 不流畅时，在第 12 章播放器下方点“改播 1080p”，或直接看<a href="../cases/shijiahe/shots.jpg">六镜头图</a>。</li>
+<li>在<a href="https://terateams.github.io/copilot-campus/">课件</a>窗口用 <strong>← →</strong> 翻页，<strong>F</strong> 全屏，<strong>N</strong> 查看讲稿，<strong>Q</strong> 展示二维码。讲稿也会投到屏幕。提前登录、关闭通知，别把个人文件和登录码投出来。</li>
+</ul></article></html>

@@ -1,68 +1,39 @@
-# GitHub Copilot 上手单
+# 第一次用 GitHub Copilot
 
-**先选一个入口。** 在编辑器里读代码用 VS Code，同时跟进几个项目用 Copilot 桌面 App，习惯在终端工作用 Copilot CLI。课堂不需要现场登录。课后用自己的账号完成下面一次只读练习即可。
+**第一次用，装 VS Code 就够了。** 下面拿课堂上的魔方试一次。你可以先玩，再让 Copilot 指给你看，哪几行代码能发现按钮坏了。
 
-[在线课件](https://terateams.github.io/copilot-campus/) · [下载项目 ZIP](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip) · [课程仓库](https://github.com/terateams/copilot-campus)
+## 先把魔方打开
 
-## 1　获取使用资格
+[下载课程 ZIP](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip)，完整解压。双击 `cases/cube/index.html`，点一下右侧的 **R**，看正面最右一列怎么动。等它停下，再点三次，每次都等它转完。第四次回到了原样。
 
-1. 登录或[注册 GitHub 账号](https://github.com/signup)。可以先开通有用量限制的 [Copilot Free](https://github.com/github-copilot/free_signup)，做练习无需先购买付费方案。
-2. 想申请学生权益，进入 [Education benefits](https://github.com/settings/education/benefits)，选择 **Start an application**。按要求验证学校邮箱或提交在读证明。证明材料只交给官方申请页。[申请条件与材料](https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)
-3. 教育认证通过后，回到权益页，在师生免费资源区点 **Learn more**，按提示激活 **Copilot Student**。如果只显示付费结账页，先退出，等几天再试。仍未恢复可联系 [GitHub Support](https://support.github.com/)。[官方学生激活指南](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)
+没带电脑可以先看[课堂短片](../media/09.mp4)。[在线课件](https://terateams.github.io/copilot-campus/) · [课程仓库](https://github.com/terateams/copilot-campus)
 
-## 2　准备同一个问题
+## 打开同一个文件夹，问一句话
 
-把 ZIP 完整解压到单独的文件夹。找到与 `index.html` 同级的 `cases` 目录，打开[用时测试](../cases/environment/test_duration.py)。第一次只需要读这四行代码，不用安装 Python、运行命令或启用 MCP。
+1. [注册或登录 GitHub](https://github.com/signup)，先用有用量限制的 [Copilot Free](https://github.com/github-copilot/free_signup)。
+2. [下载 VS Code](https://code.visualstudio.com/download)。从 [1.116 版](https://code.visualstudio.com/updates/v1_116)起，标准版已带 Copilot Chat。点底部的 Copilot 图标，用刚才的账号[登录](https://code.visualstudio.com/docs/setup/copilot/)。
+3. 点 **文件 → 打开文件夹**，选刚解压出来、里面有 `cases` 的那一层。打开左侧的 `cases/cube/src/logic.test.js`，把它拖进聊天框，发送下面这句话。
 
-> 只读 cases/environment/test_duration.py。71.17 和 160.89 哪个是分母？这个公式算的是谁相对谁少用了多少时间？只凭文件能确定两组人的身份吗？不要改文件、运行命令或访问其他资料。
+> 假如我点 R，魔方根本没转，点四次也还是原样。这份文件里，哪一条检查能发现它没转？请用中文解释，只读文件，不要改动或运行代码。
 
-## 3　选择一个入口
+**怎么看它答得对不对？** 看[文件](../cases/cube/src/logic.test.js)里第一条中文说明。它在点一次以后，就检查正面右上角那一格有没有转到顶面。如果回答只说“四次后复原”，它漏掉了关键的一步。
 
-### VS Code ｜ 读代码
+## 课后再看
 
-1. [安装最新版 VS Code](https://code.visualstudio.com/download)。从 [1.116 版](https://code.visualstudio.com/updates/v1_116) 开始，标准发行版内置 GitHub Copilot Chat。
-2. 从状态栏的 Copilot 图标或 **Accounts** 菜单进入登录流程。用开通 Copilot 的 GitHub 账号完成浏览器授权。[登录与账户切换](https://code.visualstudio.com/docs/setup/copilot/)
-3. 通过 **File → Open Folder** 打开课程根目录，在 Chat 中附上 `test_duration.py`。选择手动审批，关闭这次不用的工具，再发上面的问题。查看返回的算式，确认文件没有改动。
+**学生权益。** 在 [Education benefits](https://github.com/settings/education/benefits) 点 **Start an application**，按[要求](https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)提交在读证明。认证通过后回权益页，点 **Learn more** [激活 Copilot Student](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)。若只看到付费页，先别付款。过几天再试，仍有问题可找 [GitHub 支持](https://support.github.com/)。
 
-### GitHub Copilot app ｜ 按项目分会话
+**想把几个项目分开聊？** 先[安装 Git](https://github.com/git-guides/install-git)，再[下载 Copilot 桌面 App](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app)。登录后在 **Sessions** 旁点加号，选 **Open local folder**，打开同一个目录。[桌面版说明](https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app)
 
-1. 在终端运行 `git --version`。若未安装，先按[官方指南安装 Git](https://github.com/git-guides/install-git)。通过[桌面版快速入门](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app)的下载按钮选择适合系统和芯片的安装包。
-2. 启动后选 **Sign in to GitHub**。在侧栏 **Sessions** 旁新建会话，选 **Open local folder**，打开课程根目录。
-3. 确认会话里的项目名称，发送同一问题。回复后检查文件差异。以后同时处理多个项目时，每个项目单独建会话。[桌面版说明](https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app)
+**已经习惯用终端？** [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) 在终端里用。下面只选一行。
 
-### GitHub Copilot CLI ｜ 在终端工作
-
-在终端里只选一条适合本机的命令。[系统要求与安装方式](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
-
-| 已有环境 | 安装命令 |
+| 电脑上已有 | 安装命令 |
 | --- | --- |
-| Windows，使用 WinGet | `winget install GitHub.Copilot` |
-| macOS 或 Linux，已装 Homebrew | `brew install --cask copilot-cli` |
-| 已装 Node.js 22 或更新版本和 npm | `npm install -g @github/copilot` |
+| Windows 的 WinGet | `winget install GitHub.Copilot` |
+| macOS 或 Linux 的 Homebrew | `brew install --cask copilot-cli` |
+| Node.js 22 或更新版和 npm | `npm install -g @github/copilot` |
 
-在课程根目录开一个新终端，依次运行以下命令。
+在项目目录重开终端，输入 `copilot --version` 查看版本，再输入 `copilot`。未登录时在会话内输入 `/login`，按提示[完成授权](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli)。[CLI 入门](https://docs.github.com/en/copilot/get-started/cli-quickstart)
 
-```sh
-copilot --version
-copilot
-```
+**留意权限。** 这次只读公开代码。遇到改文件、执行命令或传资料的请求，先停下来。登录码、私人文件和未公开论文别贴进聊天框。[检查工具权限](https://code.visualstudio.com/docs/agents/run/approvals) · [账号设置](https://github.com/settings/copilot/features) · [数据政策](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies)
 
-确认目录和来源可信再继续。若未登录，在 **Copilot 会话内**输入 `/login`，按提示完成[浏览器授权](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli)。投屏时暂停共享，设备登录码只填在自己的登录页。随后发送练习问题。[CLI 快速入门](https://docs.github.com/en/copilot/get-started/cli-quickstart)
-
-## 4　核对这次回答
-
-- **检查算式。** 分母是 160.89。先算差值 89.72，再算 `89.72 ÷ 160.89 × 100%`，保留一位小数得到 55.8%。即 71.17 相比 160.89 少了 55.8%。
-- **检查证据。** 测试文件只给出数字和期望结果。它没写组名、单位或研究对象。另读[证据卡 A](../cases/research/evidence.md)，才能确认这两个数分别是完成任务的 Copilot 组和对照组的平均用时，单位为分钟。
-- **检查动作。** 对照练习前后的文件。这次不需要运行测试、安装依赖或写入文件。在 VS Code 中，手动审批仍可能受已有放行规则影响。看到请求时先核对动作、路径与数据去向。[工具与审批](https://code.visualstudio.com/docs/agents/run/approvals)
-
-## 5　常见问题
-
-| 现象 | 处理方法 |
-| --- | --- |
-| VS Code 看不到 Copilot | 更新标准版，检查设置 `chat.disableAIFeatures` 和账号权限。[官方排错](https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting) |
-| App 可用，CLI 不可用 | 先核对账号。学校或组织可分别管理两种入口的权限。 |
-| 终端找不到 `copilot` | 重开终端。用 npm 安装的同学可用 `node -v` 检查版本，再检查全局可执行目录是否在 PATH 中。 |
-| 找不到测试文件 | 确认打开的是包含 `cases` 的文件夹，重新附上 `test_duration.py`。 |
-| 用量耗尽或网络中断 | 用文本编辑器读测试，在计算器复算。联网后查看 [GitHub 服务状态](https://www.githubstatus.com/)和账号用量。 |
-
-**换成自己的项目时**，先移出密钥、个人信息和未获授权的研究材料。按学校规定处理数据，需要时到 [Copilot 设置](https://github.com/settings/copilot/features)核对个人数据选项。[不同方案的数据政策](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies)
+遇到问题先核对账号和打开的目录，再查 [VS Code 排错](https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting)或 [GitHub 服务状态](https://www.githubstatus.com/)。

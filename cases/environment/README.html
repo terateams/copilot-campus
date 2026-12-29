@@ -1,27 +1,48 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让 Agent 搭好开发环境</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拿到同学的代码，怎么让它在我的电脑上跑起来？</title><style>
 *{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
-img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>让 Agent 搭好开发环境</h1>
-<p><a href="../../media/07.mp4">命令回放</a> · <a href="terminal.txt">真实命令与标准输出摘录</a> · <a href="verify.py">运行脚本</a> · <a href="test_duration.py">测试</a></p>
-<p>先在一个空文件夹只放入本目录的两个 Python 文件，读一遍代码。需要已装带 venv 的 Python 3。Copilot CLI 的演示在 macOS 运行，记录省略会话标识和本机路径，用退出码标注结果。回放重排了等待时间。</p>
-<h2>交给 Agent 的任务</h2>
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>拿到同学的代码，怎么让它在我的电脑上跑起来？</h1>
+<p>同学发来两个 Python 文件，说它们能算出论文里的 <strong>55.8%</strong>。换到你的电脑上，怎么知道它们真能跑？</p>
+<p>先看<a href="../../media/07.mp4">命令回放</a>的最后几行。Copilot 在终端里建了一个文件夹，还跑了一次测试。<a href="terminal.txt">实际运行记录</a>里有三处值得看。</p>
+<div><table>
+<thead>
+<tr>
+<th>屏幕上出现什么</th>
+<th>能看出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.venv/bin/python -m unittest -v</code></td>
+<td>这次用的是项目文件夹里的 Python。</td>
+</tr>
+<tr>
+<td><code>Ran 1 test</code> 和 <code>OK</code></td>
+<td>找到了一项测试，而且通过了。</td>
+</tr>
+<tr>
+<td><code>[exit 0]</code></td>
+<td>命令正常结束。这里的 0 是程序报告的退出码。</td>
+</tr>
+</tbody>
+</table></div>
+<p>打开<a href="test_duration.py">测试文件</a>，里面只有一道计算题。对照组平均花 160.89 分钟，另一组花 71.17 分钟，算出来确实少了约 55.8%。这两个数从哪里来，还得顺着<a href="../research/evidence.html">研究笔记</a>去看<a href="https://arxiv.org/pdf/2302.06590v1#page=5">原论文第 5 页</a>。</p>
+<h2>怎么让 Copilot 动手？</h2>
+<p>先建一个空文件夹，只放入 <a href="verify.py">verify.py</a> 和 <a href="test_duration.py">test_duration.py</a>。读一遍代码，再用 Copilot 打开这个文件夹。</p>
 <blockquote>
-<p>只在当前目录搭建 Python 虚拟环境。依次运行下面三条命令并报告结果。禁止联网安装依赖或更改系统配置。遇到权限请求先停下来。</p>
+<p>看看电脑上有没有 Python 3。只在当前文件夹建一个名叫 .venv 的虚拟环境，运行 verify.py，把实际执行的命令和测试结果给我看。不要联网装东西，也不要改系统设置。需要额外权限时先停下。</p>
 </blockquote>
+<p>这里的 <strong>Agent</strong> 指能替你执行这些操作的助手。<strong>虚拟环境</strong> 就是为这个项目单独准备的一套 Python 和配套的包，方便不同项目用不同版本。</p>
+<p>每次确认前，看清它要执行哪条命令、会改哪里的文件。虚拟环境里的程序仍然能读写你有权访问的文件，所以也要检查脚本内容。</p>
+<h2>课后自己跑一遍</h2>
+<p>下面三行依次检查版本、创建 <code>.venv</code>、运行测试。<a href="verify.py">verify.py</a> 会找到刚建好的环境，再用里面的 Python 运行测试。</p>
 <pre><code class="language-sh">python3 --version
 python3 -m venv .venv
 python3 verify.py
 </code></pre>
-<p>在 Windows 使用 <code>py -3</code> 替换 <code>python3</code>。脚本会查找 Windows 版本的解释器。若环境里没有 venv 支持，先按所在系统的 Python 官方安装方法补齐。</p>
-<h2>看哪里</h2>
-<ol>
-<li>第一步只读版本。第二步创建本地目录。第三步执行刚读过的项目脚本。逐条检查命令和影响范围，别给所有解释器命令永久放行。</li>
-<li>展开第三步。脚本调用虚拟环境内的解释器，并输出实际测试命令。应该有一项测试、OK 和退出码 0。</li>
-<li>打开 <a href="test_duration.py">test_duration.py</a>，独立验算 1 − 71.17 ÷ 160.89。这个测试验证给定数字的运算，不能证明它们来自哪篇论文。继续查<a href="../research/evidence.html">研究证据卡</a>。</li>
-</ol>
-<p>虚拟环境隔离包依赖，脚本仍以当前用户权限运行。把未审阅的代码放进虚拟环境并不会限制它读写本机文件。</p></article></html>
+<p>需要已安装带 <code>venv</code> 的 Python 3。Windows 把 <code>python3</code> 换成 <code>py -3</code>。如果提示缺少 <code>venv</code>，先按本机系统的 Python 官方安装说明补齐。本次回放使用 macOS 上的 Copilot CLI，缩短了等待时间，省略了会话编号和本机路径。</p></article></html>

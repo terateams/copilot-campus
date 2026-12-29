@@ -22,7 +22,7 @@ h2{margin:0 0 0;font-size:21px;color:#1b5ca9;letter-spacing:1px}
 article{display:flex;flex-direction:column;height:438px;justify-content:space-between}
 dl,dt,dd{margin:0}dl{padding-top:12px;border-top:1px solid #c5d4e4}
 dt{font-size:23px;font-weight:630;line-height:1.4}dd{margin-top:7px;font-size:21px;color:#344d67;line-height:1.52}
-aside{display:grid;align-items:baseline;grid-template-columns:129px auto;background:#eff5fc;margin-top:25px;font-size:21px;line-height:1.48;padding:17px 24px;border-left:4px solid #276bbd;min-height:94px}
+aside{display:grid;align-items:baseline;grid-template-columns:149px auto;background:#eff5fc;margin-top:25px;font-size:21px;line-height:1.48;padding:17px 24px;border-left:4px solid #276bbd;min-height:94px}
 aside b{color:#185593}
 footer{margin-top:auto;padding-top:16px;color:#527093;border-top:1px solid #cedbe9}
 a{color:#1a5bae;text-decoration:none;font-weight:550}footer div{display:flex;gap:34px}
@@ -39,7 +39,7 @@ document.body.innerHTML=lessons.map((page,i)=>{
  return '<section><header><b>GitHub Copilot　 /　 工程实践课</b><span>TERATEAMS　　'+groups[page.group]+'　　'+n+' / 12</span></header>'+
  '<h1><b>'+n+'</b>'+page.title+'</h1><p>'+page.lead+'</p><main><figure><img src="../figures/'+n+'.svg"><figcaption><b>图 '+n+'</b>'+page.figure+'</figcaption></figure>'+
  '<article><h2>核心问题</h2>'+page.qa.map(([q,a])=>'<dl><dt>'+q+'</dt><dd>'+a+'</dd></dl>').join('')+'</article></main>'+
- '<aside><b>任务示例</b><span>'+page.task+'</span></aside><footer><a href="'+root+'#'+n+'">在线课件　↗</a><div>'+
+ '<aside><b>可以这样问</b><span>'+page.task+'</span></aside><footer><a href="'+root+'#'+n+'">在线课件　↗</a><div>'+
  page.links.map(([title,v])=>'<a href="'+url(v)+'">'+title+'　↗</a>').join('')+'<a href="'+root+'media/'+n+'.mp4">播放短片　0:'+pad(Math.round(times[i]/30))+'　↗</a></div></footer></section>';
 }).join('')
 </script>
