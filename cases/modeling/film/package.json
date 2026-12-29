@@ -1,0 +1,9 @@
+{
+  "name": "celadon-movie",
+  "private": true,
+  "scripts": { "render": "node capture.mjs" },
+  "dependencies": {
+    "playwright-core": "1.66.1",
+    "three": "0.187.0"
+  }
+}

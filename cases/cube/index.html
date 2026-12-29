@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>三阶魔方 · Three.js 实验</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 40 44" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="m20 2 18 10v20L20 42 2 32V12zM2 12l18 10 18-10M20 22v20M11 7l18 10v20M29 7 11 17v20M2 22l18 10 18-10"/></svg>
+<h1>三阶魔方</h1>
+<span>Three.js <i>/</i> 空间变换</span>
+</header>
+<section class="workspace">
+<div id="stage">
+  <canvas aria-label="拖动魔方以旋转视角"></canvas>
+  <div class="top"><strong id="state" role="status"></strong><button id="home">重置视角</button></div>
+  <div class="bottom">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v5"/></svg>拖动旋转视角</span>
+    <span id="operation"></span>
+  </div>
+</div>
+<aside>
+  <h2>转动单层</h2>
+  <p>正对所选面，每次转动 90°</p>
+  <div id="moves"><small>面</small><small>顺时针</small><small>逆时针</small></div>
+  <div class="tools">
+   <button id="shuffle">打乱</button>
+   <button id="undo">撤销一步</button>
+   <button id="restore">逆序复原</button>
+  </div>
+</aside>
+</section>
+<footer><h2>操作记录</h2><output id="count">0 步</output><ol id="log"></ol></footer>
+</main>
+<script src="cube.bundle.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>决策 001 · 魔方课堂版保留 WebGL 2</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>决策 001 · 魔方课堂版保留 WebGL 2</h1>
+<p><strong>问题</strong>　Three.js 提供 WebGPU 入口，是否立即替换课堂版渲染器？</p>
+<p><strong>记录</strong>　使用课堂版的 Three.js 0.180.0。Copilot CLI 搜索到两个已合并的 PR。在上游 r171 的版本记录里核对后，另做了<a href="../github/README.html">隔离实验</a>。</p>
+<p><strong>结果</strong>　在本次浏览器测试中，WebGPU、强制 WebGL 2、模拟缺少 WebGPU 后自动回退的路径，都能完成规定动作并复原。实验只说明功能表现。没有在教室真机上测帧率、启动时间与能耗。</p>
+<p><strong>选择</strong>　保留可直接打开的课堂版本。需要改选型时，在同一设备、同一画幅、相同转动序列下测量冷启动时间与帧时间分布，附上机型、浏览器、截图和日志再讨论。</p></article></html>

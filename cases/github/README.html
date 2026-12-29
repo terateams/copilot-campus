@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从 Three.js 的两个 PR 到一次魔方实验</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>从 Three.js 的两个 PR 到一次魔方实验</h1>
+<p><strong>换用 WebGPU，教室里的旧电脑还能转动魔方吗？</strong> 保留<a href="../cube/index.html">原版魔方</a>，在独立页面改渲染器。初步结果是两种后端都能完成同一套动作。课堂继续用原版，性能收益仍需单独测量。</p>
+<p><img alt="同一步 R，左侧是 WebGPU，右侧是 WebGL 2" src="both.jpg" /></p>
+<h2>让 Copilot 从公开项目找证据</h2>
+<blockquote>
+<p>搜索 mrdoob/three.js 已合并的 PR，关键词 Codesplit WebGL/WebGPU。追到原始问题、发布版本和后续修复。逐条给链接。哪些结论还得在我的电脑上验证？</p>
+</blockquote>
+<p>需要给当前会话启用 GitHub 搜索工具及相应读取权限。没有工具时，在 <a href="https://github.com/mrdoob/three.js/pulls?q=is%3Apr+is%3Amerged+Codesplit+WebGL%2FWebGPU">GitHub 搜索页</a> 查找，把原文交给 Copilot 整理。可对照<a href="search.txt">本次 GitHub CLI 检索记录</a>。</p>
+<div><table>
+<thead>
+<tr>
+<th>查到的原始资料</th>
+<th>对项目决策有何用处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/mrdoob/three.js/issues/29156">Issue #29156</a> → <a href="https://github.com/mrdoob/three.js/pull/29404">PR #29404</a></td>
+<td>WebGL 与 WebGPU 入口分开，共用核心代码。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mrdoob/three.js/pull/29644">PR #29644</a> → <a href="https://github.com/mrdoob/three.js/releases/tag/r171">r171 发布记录</a></td>
+<td>第二个 PR 修正了打包工具解析 WebGPU 插件的问题。2024 年 11 月 29 日发布的 r171 同时收录两项改动。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mrdoob/three.js/releases/tag/r188">r188 发布记录</a></td>
+<td>2026 年 12 月 21 日的记录里，#36087 还在修正 WebGL 后端的帧缓冲释放。插件和回退路径都值得测。</td>
+</tr>
+<tr>
+<td><a href="https://threejs.org/docs/pages/WebGPURenderer.html">WebGPURenderer 文档</a></td>
+<td>默认先尝试 WebGPU，设备不支持时尝试 WebGL 2。页面能打开，仍要看实际启用的后端。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>把它变成一个可审查的改动</h2>
+<ol>
+<li><strong>Issue</strong>　写明限制。只验证渲染器切换，保留现有 Three.js 0.180.0 和魔方逻辑。</li>
+<li><strong>分支与 PR</strong>　在自己的项目建 <code>experiment/webgpu</code>，让 Copilot 改初始化、显示实际后端，并把同一步操作的两张截图附到 PR。</li>
+<li><strong>CI 与人工审查</strong>　持续集成运行 <code>node --test cases/cube/src/logic.test.js</code> 核对 54 个色片。审查者还要在目标设备复做下表，检查画面和步数。打不开或看不清时保留原版。</li>
+</ol>
+<h2>魔方验收矩阵</h2>
+<p>在本目录用 Node.js 22 或更新版本运行。首次安装依赖需要网络。<a href="experiment.mjs">实验脚本</a>在内存里构建对照页，只监听本机。打开终端显示的地址，用页面顶部的链接切换模式。</p>
+<pre><code class="language-sh">npm ci --prefix ../cube
+node experiment.mjs
+</code></pre>
+<p>每次从复原状态开始，依次点 <strong>R、U、U′、R′</strong>，再点「逆序复原」。课堂实测使用 macOS 上的 Chromium 151。</p>
+<div><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>页面显示的后端</th>
+<th>四步后</th>
+<th>逆序复原后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动选择</td>
+<td><a href="gpu.jpg">WebGPU 截图</a></td>
+<td>已复原，4 步</td>
+<td>0 步</td>
+</tr>
+<tr>
+<td>强制 WebGL 2</td>
+<td><a href="gl.jpg">WebGL 2 截图</a></td>
+<td>已复原，4 步</td>
+<td>0 步</td>
+</tr>
+<tr>
+<td>模拟浏览器没有 WebGPU 接口</td>
+<td>自动回到 WebGL 2</td>
+<td>已复原，4 步</td>
+<td>0 步</td>
+</tr>
+</tbody>
+</table></div>
+<p>两张截图均取自第一步 R，便于核对前面最右一列的颜色和方向。第三行是额外的浏览器模拟，仍需在教室旧电脑上确认。4 项逻辑测试通过，只能说明转动规则正确。要比较帧率，需固定设备、分辨率和动作序列再测。</p></article></html>

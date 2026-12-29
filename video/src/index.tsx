@@ -1,34 +1,50 @@
-import {Cli} from './Cli'
-import React from 'react'
-import {AbsoluteFill,Sequence,Composition,registerRoot,useCurrentFrame,staticFile} from 'remotion'
-import {Audio} from '@remotion/media'
-import {boards,titles} from './boards'
-import {Visual} from './Visual'
-import {Pocket,paper,ink,blue,family,ramp} from './Seats'
-import shots from './timing.json'
-import cuts from '../cuts.json'
-const num=(i:number)=>String(i+1).padStart(2,'0')
-const ChapterShot=({id}:{id:number})=>{
- const frame=useCurrentFrame(),b=boards[id],ch=Math.floor(id/4),shot=shots[id]
- const subs=shot.subs.filter(([at])=>Number(at)<=frame)
- return <AbsoluteFill style={{fontFamily:family,color:ink,background:paper,padding:'60px 105px 0',fontVariantNumeric:'tabular-nums'}}>
- <Sequence from={6}><Audio src={staticFile(shot.f)}/></Sequence>
- <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',height:66,borderBottom:'3px solid '+ink,paddingBottom:27,fontWeight:800,fontSize:32}}>
- <div style={{display:'flex',alignItems:'center',gap:22}}><span style={{color:blue,fontFamily:'Menlo,monospace',fontSize:40}}>&gt;_</span> GitHub Copilot　/　大学实作课</div>
- <span style={{color:blue}}>{num(ch)}　{titles[ch]}　　 {id%4+1} / 4</span></div>
- <div style={{fontSize:86,lineHeight:1.28,fontWeight:900,marginTop:45,letterSpacing:-2,translate:'0 '+(1-ramp(frame,0,13))*14+'px'}}>{b[0]}</div>
- <div style={{fontWeight:600,color:blue,fontSize:41,marginTop:12}}>{b[1]}</div>
- <div style={{height:535,display:'flex',justifyContent:'center',flexDirection:'column',marginTop:4}}><Visual id={id} n={shot.n}/></div>
- <div style={{position:'absolute',left:0,top:911,right:0,bottom:0,background:ink,display:'flex',alignItems:'center',justifyContent:'center',fontSize:49,fontWeight:650,color:'white',paddingBottom:12}}>{subs.length?subs[subs.length-1][1]:''}</div>
- <div style={{position:'absolute',height:12,bottom:0,left:0,width:((id%4+frame/shot.n)*25)+'%',background:'#ffda44'}}/>
+import React from 'react';
+import {AbsoluteFill,Composition,OffthreadVideo,registerRoot,Sequence,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
+import {Audio} from '@remotion/media';
+import cuts from './timing.json';
+import './art.js';
+
+const font='-apple-system, BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+const mono='Menlo,Consolas,monospace';
+const num=(n:number)=>String(n).padStart(2,'0');
+const titles=['GitHub Copilot 的工作方式','账号、安装与三个入口','提示词与验收标准','本地仓库里的知识库','自定义 Skill 与 MCP','CutMac 的清理边界','Agent 搭建开发环境','从 GitHub 搜索到代码审查','Three.js 魔方','Blender 建模与 Remotion','研究写作与交叉验证','石家河里 · 2046'];
+const film:Record<number,string[]>={
+ 9:['观察视角','转层与逆操作','打乱 16 步','撤销一步','逆序复原','六面复核'],
+ 10:['半剖面','旋转成面','瓶壁厚度','瓶口倒角','青釉反射','环绕检查'],
+ 12:['两馆上空','稻田低飞','博物馆入口','朱家泊水岸','石北路街铺','东河夜景']
+};
+const ease=(x:number)=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const Section=({id}:{id:number})=>{
+ const f=useCurrentFrame(), {width}=useVideoConfig(), c=cuts[id-1];
+ const j=c.shots.reduce((n,x,k)=>f>=x.start?k:n,0), line=c.shots[j];
+ const caption=line.subs.find(v=>v.fromFrame<=f&&v.toFrame>f);
+ const local=f-line.start,p=local/line.n,enter=ease(local/13), filme=film[id];
+ const plate=(globalThis as any).coursePlate;
+ return <AbsoluteFill style={{background:'#0c1624',fontFamily:font,color:'#f3f8fc',overflow:'hidden'}}>
+ {filme&&<OffthreadVideo src={staticFile('footage/'+num(id)+'.mp4')} muted style={{position:'absolute',width:'100%',height:'100%'}}/>}
+ <div style={{width:1920,height:1080,position:'absolute',transformOrigin:'top left',transform:'scale('+width/1920+')'}}>
+ {filme?<><AbsoluteFill style={{background:'linear-gradient(180deg,rgba(6,14,25,0.55),transparent 19%,transparent 76%,rgba(6,14,25,0.68))'}}/>
+ {id===9?<div style={{position:'absolute',left:0,top:0,width:1920,height:99,background:'#0d1928'}}/>:null}
+ <div style={{position:'absolute',left:76,top:id===9?26:55,display:'flex',alignItems:'center',fontSize:32,fontWeight:600,textShadow:'0 1px 6px #0009'}}>
+ <span>{titles[id-1]}</span><span style={{margin:'0 28px',width:1,height:31,background:'#f3f7f9a8'}}/>
+ <span style={{fontFamily:mono,fontSize:26,marginRight:20}}>{num(j+1)} / 06</span>
+ <span style={{opacity:enter,transform:'translateX('+((1-enter)*14)+'px)'}}>{filme[j]}</span></div>
+ <div style={{position:'absolute',right:76,top:id===9?47:76,display:'flex',gap:8}}>{filme.map((_,k)=><div key={k} style={{height:5,width:48,background:'#ffffff55'}}><div style={{height:5,background:'white',width:100*(k===j?p:k<j?1:0)+'%'}}/></div>)}</div></>:
+ <><div style={{position:'absolute',left:93,top:58,right:93,display:'flex',alignItems:'center',gap:28}}>
+ <span style={{fontFamily:mono,fontSize:35,color:'#71dbd1'}}>{num(id)}</span><span style={{fontSize:47,fontWeight:600}}>{titles[id-1]}</span>
+ <span style={{marginLeft:'auto',fontFamily:mono,fontSize:24,color:'#a2b7cd'}}>TERATEAMS　 /　 COPILOT</span></div>
+ <div style={{position:'absolute',top:158,left:92,width:1736,height:718,opacity:ease((f+5)/18)}} dangerouslySetInnerHTML={{__html:plate(id,j,p)}}/>
+ <div style={{position:'absolute',top:907,left:92,right:92,display:'flex',gap:9}}>{c.shots.map((_,k)=><div key={k} style={{height:4,flex:1,background:'#293d52'}}><div style={{height:4,background:'#66d7c9',width:100*(j>k?1:j===k?p:0)+'%'}}/></div>)}</div></>}
+ {caption&&<div style={{position:'absolute',bottom:56,left:60,right:60,display:'flex',justifyContent:'center'}}>
+ <div style={{fontSize:46,fontWeight:550,letterSpacing:1.5,lineHeight:1.4,padding:'7px 23px 9px',background:filme?'rgba(4,13,23,0.78)':'transparent',borderRadius:6}}>{caption.text}</div></div>}
+ </div>
+ {c.shots.map(s=><Sequence from={s.start+s.offset} durationInFrames={s.n-s.offset} key={s.file}><Audio src={staticFile(s.file)}/></Sequence>)}
  </AbsoluteFill>
-}
-const Lesson=({chapter=0}:{chapter?:number})=><AbsoluteFill>{shots.map((s,i)=>chapter&&Math.floor(i/4)!==chapter-1?null:<Sequence key={i} from={s.start-(chapter?cuts[chapter-1][0]:0)} durationInFrames={s.n} name={boards[i][0]}><ChapterShot id={i}/></Sequence>)}</AbsoluteFill>
-const base={fps:30,width:1920,height:1080}
+};
+const Course=()=> <AbsoluteFill>{cuts.map((s,k)=><Sequence key={k} from={s.start} durationInFrames={s.n}><Section id={k+1}/></Sequence>)}</AbsoluteFill>
+const base={fps:30,width:1920,height:1080};
 const Root=()=> <>
- <Composition id="Course" component={Lesson} {...base} durationInFrames={shots.reduce((a,b)=>a+b.n,0)} defaultProps={{chapter:0}}/>
- {cuts.map(([,n],i)=><Composition id={'Lesson-'+num(i)} key={i} component={Lesson} durationInFrames={n} {...base} defaultProps={{chapter:i+1}}/>)}
- <Composition id="CopilotReplay" component={Cli} {...base} durationInFrames={1080}/>
- <Composition id="Seats" component={Pocket} {...base} durationInFrames={600}/>
-</>
-registerRoot(Root)
+ {cuts.map((c,k)=><Composition key={k} {...base} {...(k===11?{width:3840,height:2160}:{})} id={'Part'+num(k+1)} component={Section} defaultProps={{id:k+1}} durationInFrames={c.n}/>)}
+ <Composition {...base} id="Course" component={Course} durationInFrames={cuts.reduce((s,c)=>s+c.n,0)}/>
+ </>;
+registerRoot(Root);

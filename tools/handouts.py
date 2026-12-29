@@ -3,26 +3,28 @@ from pathlib import Path
 import re,html,json
 import markdown
 styles="""
-*{box-sizing:border-box} body{background:#fbf9f1;color:#152541;font:18px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
-article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:2.05em}h2{margin-top:1.65em;padding-top:.9em;border-top:2px solid #182440}h3{color:#244ccc}
-a{color:#184acc;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:6px solid #244fe7;padding:.65em 1.1em;background:#e5edff;margin:1em 0}
-pre{border-radius:12px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#e1e9fe}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
 """
-for name in ['guide/setup','guide/teacher','lab/README','lab/acceptance','research/evidence','research/answer','research/README','lab/copilot/README','video/README','lab/replay/README']:
- path=Path(name+'.md')
+files=[*Path('cases').rglob('*.md'),Path('guide/setup.md'),Path('guide/teacher.md'),Path('video/README.md'),Path('.github/skills/research-audit/SKILL.md')]
+for path in files:
+ if 'node_modules' in path.parts:continue
+ name=str(path.with_suffix(''))
  root='../'*name.count('/')
- doc=markdown.markdown(path.read_text(),extensions=['tables','fenced_code','sane_lists'])
+ source=path.read_text()
+ if source.startswith('---'):source='# 研究与引用核查\n\n```markdown\n'+source+'\n```'
+ doc=markdown.markdown(source,extensions=['tables','fenced_code','sane_lists'])
  def replace(m):
   href=m[1]
   clean=href.split('#')[0]
-  if clean.startswith('http') or '.github/' in clean or not clean.endswith('.md'):return m[0]
+  if clean.startswith('http') or not clean.endswith('.md'):return m[0]
   if (path.parent/clean).with_suffix('.html').exists() or (path.parent/clean).is_file():return 'href="'+href.replace('.md','.html')+'"'
   return m[0]
  doc=re.sub(r'href="([^"]+)"',replace,doc).replace('<table>','<div><table>').replace('</table>','</table></div>')
- title=html.escape(path.read_text().splitlines()[0].strip('# '))
- path.with_suffix('.html').write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><article><a class="top" href="{root}index.html">← GitHub Copilot　/　大学实作课</a>{doc}</article></html>')
-p=Path('src/lessons.js')
-p.write_text(p.read_text().split('const skillText=')[0]+'const skillText='+json.dumps(Path('.github/skills/check-signups/SKILL.md').read_text(),ensure_ascii=False)+'\n')
+ title=html.escape(source.splitlines()[0].strip('# '))
+ path.with_suffix('.html').write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><article><a class="top" href="{root}index.html">← GitHub Copilot　/　工程实践课</a>{doc}</article></html>')

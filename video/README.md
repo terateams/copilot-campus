@@ -1,27 +1,37 @@
-# 用 Remotion 重做这节课
+# 用 Remotion 把课程做成视频
 
-本目录是能独立预览的 Remotion 4 工程。已生成的影片放在上一级 [media/course.mp4](../media/course.mp4)。只想看课可以直接播放。编辑建议 Node.js 22.13+ 或 24，安装依赖和浏览器首次运行需要网络。请使用带简体中文字体的系统。
+[全课精编](../media/course.mp4) · [字幕](../media/course.srt) · [逐句口播稿](script.txt) · [石家河 4K](../media/12.mp4)
 
-在仓库根目录运行以下命令。
+全课精编约 4 分 41 秒，供复习或课前预览。课堂按 12 个主题分别播放，讲解停顿由教师掌握。每段 19 至 30 秒，30 fps，画面内有中文字幕，音轨为 Qwen3-TTS「口播男声」。未加音乐。
+
+## 青釉瓶这一段如何制作
+
+1. [Blender 工程](../cases/modeling/README.md)中准备剖面、旋转、厚度与倒角。根据建模数据在 Three.js 中录制 900 帧。
+2. 打开 [src/index.tsx](src/index.tsx) 的 Part10。每 150 帧切换一个观察角度，瓶口特写对齐第三句旁白。逐帧看尺寸线与字幕是否冲突。
+3. 口播以“句”为单位。用本机 qwentts 角色“口播男声”和“口播”风格合成，再用 FFmpeg 的 atempo=1.25 在不升调的情况下提速，修剪首尾并统一响度。成品分句在 public/voice，保留剪辑所需音频。原始音色参考和个人工具环境不随项目分发。
+
+## 编辑与重新渲染
+
+需要 Node.js 22.13+、npm、Python 3、ffmpeg 和 ffprobe。首次安装或下载浏览器需要联网。中文字体建议苹方或微软雅黑。在 video 目录运行。
 
 ```sh
-cd video
 npm ci
 npm run dev
 ```
 
-在 Studio 打开 Course 查看全片，Lesson-01 到 Lesson-12 查看单章，Seats 查看 20 秒无声分镜，CopilotReplay 查看 36 秒真实问答回放。下面两条分别导出第一章和座位练习。
+Studio 可选 Part01 至 Part12 或 Course。第 12 章是 3840 × 2160，合辑是 1920 × 1080。改旁白时替换对应 MP3 和 script.txt 中的一行。分章之间保留空行，保持各章句数与镜头一致。重新生成时间表与图后再导出。
 
 ```sh
-npx remotion render src/index.tsx Lesson-01 ../media/01.mp4
-npx remotion render src/index.tsx Seats ../media/seats.mp4
+python3 timing.py
+node figures.cjs
+npm run lint
+python3 export.py
 ```
 
-## 对照文件编辑
+只渲染一段可用 `npx remotion render src/index.tsx Part10 ../media/10.mp4 --crf=18 --overwrite`。已具备全部短片时用 `python3 export.py --assemble` 更新合辑。字幕时间按句长与标点估分，换词后请试听。
 
-- [boards.ts](src/boards.ts) 存 48 个镜头的标题和展示数据。[Visual.tsx](src/Visual.tsx) 驱动图表、文字、终端与时间轴。[Seats.tsx](src/Seats.tsx) 是可拆用的座位演示。[index.tsx](src/index.tsx) 注册所有合成。
-- [script.txt](script.txt) 每个非空行对应一段旁白，四段一章。[voice/00.mp3](public/voice/00.mp3) 是 48 段已生成的 Qwen3-TTS CustomVoice · Serena 中文语音。改稿后替换同名 MP3，保持顺序与 48 段总数。无需下载模型就能使用现有配音。
-- 在本目录运行 `python3 timing.py`，用 FFprobe 读取每个片段，重建帧号、字幕和切分点。画内字幕按句子长度近似分配，重要术语建议试听调整。全片与分章同步导出用 `python3 export.py`，需要 FFmpeg、FFprobe 和可用的 H.264 编码器。导出会替换同名影片，编辑前可另留副本。
-- 时长有变化时，同步课件中显示的章节秒数和全片时间。输出后验证 1080p、音轨、读数、字幕和末帧，并用教室设备试播。[CLI 问答回放](src/Cli.tsx)读取 [cli.json](src/cli.json) 里保存的模拟数据和两次原始回复，提示词使用摘录。[终端实测回放](../lab/replay/README.md) 另行制作。
+## 画面来源
 
-产品操作画面是教学图解，实际界面以登录后的客户端为准。图示和旁白仅用于这套非官方课程。
+- [src/art.js](src/art.js) 驱动九段动态图解，按镜头动态绘制，亦生成十二张独立 SVG。
+- 07 按 Copilot CLI 的[真实记录](../cases/environment/terminal.txt)重建终端节奏，省去等待和账号信息。
+- [09 魔方](../cases/cube/README.md)、[10 青釉瓶](../cases/modeling/README.md)、[12 石家河](../cases/shijiahe/README.md)使用 public/footage 中的实际三维画面。Remotion 合成镜头标注、口播、进度与字幕。

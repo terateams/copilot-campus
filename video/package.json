@@ -1,7 +1,7 @@
 {
   "name": "campus-video",
   "version": "1.0.0",
-  "description": "GitHub Copilot 大学实作课 · 12 章 Remotion 精讲与座位动画",
+  "description": "GitHub Copilot 大学实作课 · 12 章 Remotion 工程案例与可复现演示",
   "repository": {
     "type": "git",
     "url": "https://github.com/terateams/copilot-campus.git",

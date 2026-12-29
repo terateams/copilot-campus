@@ -1,40 +1,40 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Copilot 上手单</title><style>
-*{box-sizing:border-box} body{background:#fbf9f1;color:#152541;font:18px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
-article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:2.05em}h2{margin-top:1.65em;padding-top:.9em;border-top:2px solid #182440}h3{color:#244ccc}
-a{color:#184acc;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:6px solid #244fe7;padding:.65em 1.1em;background:#e5edff;margin:1em 0}
-pre{border-radius:12px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#e1e9fe}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><article><a class="top" href="../index.html">← GitHub Copilot　/　大学实作课</a><h1>GitHub Copilot 上手单</h1>
-<p><strong>上课先选一个入口。</strong> 想边读边写代码，选 VS Code。想同时跟进几个任务，选桌面 App。想在项目目录里跑测试，选 CLI。三者都可以用同一个 GitHub 账号。没有网络或账号时，先打开<a href="../lab/signups.csv">夜读计划报名表</a>，用纸笔推算有效人数。</p>
+</style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 上手单</h1>
+<p><strong>先选一个入口。</strong> 在编辑器里读代码用 VS Code，同时跟进几个项目用 Copilot 桌面 App，习惯在终端工作用 Copilot CLI。课堂不需要现场登录。课后用自己的账号完成下面一次只读练习即可。</p>
+<p><a href="https://terateams.github.io/copilot-campus/">在线课件</a> · <a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载项目 ZIP</a> · <a href="https://github.com/terateams/copilot-campus">课程仓库</a></p>
 <h2>1　获取使用资格</h2>
 <ol>
-<li>用自己的 <a href="https://github.com/signup">GitHub 账号</a>登录。课堂可以先用 <a href="https://github.com/github-copilot/free_signup">Copilot Free</a>，用量有限，无需购买付费方案。</li>
-<li>申请学生权益时，打开 <a href="https://github.com/settings/education/benefits">Education benefits</a>，点 <strong>Start an application</strong>。按页面要求验证学校邮箱或提交在读证明。材料只交给官方申请页，别贴进聊天或发到班群。<a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student">申请条件与证明材料</a></li>
-<li>获批后回到权益页，在师生免费资源区点 <strong>Learn more</strong>，按提示激活 <strong>Copilot Student</strong>。教育认证与激活分两步完成，权益可能需要几天才显示。若只看到付费结账页，先退出，过几天重试。持续异常再联系 <a href="https://support.github.com/">GitHub Support</a>。<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">官方学生激活指南</a></li>
+<li>登录或<a href="https://github.com/signup">注册 GitHub 账号</a>。可以先开通有用量限制的 <a href="https://github.com/github-copilot/free_signup">Copilot Free</a>，做练习无需先购买付费方案。</li>
+<li>想申请学生权益，进入 <a href="https://github.com/settings/education/benefits">Education benefits</a>，选择 <strong>Start an application</strong>。按要求验证学校邮箱或提交在读证明。证明材料只交给官方申请页。<a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student">申请条件与材料</a></li>
+<li>教育认证通过后，回到权益页，在师生免费资源区点 <strong>Learn more</strong>，按提示激活 <strong>Copilot Student</strong>。如果只显示付费结账页，先退出，等几天再试。仍未恢复可联系 <a href="https://support.github.com/">GitHub Support</a>。<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">官方学生激活指南</a></li>
 </ol>
-<h2>2　任选一个入口，做同一个小实验</h2>
-<p>先把课程项目解压到单独文件夹。检查来源和文件内容后，再信任这个目录。第一次练习只需要读文件，暂时不用启动 MCP 服务。</p>
+<h2>2　准备同一个问题</h2>
+<p>把 ZIP 完整解压到单独的文件夹。找到与 <code>index.html</code> 同级的 <code>cases</code> 目录，打开<a href="../cases/environment/test_duration.py">用时测试</a>。第一次只需要读这四行代码，不用安装 Python、运行命令或启用 MCP。</p>
 <blockquote>
-<p>请只读 lab/signups.csv。告诉我表头和数据行数，再列出两种会让行数与人数不同的情况。不要改文件、访问外部网站或发送消息。</p>
+<p>只读 cases/environment/test_duration.py。71.17 和 160.89 哪个是分母？这个公式算的是谁相对谁少用了多少时间？只凭文件能确定两组人的身份吗？不要改文件、运行命令或访问其他资料。</p>
 </blockquote>
-<h3>VS Code ｜ 边读边问</h3>
+<h2>3　选择一个入口</h2>
+<h3>VS Code ｜ 读代码</h3>
 <ol>
-<li><a href="https://code.visualstudio.com/download">安装新版 VS Code</a>。自 <a href="https://code.visualstudio.com/updates/v1_116">1.116 起</a>，标准发行版已内置 GitHub Copilot Chat。</li>
-<li>点击底部状态栏的 <strong>Copilot</strong> 图标，或在 <strong>Accounts</strong> 里选 <strong>Sign in to use GitHub Copilot</strong>。用开通权益的 GitHub 账号完成浏览器授权。</li>
-<li>在 <strong>File → Open Folder</strong> 打开项目根目录。在 <strong>Chat</strong> 中附上练习 CSV，发送上面的问题。</li>
+<li><a href="https://code.visualstudio.com/download">安装最新版 VS Code</a>。从 <a href="https://code.visualstudio.com/updates/v1_116">1.116 版</a> 开始，标准发行版内置 GitHub Copilot Chat。</li>
+<li>从状态栏的 Copilot 图标或 <strong>Accounts</strong> 菜单进入登录流程。用开通 Copilot 的 GitHub 账号完成浏览器授权。<a href="https://code.visualstudio.com/docs/setup/copilot/">登录与账户切换</a></li>
+<li>通过 <strong>File → Open Folder</strong> 打开课程根目录，在 Chat 中附上 <code>test_duration.py</code>。选择手动审批，关闭这次不用的工具，再发上面的问题。查看返回的算式，确认文件没有改动。</li>
 </ol>
-<p><strong>检查</strong>　状态栏的 Copilot 应显示已启用。自己数一遍，去掉表头应有 8 行。点状态栏还能查看用量。<a href="https://code.visualstudio.com/docs/setup/copilot/">VS Code 登录与账户切换</a></p>
-<h3>GitHub Copilot app ｜ 按任务开会话</h3>
+<h3>GitHub Copilot app ｜ 按项目分会话</h3>
 <ol>
-<li>先在终端输入 <code>git --version</code>，没有版本号就<a href="https://github.com/git-guides/install-git">安装 Git</a>。在 <a href="https://github.com/features/copilot">GitHub Copilot 下载页</a>找到 <strong>GitHub Copilot Desktop App</strong>，按系统和芯片选择安装包。<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app">桌面版支持 Windows、macOS 和 Linux</a>。手机端另有 GitHub Mobile。</li>
-<li>启动后选 <strong>Sign in to GitHub</strong>。在 <strong>Sessions</strong> 旁点加号，选 <strong>Open local folder</strong>，打开课程项目目录。</li>
-<li>新建会话，选中该目录。用 <strong>Plan</strong> 先讨论，或选 <strong>Interactive</strong> 逐步协作，发送练习问题。</li>
+<li>在终端运行 <code>git --version</code>。若未安装，先按<a href="https://github.com/git-guides/install-git">官方指南安装 Git</a>。通过<a href="https://docs.github.com/en/copilot/get-started/quickstart-copilot-app">桌面版快速入门</a>的下载按钮选择适合系统和芯片的安装包。</li>
+<li>启动后选 <strong>Sign in to GitHub</strong>。在侧栏 <strong>Sessions</strong> 旁新建会话，选 <strong>Open local folder</strong>，打开课程根目录。</li>
+<li>确认会话里的项目名称，发送同一问题。回复后检查文件差异。以后同时处理多个项目时，每个项目单独建会话。<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app">桌面版说明</a></li>
 </ol>
-<p><strong>检查</strong>　回答应指出 <code>student_id</code> 和 <code>status</code> 两列。试问后检查 <strong>Changes</strong>，本次不应产生文件改动。以后需要改代码时，在这里逐行看改动前后的差异。<a href="https://docs.github.com/en/copilot/get-started/quickstart-copilot-app">桌面版快速入门</a></p>
-<h3>GitHub Copilot CLI ｜ 在终端里工作</h3>
-<p>打开终端，只执行下表中<strong>一条</strong>适用的安装命令。<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli">系统要求与安装方式</a></p>
+<h3>GitHub Copilot CLI ｜ 在终端工作</h3>
+<p>在终端里只选一条适合本机的命令。<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli">系统要求与安装方式</a></p>
 <div><table>
 <thead>
 <tr>
@@ -44,7 +44,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </thead>
 <tbody>
 <tr>
-<td>Windows，使用 PowerShell 和 WinGet</td>
+<td>Windows，使用 WinGet</td>
 <td><code>winget install GitHub.Copilot</code></td>
 </tr>
 <tr>
@@ -52,51 +52,51 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <td><code>brew install --cask copilot-cli</code></td>
 </tr>
 <tr>
-<td>任意上述系统，已装 Node.js 22 或更新版和 npm</td>
+<td>已装 Node.js 22 或更新版本和 npm</td>
 <td><code>npm install -g @github/copilot</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>在项目根目录打开新终端，依次运行以下命令。</p>
+<p>在课程根目录开一个新终端，依次运行以下命令。</p>
 <pre><code class="language-sh">copilot --version
 copilot
 </code></pre>
-<p>核对当前目录后再确认信任。若未登录，在 <strong>Copilot 会话内</strong>输入 <code>/login</code>，按提示完成<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli">浏览器授权</a>。设备登录码只在自己的登录页输入，投屏时先暂停共享。</p>
-<p><strong>检查</strong>　输入 <code>/help</code> 应出现命令列表。用 <code>@</code> 选取练习 CSV，再发同一个问题。能收到与表头相符的回答，才说明本次在线请求成功。按 <code>Esc</code> 可中止当前操作。<a href="https://docs.github.com/en/copilot/get-started/cli-quickstart">CLI 快速入门</a></p>
-<h2>3　发送之前，检查三件事</h2>
+<p>确认目录和来源可信再继续。若未登录，在 <strong>Copilot 会话内</strong>输入 <code>/login</code>，按提示完成<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli">浏览器授权</a>。投屏时暂停共享，设备登录码只填在自己的登录页。随后发送练习问题。<a href="https://docs.github.com/en/copilot/get-started/cli-quickstart">CLI 快速入门</a></p>
+<h2>4　核对这次回答</h2>
 <ul>
-<li><strong>材料</strong>　练习只用模拟数据。密钥、真实报名名单、未获许可的研究材料都移出练习目录。使用个人 Free 方案时，可在 <a href="https://github.com/settings/copilot/features">Copilot settings</a> 核对模型训练选项，按需设为 <strong>Disabled</strong>。不同方案的<a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">数据政策</a>有区别。关闭训练也要遵守学校的数据使用规定。</li>
-<li><strong>权限</strong>　在 VS Code 的 Copilot 会话里，选手动审批，只启用本题需要的工具。已有规则可能自动放行某些操作。看到请求，先看动作、目标路径及数据去向。确有需要才选 <strong>Allow Once</strong>。统计人数无需上传名单。<a href="https://code.visualstudio.com/docs/agents/run/approvals">工具与权限</a></li>
-<li><strong>结果</strong>　“只读”写进提示词只能表达意图。即使使用 CLI 的 <code>/plan</code>，也要检查外部工具的作用。完成后自己检查文件差异，再独立算一次人数。<a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference">计划模式的边界</a></li>
+<li><strong>检查算式。</strong> 分母是 160.89。先算差值 89.72，再算 <code>89.72 ÷ 160.89 × 100%</code>，保留一位小数得到 55.8%。即 71.17 相比 160.89 少了 55.8%。</li>
+<li><strong>检查证据。</strong> 测试文件只给出数字和期望结果。它没写组名、单位或研究对象。另读<a href="../cases/research/evidence.html">证据卡 A</a>，才能确认这两个数分别是完成任务的 Copilot 组和对照组的平均用时，单位为分钟。</li>
+<li><strong>检查动作。</strong> 对照练习前后的文件。这次不需要运行测试、安装依赖或写入文件。在 VS Code 中，手动审批仍可能受已有放行规则影响。看到请求时先核对动作、路径与数据去向。<a href="https://code.visualstudio.com/docs/agents/run/approvals">工具与审批</a></li>
 </ul>
-<h2>4　卡住时，按现象排查</h2>
+<h2>5　常见问题</h2>
 <div><table>
 <thead>
 <tr>
 <th>现象</th>
-<th>先检查什么</th>
+<th>处理方法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>VS Code 看不到 Copilot</td>
-<td>更新标准版，确认设置中的 <code>chat.disableAIFeatures</code> 没有开启。若处于受限模式，只在确认项目来源后信任该目录。<a href="https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting">官方排错</a></td>
+<td>更新标准版，检查设置 <code>chat.disableAIFeatures</code> 和账号权限。<a href="https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting">官方排错</a></td>
 </tr>
 <tr>
 <td>App 可用，CLI 不可用</td>
-<td>两者的组织权限可分别设置。先核对登录账号，再请管理员检查权限。</td>
+<td>先核对账号。学校或组织可分别管理两种入口的权限。</td>
 </tr>
 <tr>
-<td>找不到 <code>copilot</code> 命令</td>
-<td>重开终端，确认安装命令成功。使用 npm 时运行 <code>node -v</code> 核对版本，并检查 npm 的全局可执行目录是否在 PATH 中。</td>
+<td>终端找不到 <code>copilot</code></td>
+<td>重开终端。用 npm 安装的同学可用 <code>node -v</code> 检查版本，再检查全局可执行目录是否在 PATH 中。</td>
 </tr>
 <tr>
-<td>回答找不到报名表</td>
-<td>检查当前目录是否包含 <code>lab</code>。重新附上那一份 CSV，先只问表头。</td>
+<td>找不到测试文件</td>
+<td>确认打开的是包含 <code>cases</code> 的文件夹，重新附上 <code>test_duration.py</code>。</td>
 </tr>
 <tr>
-<td>用量耗尽或校园网不通</td>
-<td>保留报错，查看 <a href="https://www.githubstatus.com/">GitHub 服务状态</a>。先与同桌各算一次，比较对“有效报名”的定义，课后再重试。</td>
+<td>用量耗尽或网络中断</td>
+<td>用文本编辑器读测试，在计算器复算。联网后查看 <a href="https://www.githubstatus.com/">GitHub 服务状态</a>和账号用量。</td>
 </tr>
 </tbody>
-</table></div></article></html>
+</table></div>
+<p><strong>换成自己的项目时</strong>，先移出密钥、个人信息和未获授权的研究材料。按学校规定处理数据，需要时到 <a href="https://github.com/settings/copilot/features">Copilot 设置</a>核对个人数据选项。<a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">不同方案的数据政策</a></p></article></html>

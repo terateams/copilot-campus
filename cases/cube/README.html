@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 Three.js 写一个三阶魔方</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>用 Three.js 写一个三阶魔方</h1>
+<p>解压后双击 <a href="index.html">index.html</a>，用支持 WebGL 2 的浏览器直接玩。网页和 Three.js 都在本地，无需安装或联网。另有 <a href="../../media/09.mp4">30 秒课堂演示</a>。</p>
+<p><strong>给 Copilot 的第一句话</strong></p>
+<blockquote>
+<p>用 Three.js 做一个能转动的三阶魔方。先写测试，证明右面转四次会回到原位。</p>
+</blockquote>
+<h2>一分钟内能验收什么</h2>
+<p>面对所选面看，R 表示右面顺时针转 90°，R′ 表示反向。可点按钮，也可按 R、L、U、D、F、B，按住 Shift 转反向。</p>
+<div><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>应看到什么</th>
+<th>独立核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拖动视角，点「重置视角」</td>
+<td>视角改变，步数不变</td>
+<td>相机运动与转层分开</td>
+</tr>
+<tr>
+<td>依次点 R、U、U′、R′</td>
+<td>六面恢复原色，记录保留四步</td>
+<td>两个逆操作的顺序相反</td>
+</tr>
+<tr>
+<td>从复原状态点「打乱」，再点「撤销一步」</td>
+<td>步数从 16 变成 15</td>
+<td>最后一条操作从记录中消失</td>
+</tr>
+<tr>
+<td>点「逆序复原」</td>
+<td>计数归零，六面同各自中心色</td>
+<td>拖动检查背面和底面</td>
+</tr>
+</tbody>
+</table></div>
+<h2>为什么能复原</h2>
+<p><a href="src/logic.js">逻辑代码</a>为每个色片记两个整数向量，分别代表位置和朝向。转动一层时，只更新这一层的色片。<a href="src/main.js">绘图代码</a>用 Three.js 在两次状态之间画出旋转动画。即使一直转动，下一步仍然从准确的整数坐标开始。</p>
+<p><a href="https://github.com/talkincode/kidslab/tree/main/src/magic-cube">KidsLab 的魔方课件</a>使用 Three.js，并提供层先法求解器。本例为课堂独立实现，利用本局的操作记录按相反顺序执行逆操作。它只能撤回已记录的动作，无法求解从外部导入的任意局面。</p>
+<h2>自己改一处</h2>
+<p>在本目录用 Node.js 22 或更新版本运行以下命令。测试可单独离线运行。首次安装构建依赖需要网络。</p>
+<pre><code class="language-sh">node --test src/logic.test.js
+npm ci
+npm run build
+</code></pre>
+<p>可以先让 Copilot 修改打乱步数，再检查记录和撤销是否一致。测试还会比较 54 个色片在 1024 次转动并逆序撤回前后的坐标与朝向。</p>
+<p>打包文件 <code>cube.bundle.js</code> 包含 Three.js 0.180.0，见 <a href="THREE-LICENSE.txt">MIT 许可</a>。</p></article></html>

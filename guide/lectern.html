@@ -2,127 +2,133 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Copilot 讲台速查 · 60 分钟主讲</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Copilot · 90 分钟讲台速查</title>
 <style>
-/* 修改下面的 HTML 文字后，在浏览器用 A4 横向、100% 缩放、无页眉页脚打印。 */
-@page { size: A4 landscape; margin: 0; }
-:root { --ink: #142340; --accent: #2049c8; --sun: #ffda44; --gray: #425572; --line: #bbc5d7; --paper: #fff; }
-* { box-sizing: border-box; }
-body, h1, h2, p { margin: 0; }
-body { color: var(--ink); background: #e6ebef; font: 11pt/1.45 "Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; font-variant-numeric: tabular-nums; }
-main { background: var(--paper); width: 296.7mm; height: 209.7mm; margin: 8mm auto; padding: 8mm 11mm 9mm; box-shadow: 0 4px 20px #14234022; display:grid; grid-template-rows: 27mm 1fr 14mm; row-gap: 4mm; }
-header, .heading, .repo, footer, .quick, .cmd { display:flex; align-items:center; }
-header, .cmd, footer { justify-content:space-between; }
-.heading { gap: 4mm; }
-.heading svg { width: 19mm; height: 21mm; }
-h1 { font-size: 23pt; font-weight: 800; letter-spacing: -.55pt; line-height: 1.25; }
-mark { background: linear-gradient(transparent 59%, var(--sun) 59%, var(--sun) 93%, transparent 93%); color: inherit; padding: 0 .45mm; }
-header p { margin-top: 1.3mm; color: var(--gray); font-size: 11.5pt; }
-header p b { color: var(--accent); }
-.repo { gap: 2.8mm; text-align:right; font-size: 11pt; text-decoration: none; color: var(--ink); }
-.repo img { width: 28mm; height: 28mm; image-rendering: pixelated; }
-.repo span { display:block; margin-top: 1mm; font: 10pt/1.5 Menlo,Consolas,monospace; color: var(--accent); }
-.layout { display: grid; grid-template-columns: 168.7mm 99mm; column-gap: 7mm; min-height:0; }
-table { border-collapse:collapse; width:100%; height:100%; table-layout:fixed; }
-col.time { width:21mm; }
-col.chapter { width:40mm; }
-th, td { text-align:left; padding:0 1.5mm; white-space:nowrap; }
-thead { height:10mm; }
-th, .rail h2 { font-size:11pt; border-top:2pt solid var(--ink); font-weight:700; color:var(--ink); }
-th { color:var(--gray); font-size:10pt; }
-td { border-top:.55pt solid var(--line); font-size:10.9pt; }
-td:first-child { font:600 10.8pt Menlo,Consolas,monospace; color:var(--accent); }
-td:nth-child(2) { font-weight:700; }
-td small { font: 9.2pt Menlo,Consolas,monospace; color:var(--gray); margin-right:2mm; }
-tr.pivot { background:#eff4ff; }
-td:last-child { padding-right:0; }
-.rail { display:flex; flex-direction:column; justify-content:space-between; min-height:0; }
-.rail h2 { margin-bottom:1.6mm; padding-top:2.3mm; letter-spacing:.1pt; font-size:12.5pt; }
-.rail h2 span { font-size:10pt; color:var(--gray); font-weight:500; margin-left:2.6mm; }
-.rail p { font-size:10.8pt; line-height:1.7; }
-.quick { gap:1.7mm; margin:2.3mm 0 1.2mm; font-weight:600; font-size:10.2pt; }
-.quick kbd { background:#f5f7fb; border:.7pt solid #9daac0; border-bottom:1.4pt solid #8494ac; border-radius:1mm; padding:.3mm 1.3mm; text-align:center; min-width:6mm; font:600 10pt/1.4 "Helvetica Neue",sans-serif; }
-.quick kbd:not(:first-child) { margin-left:1.1mm; }
-.cmd { padding:1.6mm 0; border-bottom:.55pt solid var(--line); }
-code, .cmd b { font: 9.6pt/1.5 Menlo,Consolas,monospace; }
-.cmd b { color:var(--accent); font-weight:700; font-size:11pt; }
-.cmd b.first { color:#a63922; }
-.rail .memo { font-size:10.2pt; color:var(--gray); margin-top:1.9mm; }
-.rail .tip { border-left:3pt solid var(--sun); padding-left:2.3mm; margin-top:2mm; font-size:10.5pt; }
-footer { border-top:2pt solid var(--ink); padding-top:2mm; font-weight:700; }
-footer span { color:var(--accent); font-size:11.5pt; }
-footer b { font-size:13pt; letter-spacing:.1pt; }
-footer i { font-size: 10pt; font-style: normal; color:var(--gray); font-weight:500; }
-@media print {
- * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
- body { background:#fff; }
- main { margin:0; box-shadow:none; }
+@page { size:A4 landscape; margin:9mm 10mm }
+:root{--ink:#172a40;--teal:#006d66;--gray:#4b6278;--line:#d6e0e6;--fog:#eef4f6}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f4;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+main{max-width:1140px;margin:26px auto;padding:36px 42px;background:white}
+header,footer,.keys,.pace,.summary{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;letter-spacing:-.5px}
+h1 span{font-size:18px;font-weight:500;color:var(--gray);margin-left:14px;padding-left:15px;border-left:1px solid #9eb0bf}
+.pace{gap:18px;color:var(--gray);font-size:13px}
+.pace b{font:600 21px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);margin-right:5px}
+.pace span:first-child b{color:var(--teal)}
+.timing{display:flex;height:5px;margin:13px 0 17px;gap:3px}
+.timing i{background:var(--ink);flex:60}.timing i:nth-child(2){background:var(--teal);flex:25}.timing i:last-child{background:#b77a29;flex:5}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:23px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
+thead{background:var(--fog);color:var(--gray)}
+th{height:34px;font-size:12.5px;font-weight:600}
+th,td{padding:0 7px}
+td{height:39px;border-bottom:1px solid var(--line);font-size:14px}
+td:nth-child(-n+3){white-space:nowrap}
+td:first-child,td:nth-child(3),.num,code,kbd{font-family:Menlo,Consolas,"SFMono-Regular",monospace;font-size:.91em}
+.num{color:var(--teal);margin-right:9px}
+td:nth-child(2){font-weight:600}
+td:nth-child(3),th:nth-child(3){text-align:center}
+td:nth-child(3){color:var(--gray)}
+td:nth-child(3) b{color:var(--teal);padding-left:2px}
+tr.break td{border-bottom:1.5px solid #7f9da9}
+aside{border-left:1px solid var(--line);padding-left:20px;display:flex;flex-direction:column;justify-content:space-between}
+aside section+section{border-top:1px solid var(--line);padding-top:11px}
+h2{font-size:15px;font-weight:650;margin-bottom:7px}
+h2 b{font:600 13px Menlo,monospace;color:var(--teal);margin-right:9px}
+aside p{margin-top:5px}
+.callout{border-left:3px solid var(--teal);padding:2px 0 2px 10px;font-weight:500}
+em{font-style:normal;color:var(--teal);font-weight:600}
+code{overflow-wrap:anywhere}aside code{display:block;font-size:11.5px;letter-spacing:-.2px}
+.hint{color:var(--gray);font-size:13px}
+.keys{font-size:13px;margin-top:7px}
+kbd{font-size:13px;border:1px solid #bccdd5;padding:1px 5px;border-radius:3px;margin-right:4px;font-weight:600}
+footer{margin-top:20px;border-top:2px solid var(--ink);padding-top:12px;gap:14px}
+footer p{line-height:1.6}
+footer b{margin-right:10px}
+footer img{width:66px;height:66px;image-rendering:pixelated}
+footer a{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray);text-align:right}
+footer strong{font-size:14px; color:var(--ink)}
+@media screen and (max-width:1050px){
+main{margin:0;padding:24px}.cols{display:block}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:0;padding:20px 0 0}aside section+section{border:0;padding-top:0}
+}
+@media screen and (max-width:790px){
+header,.pace,footer{flex-wrap:wrap;gap:10px}h1{font-size:20px}h1 span{font-size:15px}.pace b{font-size:17px}.pace{justify-content:flex-start}.tablewrap{overflow-x:auto}table{min-width:730px}aside{grid-template-columns:1fr}main{padding:20px 16px}footer a{text-align:left}.keys{max-width:270px}
+}
+@media print{
+html,body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{width:100%;padding:0;margin:0}
+}
+@media screen and (max-width:765px){
+.tablewrap{overflow:visible}
+table,tbody{display:block;min-width:0}
+thead,colgroup{display:none}
+tbody tr{display:grid;grid-template-columns:56px 1fr 43px;align-items:center;row-gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+tbody td,tr.break td{border:0;padding:0;height:auto}td:nth-child(2){white-space:normal}
+td:nth-child(3){text-align:right}td:nth-child(4){grid-column:2/4;color:var(--gray)}
+aside{border-top:2px solid var(--ink)}.num{margin-right:5px}
 }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="heading">
-      <svg viewBox="0 0 76 82" aria-hidden="true" fill="none" stroke="#142340" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M17 43V68M60 44V69M7 54V76M49 54V77"/>
-        <path fill="#ffda44" d="M15 6h43a6 6 0 0 1 6 6v15a5 5 0 0 1-5 5H17a6 6 0 0 1-6-6V10a4 4 0 0 1 4-4Z"/>
-        <path d="M18 32v10m39-10v10"/>
-        <path fill="#a4bfff" d="m6 51 11-9h43a4 4 0 0 1 3 7l-9 9H9a4 4 0 0 1-3-7Z"/>
-        <path stroke="#2049c8" d="M65 6l5-4M68 14l6-1"/>
-      </svg>
-      <div>
-        <h1>GitHub Copilot　<mark>讲台速查</mark></h1>
-        <p><b>主讲 60 分钟</b>　预留 30 分钟机动。现场只演示 VS Code。</p>
-      </div>
-    </div>
-    <a class="repo" href="https://github.com/terateams/copilot-campus">
-      <div><strong>扫码打开课程仓库</strong><span>github.com/terateams/copilot-campus</span></div>
-      <img alt="GitHub 课程仓库二维码" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAewAAAHsAQMAAAAq5AwjAAAABlBMVEUAAAD///+l2Z/dAAAAAnRSTlP//8i138cAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAH+SURBVHic7dhLbsMwDEVR7sD736V2wCY2v3IzaQcBjSsYgRDzMKMHShH91xI4HA6Hw+FwOBz+dS6xDs3Pc2NryVYGh8/mXnZtXu9f9e8mZx9vsZfB4aO5JeWwdFjNsvjUblYGhz+Fx6PqeVlybeDwp/J3apbV5wYOfxZvfcQO//cx0evh8LE8Vp8U+1PK4PDRvC6pATnnRbS918LhQ7n0k8/F84B0NrQ+fi+Aw0fzWl+HQuuz2nUYDh/P4wqgNiBaOlZW5h4On8vVb761rI+P7RUcPpv7OKiRaRvx8SEfEgeHT+Sap6CrXiNKmpcCzQWHj+UOazQiHZEmKfdiOHw0z1D041CQ1iEXHD6baz8LaRkNEv8FeQEcPpsfWrNwqRaQmA5+ZYDDZ3OvjIzko3lMyrdw+HQe5/+6lgen2rbg8Nlc/QiUvE+QWgaHT+cZh5UF8b2lqcwOOHw0v17VSSH1D08tmyPvy3D4bO4BkUiH5ulI6434Nibg8HF8i0bUx4yI+MSXcPhoXpf4OIiYWDc/LMXtAA6fyyMOFo3DT/6lPg5LnxIHh0/inoLceLeE5VLsZXD4YG55KdferW2kSnPB4U/g+3S4yJLfOsDhj+Dq+1A+GrqFw2fzuqnpqCF6rwWHP4KXYpFevKS1aj8Hh0/lf11wOBwOh8PhcDj8i/wH3aqtXsbtIWAAAAAASUVORK5CYII=">
-    </a>
-  </header>
-  <div class="layout">
-    <section>
-      <table aria-label="60 分钟主讲时间表">
-        <colgroup><col class="time"><col class="chapter"><col></colgroup>
-        <thead><tr><th>累计分钟</th><th>章　主题</th><th>台上动作与核对要点</th></tr></thead>
-        <tbody>
-          <tr><td>00-04</td><td><small>01</small>认识 Copilot</td><td>用一段程序说明补全代码、解释函数和运行测试的区别。</td></tr>
-          <tr class="pivot"><td>04-12</td><td><small>02</small>获取与安装</td><td>免费与学生方案。指明 VS Code 登录处，略讲 App、CLI。</td></tr>
-          <tr class="pivot"><td>12-20</td><td><small>03</small>基本操作与配置</td><td>Chat 附表，只读问行数，回到原表核对。保留手动审批。</td></tr>
-          <tr><td>20-25</td><td><small>04</small>自定义 Skill</td><td>用 SKILL.md 保存核查流程。先手算，再测试，报结果。</td></tr>
-          <tr><td>25-29</td><td><small>05</small>自定义 MCP</td><td>协议连接工具。count_signups 不接收路径，只返回人数。</td></tr>
-          <tr class="pivot"><td>29-36</td><td><small>06</small>安全与授权</td><td>备注要求外发名单，拒绝外发，只给汇总结果。</td></tr>
-          <tr><td>36-41</td><td><small>07</small>论文与研究</td><td>A 完成者少用 55.8%，B 估计多用 19%。都没测本班作业。</td></tr>
-          <tr><td>41-47</td><td><small>08</small>开发与验收</td><td>A03 同号两次，预期 1，原版 2。测试从 2/8 到 8/8。</td></tr>
-          <tr><td>47-51</td><td><small>09</small>交叉验证</td><td>手算和 SQL 都得 5。MCP 复用参考算法，不能独立复核。</td></tr>
-          <tr><td>51-55</td><td><small>10</small>制作视频</td><td>放 seats.mp4。20 秒样片拆为 4、10、6 秒三个镜头。</td></tr>
-          <tr><td>55-58</td><td><small>11</small>日常辅助</td><td>改稿 35、提交 10、步行 15、组会 30。多走 10 分，改稿 25。</td></tr>
-          <tr><td>58-60</td><td><small>12</small>使用小结</td><td>有效报名 5 人，实际到场还需签到。按 Q 展示课后资料。</td></tr>
-        </tbody>
-      </table>
-    </section>
-    <aside class="rail">
-      <section>
-        <h2>上课前 <span>先试播，隐藏通知和个人信息</span></h2>
-        <p>打开本地 <code>index.html</code>，用模拟数据演示。<br>按 <code>Esc</code> 关弹层，讲师提示也会投到屏幕。</p>
-        <div class="quick"><kbd>← →</kbd>换章<kbd>F</kbd>全屏<kbd>N</kbd>提示<kbd>Q</kbd>二维码</div>
-      </section>
-      <section>
-        <h2>现场只做一次 <span>VS Code · 第 03 章</span></h2>
-        <p>给 Chat 附上 <code>lab/signups.csv</code>，输入</p>
-        <p class="tip"><b>只读附件，列出表头和不含表头的数据行数。<br>指出一处可能让记录数与人数不同的情况。<br>不要改文件或发送消息。</b></p>
-        <p class="memo">核对 <code>student_id</code> 和 <code>status</code> 两列，8 行数据。<br>第 2、4 行均为 S02，记录数不能直接当人数。</p>
-      </section>
-      <section>
-        <h2>预制短片 <span>均在 media 目录，由教师解说</span></h2>
-        <p>03 备用　<code>copilot.mp4</code>　36 秒问答回放<br>08 演示　<code>terminal.mp4</code>　40 秒测试回放<br>10 演示　<code>seats.mp4</code>　20 秒座位样片</p>
-        <p class="memo">学生无需注册。主讲结束即可收课，机动时间<br>可选讲安装排错、论文证据或验收矩阵。</p>
-      </section>
-    </aside>
-  </div>
-  <footer><span>收尾</span><b>先说明任务，只给必要权限，最后亲自核对结果。</b><i>在线课件　<a style="color:inherit;text-decoration:none" href="https://terateams.github.io/copilot-campus/">terateams.github.io/copilot-campus/</a></i></footer>
+<header>
+<h1>GitHub Copilot<span>讲台速查</span></h1>
+<div class="pace"><span><b>90</b>分钟</span><span><b>60</b>讲解</span><span><b>25</b>可选演示</span><span><b>5</b>收束</span></div>
+</header>
+<div class="timing" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cols">
+<div class="tablewrap">
+<table aria-label="教师主讲时间表，时间从开讲起算">
+<colgroup><col style="width:72px"><col style="width:234px"><col style="width:84px"><col></colgroup>
+<thead><tr><th>分钟</th><th>章节</th><th>讲解＋演示</th><th>开口讲什么，屏幕看哪里</th></tr></thead>
+<tbody>
+<tr><td>00–04</td><td><span class="num">01</span>GitHub Copilot 的工作方式</td><td>4</td><td>先读公式。解释、改文件、跑测试各需要什么权限？</td></tr>
+<tr><td>04–09</td><td><span class="num">02</span>账号、安装与三个入口</td><td>5</td><td>VS Code 读写，App 分任务，CLI 在终端里工作。</td></tr>
+<tr><td>09–14</td><td><span class="num">03</span>提示词与验收标准</td><td>5</td><td>模型会换。右面转四次要归位，这条测试留下来。</td></tr>
+<tr><td>14–18</td><td><span class="num">04</span>本地仓库里的知识库</td><td>4</td><td>打开魔方说明，再找测试。提交记录解释当时的取舍。</td></tr>
+<tr class="break"><td>18–23</td><td><span class="num">05</span>自定义 Skill 与 MCP</td><td>5</td><td>Skill 写核查步骤，MCP 工具按编号只读证据卡。</td></tr>
+<tr><td>23–30</td><td><span class="num">06</span>CutMac 的清理边界</td><td>5<b>+2</b></td><td>缓存 A 列入候选，会话 C 保留。实际释放 0 GB。</td></tr>
+<tr><td>30–38</td><td><span class="num">07</span>Agent 搭建开发环境</td><td>5<b>+3</b></td><td>看终端里的 <code>.venv</code> 路径，再看 1 项测试通过。</td></tr>
+<tr class="break"><td>38–48</td><td><span class="num">08</span>从 GitHub 搜索到代码审查</td><td>6<b>+4</b></td><td>查 PR 和发布记录。能转动魔方，帧率尚待实测。</td></tr>
+<tr><td>48–59</td><td><span class="num">09</span>Three.js 魔方</td><td>6<b>+5</b></td><td>R、U、U′、R′ 后核对六面。打乱后撤销 16 → 15。</td></tr>
+<tr class="break"><td>59–66</td><td><span class="num">10</span>Blender 建模与 Remotion</td><td>4<b>+3</b></td><td>旋转成面，瓶壁加厚 3 mm。放大截面看倒角。</td></tr>
+<tr><td>66–77</td><td><span class="num">11</span>研究写作与交叉验证</td><td>6<b>+5</b></td><td>回到开场的分母。再看另一篇论文的脚注与模型。</td></tr>
+<tr><td>77–85</td><td><span class="num">12</span>石家河里 · 2046</td><td>5<b>+3</b></td><td>第 4 镜看朱家泊岸线。跨版本比较要固定机位。</td></tr>
+</tbody>
+</table>
+</div>
+<aside>
+<section>
+<h2>开讲前检查</h2>
+<p>打开本地课件，试播 07、10、12。<br>关通知，确认投影与音量。</p>
+<div class="keys"><span><kbd>← →</kbd>翻页</span><span><kbd>F</kbd>全屏</span><span><kbd>N</kbd>讲稿</span><span><kbd>Q</kbd>二维码</span></div>
+</section>
+<section>
+<h2><b>01</b>只读文件</h2>
+<code>cases/environment/test_duration.py</code>
+<p class="callout">71.17 和 160.89 哪个是分母？单看四行代码，能认出两组人吗？</p>
+<p>分母 <em>160.89</em>。组名和单位查原文。</p>
+</section>
+<section>
+<h2><b>11</b>核对研究结论</h2>
+<p>研究 A 只比较任务完成者。Copilot 组的平均用时少 <em>55.8%</em>。</p>
+<p>研究 B 允许用 AI 的维护任务，按两组平均用时比较多 <em>33.67%</em>，模型估计多约 <em>19%</em>。</p>
+</section>
+<section>
+<h2>落后 5 分钟时</h2>
+<p>第 09 或 11 章保留讲解，跳过一次现场演示。断网直接看本地案例。</p>
+</section>
+</aside>
+</div>
+<footer>
+<p><b>85–90 分钟　收束</b>要读哪份材料？允许动什么？用什么结果验收？<br><span class="hint">最后按 Q 展示资料。课后任选一个本地案例，改一个参数，留下预期和实测。</span></p>
+<a href="https://github.com/terateams/copilot-campus"><span>课程仓库<br><strong>terateams/copilot-campus</strong></span><img src="../media/repo.png" alt="课程仓库二维码"></a>
+</footer>
 </main>
 </body>
 </html>

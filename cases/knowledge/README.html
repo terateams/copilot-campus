@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把仓库用作知识库</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>把仓库用作知识库</h1>
+<p>把 GitHub 仓库克隆为本地文件夹，就同时有了可搜索的材料和可回看的历史。下面的命令需要已安装 Git。已有同名目录时换一个空的父目录。</p>
+<pre><code class="language-sh">git clone https://github.com/terateams/copilot-campus.git
+cd copilot-campus
+git log -5 --oneline
+</code></pre>
+<p>用 VS Code 或 Copilot App 打开目录，也可以在目录里运行已安装的 <code>copilot</code>。从 ZIP 打开也能读这些文件，但没有提交历史。</p>
+<h2>让新会话接手</h2>
+<blockquote>
+<p>先读课程说明、魔方测试和渲染器决策。用文件路径回答，已经验证了什么，哪些结果仍然缺证据？</p>
+</blockquote>
+<p>沿着<a href="../README.html">案例索引</a>找到<a href="../cube/src/logic.test.js">魔方逻辑测试</a>和<a href="decision.html">渲染器选择</a>。如果回答声称换用 WebGPU 会更快，回到决策记录检查是否有测量值。</p>
+<h2>自己建一个项目</h2>
+<p>第 04 节图中的 cube-lab 是目录设计示例。可以先建 README.md，写一个目标和通过条件。以后把操作放进 cases，选择原因放进 decisions，反例写进 tests，重复研究流程再整理为 .github/skills/ 中的技能。用 Git 记录有意义的更改，提交前检查差异。个人笔记、账号、未公开论文和私密文件要单独存放。</p></article></html>

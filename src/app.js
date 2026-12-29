@@ -1,115 +1,86 @@
-'use strict'
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const icons={note:'M5 3H19V21H5Z M9 8H15 M9 12H15 M9 16H12',qr:'M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H16V16H14Z M20 14V17 M14 20H17 M20 20H21',sun:'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12 M12 1V3 M12 21V23 M1 12H3 M21 12H23 M4 4L5 5 M19 19L20 20 M4 20L5 19 M19 5L20 4',full:'M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15',play:'M7 4V20L20 12Z'}
-const icon=id=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="'+(id==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[id]+'"/></svg>'
-all('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-const getTheme=()=>{try{return localStorage.getItem('campus-theme')}catch{return null}}
-document.documentElement.dataset.theme=getTheme()||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day')
-const before=i=>mins.slice(0,i).reduce((a,b)=>a+b,0)
-const meta=i=>'<div class="eyebrow">'+pad(i+1)+'　'+chapters[i]+' <time>'+pad(before(i))+'–'+pad(before(i+1))+' min</time></div>'
-let index=0,walk=15,timeout
-const dialog=$('#dialog'),body=$('#dialogBody')
-$('nav').innerHTML=chapters.map((title,i)=>(groups[i]?'<div class="group">'+groups[i]+'</div>':'')+'<a href="#'+pad(i+1)+'"><em>'+pad(i+1)+'</em>'+title+'<span>'+mins[i]+'′</span></a>').join('')
-function notify(t){clearTimeout(timeout);$('#toast').textContent=t;$('#toast').hidden=false;timeout=setTimeout(()=>$('#toast').hidden=true,2600)}
-function openPanel(title,html,kind=''){
- dialog.className=kind;$('#dialogTitle').textContent=title;body.innerHTML=html;dialog.showModal();dialog.scrollTop=0
+const q=s=>document.querySelector(s);
+const icons={
+ left:'M14 5l-7 7 7 7',right:'M9 5l7 7-7 7',
+ full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
+ notes:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',book:'M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14',
+ qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h3m3 0h1',
+ git:'M8 21v-3c-4 1-4-2-6-2m14 5v-4a3 3 0 0 0-.8-2.1C18 14.6 21 13.5 21 8.6a5.1 5.1 0 0 0-1.4-3.4A5 5 0 0 0 19.5 2c-1.3-.2-3.5 1-4.2 1.5a13 13 0 0 0-6.6 0A8 8 0 0 0 4.5 2a5 5 0 0 0-.1 3.2A5.1 5.1 0 0 0 3 8.6c0 4.9 3 6 5.8 6.3A3 3 0 0 0 8 17v4',
+ folder:'M2 5h7l2 3h11v12H2z',menu:'M3 6h18M3 12h18M3 18h18',movie:'M3 4h18v16H3zM10 9l5 3-5 3z',
+ close:'M6 6l12 12M6 18 18 6',play:'M6 4l13 8-13 8z',out:'M6 18 18 6M7 6h11v11',zoom:'M16 16l5 5M7 10h6m-3-3v6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',prompt:'M4 6l6 6-6 6m8 0h8',clock:'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z'
+};
+const icon=n=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="'+(n==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[n]+'"/></svg>';
+const pad=n=>String(n).padStart(2,'0');
+const duration=n=>Math.floor(Math.round(n/30)/60)+':'+pad(Math.round(n/30)%60);
+const a=([name,path])=>'<a href="'+path+'" target="_blank" rel="noopener">'+name+icon('out')+'</a>';
+const box=q('#box');
+let current=0;
+const repo='https://github.com/terateams/copilot-campus';
+document.querySelectorAll('[data-icon]').forEach(v=>v.outerHTML=icon(v.dataset.icon));
+q('#total').textContent=duration(times.reduce((s,n)=>s+n));
+q('#topics').innerHTML=lessons.map(({group,label},i)=>(i===0||group!==lessons[i-1].group?'<h2>'+groups[group]+'</h2>':'')+'<a href="#'+pad(i+1)+'"><b>'+pad(i+1)+'</b>'+label+'</a>').join('');
+function closeMenu(){document.body.classList.remove('open');q('#shade').hidden=true}
+function draw(){
+ closeMenu();if(box.open)box.close();
+ current=Math.min(11,Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1));
+ const no=pad(current+1), l=lessons[current];
+ document.title=no+' '+l.title+' · GitHub Copilot';
+ q('#crumb').innerHTML='<span>课程文档</span><em>/</em>'+groups[l.group]+'<em>/</em><b>'+no+'</b>';
+ q('#page').innerHTML='<div class="head"><div><h1>'+l.title+'</h1><p>'+l.lead+'</p></div><button data-cmd="clip" class="primary">'+icon('play')+(current===11?'4K 短片':'本节短片')+'<span>'+duration(times[current])+'</span></button></div>'+
+ '<figure><button class="diagram" title="放大信息图" data-cmd="diagram"><img class="art" src="figures/'+no+'.svg" alt="'+l.figure+'"></button><figcaption><span>图 '+no+'</span>'+l.figure+'<button data-cmd="diagram">'+icon('zoom')+' 放大</button></figcaption></figure>'+
+ '<section class="check"><h2>核心问题</h2><dl>'+l.qa.map(([x,y],k)=>'<div><dt><b>'+pad(k+1)+'</b>'+x+'</dt><dd>'+y+'</dd></div>').join('')+'</dl></section>'+
+ '<div class="refs"><button data-cmd="task">'+icon('prompt')+'任务示例</button>'+l.links.map(a).join('')+'</div>';
+ q('#prev').disabled=current===0;q('#next').disabled=current===11;
+ document.querySelectorAll('#topics a').forEach((v,i)=>i===current?v.setAttribute('aria-current','page'):v.removeAttribute('aria-current'));
+ const on=q('#topics a[aria-current]');
+ if(on.offsetTop+on.clientHeight>q('#topics').scrollTop+q('#topics').clientHeight||on.offsetTop<q('#topics').scrollTop)on.scrollIntoView({block:'nearest'});
+ q('#track').innerHTML='<span>'+no+' / 12</span>'+lessons.map((s,i)=>'<a class="'+(i<=current?'read':'')+'" href="#'+pad(i+1)+'" title="'+s.title+'" aria-label="'+s.title+'"></a>').join('');
+ window.scrollTo(0,0);
 }
-dialog.addEventListener('close',()=>{if(!dialog.open)body.replaceChildren()})
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}})
-function play(id){
- const title=({copilot:'两次 Copilot CLI 实测问答 · 36 秒 · 无声',seats:'20 秒样片 · 无声',terminal:'终端实测回放 · 40 秒 · 无声',mcp:'工具调用实测 · 回放最后 10 秒 · 无声',course:'GitHub Copilot · 全课精讲'})[id]||chapters[Number(id)-1]
- const src='media/'+(id==='mcp'?'terminal':id)+'.mp4'
- openPanel(title,'<video controls playsinline autoplay preload="auto" aria-label="'+title+'" src="'+src+(id==='mcp'?'#t=30':'')+'"></video>','movie')
- const v=$('video');v.onerror=()=>{body.innerHTML='<div class="pane">当前浏览器无法播放，请用系统播放器打开 '+link(src,'本地视频')+'。离线使用时请解压整个课程包。</div>'}
+function popup(title,detail,kind=''){
+ box.className=kind;
+ q('#boxTitle').textContent=title;
+ q('#detail').innerHTML=detail;
+ box.showModal();
 }
-function share(){openPanel('扫码取课　/　TeraTeams','<div class="qr"><img src="media/repo.png" alt="课程公开仓库二维码"><strong>GitHub Copilot · 全套课件</strong><a target="_blank" rel="noopener" href="'+repo+'">github.com/terateams/copilot-campus</a><p class="sub">打开仓库首页，点「在线课件」或「离线下载」。</p></div>')}
-function library(){
- const links=[['guide/lectern.pdf','讲台速查 · 一页 A4'],['guide/teacher.html','教师手册 · 60 分钟主讲与机动安排'],['guide/setup.html','学生上手单 · 三端安装与排错'],['lab/README.html','实验手册 · 报名程序、Skill 与 MCP'],['lab/acceptance.html','八项验收记录'],['research/index.html','论文核查 · 四题挑战'],['video/script.txt','精讲旁白原稿'],[repo,'GitHub · 源码和离线下载']]
- openPanel('课程资料包',group(clip('course','全课精讲 08:06'),clip('copilot','CLI 00:36'),clip('terminal','终端 00:40'),clip('seats','样片 00:20'))+links.map(([path,t])=>'<a class="rsrc" href="'+path+'" target="_blank" rel="noopener">'+t+'</a>').join(''))
-}
-function selectBtn(name,value){all('[data-action="'+name+'"]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.val==String(value)))}
-function run(n){
- selectBtn('run',n)
- let count=0
- const rows=tests.map(([rule,input,expected,old],i)=>{
- const got=n===0?old:n===1?expected:5,ok=got===expected;count+=Number(ok)
- return '<tr><td>A'+pad(i+1)+'</td><td>'+rule+'</td><td>'+input+'</td><td>'+expected+'</td><td>'+got+'</td><td class="'+(ok?'pass':'fail')+'">'+(ok?'✓ 通过':'× 失败')+'</td></tr>'
- }).join('')
- $('#matrix').innerHTML='<strong class="'+(count===8?'pass':'fail')+'">'+count+' / 8 通过</strong>　<small>'+(n===2?'课堂模拟 · 只通过 A08，空表也会得到 5。':'预先实测 · python3 lab/test_signups.py '+(n?'solution':'starter'))+'</small><div class="scroll"><table><thead><tr><th>用例</th><th>规则</th><th>输入</th><th>预期</th><th>'+(n===2?'模拟':'实测')+'</th><th>结果</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-}
-function variant(n){
- selectBtn('variant',n)
- const rows=raw.map((v,i)=>[i===4?'':v,i!==2])
- if(n)rows.push([['','S02','S07','S08'][n],n!==3])
- const ids=[...new Set(rows.filter(([v,on])=>on&&v.trim()).map(([v])=>v.trim()))]
- $('#variant').innerHTML='<div class="reveal">浏览器复算　'+ids.length+' 人　｜　恒定返回 5　'+(ids.length===5?'碰巧通过':'暴露问题')+'</div><p class="sub">'+ids.join('　')+'　·　每次从原表开始</p>'
-}
-function schedule(){
- $('#walkTime').textContent=walk+' 分钟'
- $('#bar').innerHTML=[50-walk,10,walk,30].map((n,i)=>n?'<div style="flex:'+n+';background:'+['#b3c9ff','#ffdc57','#91e3c9','#ffb8a1'][i]+'">'+['改稿','提交','步行','组会'][i]+'<strong>'+n+'′</strong></div>':'').join('')
- $('#plan').textContent='改稿 '+(50-walk)+' 分钟 ＋ 提交 10 分钟 ＋ 步行 '+walk+' 分钟 ＋ 组会 30 分钟 ＝ 90 分钟。'
-}
-async function copy(el){
- const content=el.closest('.prompt').querySelector('p').textContent
- try{await navigator.clipboard.writeText(content)}catch{
- const tmp=document.createElement('textarea');tmp.value=content;el.parentElement.appendChild(tmp);tmp.select()
- if(!document.execCommand('copy')){el.textContent='请手动复制';return}tmp.remove()}
- el.textContent='已复制 ✓';setTimeout(()=>el.textContent='复制提示词',1900)
-}
-function closeMenu(){document.body.classList.remove('open');$('#shade').hidden=true}
-function toggleMenu(){if(innerWidth>900)document.body.classList.toggle('slim');else{$('#shade').hidden=!document.body.classList.toggle('open')}}
-function full(){
- if(document.fullscreenElement)return document.exitFullscreen()
- if(!document.documentElement.requestFullscreen)return notify('此浏览器请用系统全屏按钮')
- document.documentElement.requestFullscreen().catch(()=>notify('请从浏览器菜单进入全屏'))
-}
-function next(){if(index===11)share();else location.hash=pad(index+2)}
-function prev(){if(index>0)location.hash=pad(index)}
-function render(){
- if(dialog.open)dialog.close();closeMenu()
- const i=Number(location.hash.slice(1))
- index=Number.isInteger(i)&&i>0&&i<=12?i-1:0
- document.title=chapters[index]+' · GitHub Copilot 大学实作课'
- all('nav a').forEach((el,j)=>{if(j===index)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})
- $('nav a[aria-current]').scrollIntoView({block:'nearest'})
- $('#crumb').textContent='GitHub Copilot' + (innerWidth<510?'':'　/　'+chapters[index])
- $('#position').textContent=pad(index+1)+' / 12'
- $('#track').innerHTML=chapters.map((_,i)=>'<i class="'+(i<=index?'done':'')+'"></i>').join('')
- $('#prev').disabled=index===0
- $('#clip').innerHTML=icon('play')+'<span>本章短片</span> 00:'+pad(secs[index])
- $('#next').textContent=index===11?'扫码取课　↗':'下一章　→'
- $('#lesson').innerHTML=(index?meta(index):'')+lessons[index]()
- $('#lesson').classList.remove('switch');void $('#lesson').offsetHeight;$('#lesson').classList.add('switch')
- if(index===10){$('#walk').value=walk;schedule()}
-
- $('#main').focus({preventScroll:true});$('#main').scrollTop=0
-}
-const actions={
- menu:toggleMenu,share,full,library,close:()=>dialog.close(),prev,next,clip:()=>play(pad(index+1)),movie:play,
- theme:()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='night'?'day':'night';try{localStorage.setItem('campus-theme',root.dataset.theme)}catch{}},
- notes:()=>openPanel('讲师提示　/　'+chapters[index],'<div class="eyebrow">第 '+before(index)+'–'+before(index+1)+' 分钟　·　'+mins[index]+' 分钟</div><p>'+notes[index]+'</p><hr><small>← → 换章　F 全屏　Q 二维码　N 提示　Esc 关闭</small><p>'+link('guide/teacher.html','完整教师手册')+'</p>'),
- rawInput:()=>openPanel('lab/signups.csv · 模拟数据',code('student_id,status\nS01,ACTIVE\nS02,ACTIVE\nS03,CANCELLED\nS02,ACTIVE\n,ACTIVE\nS04,ACTIVE\nS05,ACTIVE\nS06,ACTIVE')),
- sample:()=>openPanel('自习室 · 报名表',sample()),run:n=>run(+n),variant:n=>variant(+n),copy:(_,el)=>copy(el),
- matrix:()=>{openPanel('八项验收记录',group(...['旧程序','参考实现','恒定返回值'].map((s,i)=>act('run',s,'outline',i)))+'<div id="matrix" style="margin-top:18px"></div>');run(0)},
- compare:()=>{openPanel('每次从原表开始',group(...['不追加','再报一次 S02','新增 S07','新增已取消 S08'].map((s,i)=>act('variant',s,'outline',i)))+'<div id="variant"></div>');variant(0)},
- skill:()=>openPanel('check-signups / SKILL.md',code(skillText))
+const switchPage=n=>{if(n>=0&&n<12)location.hash=pad(n+1)};
+function cmd(action){
+ const l=lessons[current],no=pad(current+1);
+ if(action==='prev'||action==='next')return switchPage(current+(action==='prev'?-1:1));
+ if(action==='close')return box.close();
+ if(action==='menu'){document.body.classList.add('open');q('#shade').hidden=false;return}
+ if(action==='full'){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>document.body.classList.toggle('focus'));
+  else document.body.classList.toggle('focus');return
+ }
+ if(action==='copy'){
+  const btn=q('#copy');
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents(q('#taskText'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent=document.execCommand('copy')?'已复制':'已选中，请复制'};
+  if(navigator.clipboard)navigator.clipboard.writeText(l.task).then(()=>btn.textContent='已复制').catch(fallback);else fallback();return
+ }
+ if(action==='diagram'){
+  popup('图 '+no+'　'+l.figure,'<div class="large"><img src="figures/'+no+'.svg" alt="'+l.figure+'"></div><div class="links"><a download href="figures/'+no+'.svg">下载 SVG 信息图</a></div>','wide');return;
+ }
+ if(action==='clip'||action==='course'){
+  const all=action==='course',src='media/'+(all?'course':no)+'.mp4';
+  popup(all?'GitHub Copilot · 全课回放':no+'　'+l.title,'<video playsinline controls preload="auto" src="'+src+'"></video><div class="links"><a download href="'+src+'">下载 '+(current===11&&!all?'4K':'1080p')+' 视频</a>'+(all?'<a download href="media/course.srt">字幕 SRT</a>':'')+'<a target="_blank" href="video/README.html">制作说明</a></div>','wide film');
+  q('video').play().catch(()=>{});return
+ }
+ if(action==='note')popup(no+'　讲稿 · '+l.time+' 分钟','<p>'+l.note+'</p><div class="links">'+a(['完整教师手册','guide/teacher.html'])+a(['讲台速查 PDF','guide/lectern.pdf'])+'</div>');
+ if(action==='task')popup('任务示例　/　'+l.label,'<p id="taskText">'+l.task+'</p><div class="links"><button id="copy" data-cmd="copy" class="primary">复制任务</button>'+l.links.map(a).join('')+'</div>');
+ if(action==='qr')popup('获取课程项目','<div class="qr"><img width="254" height="254" src="media/repo.png" alt="GitHub 仓库二维码"><a href="'+repo+'" target="_blank">github.com/terateams/copilot-campus</a><p>在线阅读，或下载 ZIP 解压后打开 index.html。</p><div class="links">'+a(['在线课件','https://terateams.github.io/copilot-campus/'])+a(['下载 ZIP',repo+'/archive/refs/heads/main.zip'])+'</div></div>');
 }
 document.addEventListener('click',e=>{
- const el=e.target.closest('[data-action]')
- if(el){const fn=actions[el.dataset.action];if(fn)fn(el.dataset.val,el)}
- if(e.target.closest('nav a,#brand,#shade'))closeMenu()
-})
-document.addEventListener('input',e=>{
- if(e.target.id==='walk'){walk=+e.target.value;schedule()}
-})
-document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select,video'))return
- const k=e.key.toLowerCase()
- if(dialog.open){if(k==='n'||k==='q')dialog.close();return}
- if(k==='escape')return closeMenu()
- const fn=({'arrowleft':prev,'arrowright':next,'pageup':prev,'pagedown':next,'n':actions.notes,'q':share,'f':full})[k]
- if(fn){e.preventDefault();fn()}
-})
-addEventListener('hashchange',render)
-addEventListener('resize',()=>{if(innerWidth>900)closeMenu()})
-render()
+ const b=e.target.closest('[data-cmd]');
+ if(b)cmd(b.dataset.cmd);
+ if(e.target.closest('nav a,.brand')||e.target===q('#shade'))closeMenu();
+ if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}
+});
+box.addEventListener('close',()=>{const v=box.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}q('#detail').innerHTML=''});
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||box.open)return;
+ if(e.key==='Escape'){closeMenu();document.body.classList.remove('focus');return}
+ const act={ArrowLeft:'prev',ArrowRight:'next',PageDown:'next',PageUp:'prev',n:'note',q:'qr',f:'full'}[e.key]||({F:'full',N:'note',Q:'qr'})[e.key];
+ if(act){e.preventDefault();cmd(act)}
+});
+window.addEventListener('hashchange',draw);draw();

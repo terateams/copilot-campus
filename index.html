@@ -1,33 +1,47 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#182640"><title>GitHub Copilot 使用入门 · 大学实用指南</title>
-<link rel="icon" href="video/public/study.svg"><link rel="stylesheet" href="src/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7fb">
+<title>GitHub Copilot · 工程实践课</title>
+<link rel="stylesheet" href="src/style.css">
+<script defer src="src/lessons.js"></script>
+<script defer src="src/times.js"></script>
+<script defer src="src/app.js"></script>
 </head>
 <body>
-<aside id="sidebar">
-<a id="brand" href="#01"><span class="logo">&gt;_</span><div>GitHub Copilot<small>使用入门　/　60 分钟</small></div></a>
-<nav aria-label="课程目录"></nav>
-<button data-action="library" class="library">课程资料包 <span>↗</span></button>
-</aside>
 <div id="shade" hidden></div>
-<div id="shell">
-<header><div class="row"><button id="menu" data-action="menu" title="收展目录" aria-label="收展目录">☰</button><span id="crumb"></span></div>
-<div class="row toolbar">
-<button data-action="notes" title="讲师提示 N"><span data-icon="note"></span><b>讲师提示</b></button>
-<button data-action="share" title="扫码取课 Q"><span data-icon="qr"></span><b>扫码取课</b></button>
-<button data-action="theme" title="明暗切换" aria-label="明暗切换"><span data-icon="sun"></span></button>
-<button data-action="full" title="全屏 F" aria-label="切换全屏"><span data-icon="full"></span></button>
-</div></header>
-<main id="main" tabindex="-1"><article id="lesson"></article></main>
-<footer>
-<div class="row"><button id="prev" data-action="prev" title="上一章 ←" aria-label="上一章">←</button><span id="position"></span><div id="track"></div></div>
-<div class="row"><button data-action="clip" id="clip"></button><button data-action="next" id="next" class="primary"></button></div>
-</footer>
+<aside id="rail" aria-label="课程目录">
+  <a class="brand" href="#01">
+    <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#2674df" d="M1 9 17 0l16 9-16 9Z"/><path fill="#174da6" d="M1 12l14.5 8v16L1 28Z"/><path fill="#1ca99a" d="M18.5 20 33 12v16l-14.5 8Z"/></svg>
+    <span>GitHub Copilot<small>TERATEAMS　/　工程实践课</small></span>
+  </a>
+  <nav id="topics"></nav>
+  <section class="files">
+    <button data-cmd="course"><i data-icon="movie"></i>全课回放 <span id="total"></span></button>
+    <a href="cases/README.html" target="_blank"><i data-icon="folder"></i>案例目录</a>
+    <a href="guide/teacher.html" target="_blank"><i data-icon="book"></i>教师手册</a>
+  </section>
+</aside>
+<div class="workspace">
+<header>
+ <button data-cmd="menu" class="icon" id="menu" title="章节目录" aria-label="章节目录"><i data-icon="menu"></i></button>
+ <span class="crumb" id="crumb"></span>
+ <div class="controls">
+  <button data-cmd="note" title="讲稿 (N)"><i data-icon="notes"></i><span>讲稿</span></button>
+  <button data-cmd="qr" title="课程二维码 (Q)"><i data-icon="qr"></i><span>分享</span></button>
+  <a href="https://github.com/terateams/copilot-campus" aria-label="GitHub 仓库" target="_blank" rel="noopener"><i data-icon="git"></i><span>GitHub</span></a>
+  <button data-cmd="full" class="icon" title="全屏 (F)" aria-label="全屏"><i data-icon="full"></i></button>
+ </div>
+</header>
+<main id="page"></main>
+<footer><div>
+ <button data-cmd="prev" id="prev"><i data-icon="left"></i>上一节</button>
+ <div class="track" id="track"></div>
+ <button data-cmd="next" id="next">下一节<i data-icon="right"></i></button>
+</div></footer>
 </div>
-<dialog id="dialog"><div id="dialogTop"><strong id="dialogTitle"></strong><button aria-label="关闭" data-action="close">×</button></div><div id="dialogBody"></div></dialog>
-<div id="toast" role="status" hidden></div>
-<noscript>此课件需要启用 JavaScript。也可以直接播放 media/course.mp4 或打开 guide/教师手册.html。</noscript>
-<script src="src/lessons.js"></script><script src="src/app.js"></script>
+<dialog id="box" aria-labelledby="boxTitle"><div class="bar"><strong id="boxTitle"></strong><button class="icon" data-cmd="close" title="关闭 (Esc)" aria-label="关闭"><i data-icon="close"></i></button></div><div id="detail"></div></dialog>
+<noscript>请启用 JavaScript，或直接阅读 <a href="guide/teacher.html">教师手册</a>。</noscript>
 </body></html>

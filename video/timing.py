@@ -1,35 +1,45 @@
-"""Run from video/. Rebuild the frame map, SRT and clip offsets after editing script.txt or replacing audio."""
+"""Recalculate cue boundaries from the edited speech files (30 fps)."""
 from pathlib import Path
-import json,math,subprocess,re
-fps=30
-lines=[x for x in Path('script.txt').read_text().splitlines() if x]
-assert len(lines)==48
-def stamp(frame):
- t=round(1000*frame/fps)
- return f'{t//3600000:02}:{t//60000%60:02}:{t//1000%60:02},{t%1000:03}'
-out=[]; srt=[]; start=0; cuts=[]
-for i,txt in enumerate(lines):
- f=f'voice/{i:02}.mp3'
- sec=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','public/'+f]))
- n=math.ceil(sec*fps)+17
- if i%4==0: cuts.append([start,0])
- cuts[-1][1]+=n
- parts=re.findall(r'[^，。！？]+[，。！？]?',txt)
- chunks=[]
- for a in parts:
-  if chunks and len(chunks[-1]+a)<=23:chunks[-1]+=a
-  else:chunks.append(a)
- def weight(x):return len(re.sub('[a-zA-Z]+', '字字字',x))
- ws=sum(map(weight,chunks)); cur=0;subs=[]
- for chunk in chunks:
-  t=round((n-17)*cur/ws)+6
-  cur+=weight(chunk)
-  end=round((n-17)*cur/ws)+6
-  subs.append([t,chunk])
-  srt.append(f'{len(srt)+1}\n{stamp(start+t)} --> {stamp(start+end)}\n{chunk}\n')
- out.append(dict(start=start,n=n,f=f,subs=subs)); start+=n
-assert max(n for _,n in cuts)<60*fps,cuts
-Path('src/timing.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
-Path('cuts.json').write_text(json.dumps(cuts))
+import json, re, math, subprocess
+chapters = []
+srt = []
+clock = 0
+def tc(frame):
+    n=round(frame*1000/30)
+    return f'{n//3600000:02}:{n//60000%60:02}:{n//1000%60:02},{n%1000:03}'
+for i, text in enumerate(Path('script.txt').read_text().strip().split('\n\n'),1):
+    shots=[]
+    starts=([0,150,300,480,570,780,900] if i==9 else list(range(0,901,150)) if i in (10,12) else [])
+    for j,line in enumerate(text.splitlines()):
+        name=f'voice/{i:02}-{j+1}.mp3'
+        seconds=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','public/'+name]))
+        n=math.ceil(seconds*30)
+        start=starts[j] if starts else sum(s['n'] for s in shots)
+        dur=(starts[j+1]-start if starts else n+24)
+        assert dur>n,(name,n,dur)
+        offset=min(23, max(0,(dur-n)//2))
+        parts=[]
+        while len(line)>22:
+            choices = [m.end() for m in re.finditer(r'[，。？！]',line) if 6<=m.end()<=22 and len(line)-m.end()>=5]
+            k=min(choices,key=lambda z:abs(z-min(len(line)/2,19))) if choices else 17
+            parts.append(line[:k])
+            line=line[k:]
+        parts.append(line)
+        a=0
+        subs=[]
+        for k,piece in enumerate(parts):
+            b=round(n*sum(len(x) for x in parts[:k+1])/sum(map(len,parts)))
+            sub=piece.rstrip("，。")
+            first=start+offset+a
+            last=start+offset+b+(min(11,dur-offset-b-1) if k+1==len(parts) else 0)
+            subs.append(dict(fromFrame=first,toFrame=last,text=sub))
+            srt.append(f'{len(srt)+1}\n{tc(clock+first)} --> {tc(clock+last)}\n{sub}\n')
+            a=b
+        shots.append(dict(start=start,n=dur,offset=offset,file=name,subs=subs))
+    total=sum(x['n'] for x in shots)
+    assert total < 1800
+    print(f'{i:02}',total,total/30)
+    chapters.append(dict(n=total,start=clock,shots=shots))
+    clock+=total
+Path('src/timing.json').write_text(json.dumps(chapters,ensure_ascii=False,indent=2)+'\n')
 Path('../media/course.srt').write_text('\n'.join(srt))
-print(start,round(start/fps,2),[round(x[1]/fps,2) for x in cuts])

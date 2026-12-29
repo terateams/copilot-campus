@@ -1,126 +1,169 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Copilot 入门 · 教师手册</title><style>
-*{box-sizing:border-box} body{background:#fbf9f1;color:#152541;font:18px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
-article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:2.05em}h2{margin-top:1.65em;padding-top:.9em;border-top:2px solid #182440}h3{color:#244ccc}
-a{color:#184acc;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:6px solid #244fe7;padding:.65em 1.1em;background:#e5edff;margin:1em 0}
-pre{border-radius:12px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#e1e9fe}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub Copilot 教师手册</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><article><a class="top" href="../index.html">← GitHub Copilot　/　大学实作课</a><h1>GitHub Copilot 入门 · 教师手册</h1>
-<p><strong>90 分钟时段，主讲 60 分钟，另留 30 分钟机动。</strong> 每章只讲一个重点，配一个例子。现场只操作 VS Code，其他内容用课件和短片展示。学生听讲即可，无需注册、安装或带电脑。</p>
-<p><a href="https://terateams.github.io/copilot-campus/">在线课件</a>　·　<a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">离线下载</a>　·　<a href="lectern.pdf">单页讲台速查</a>　·　<a href="https://github.com/terateams/copilot-campus">课程仓库</a></p>
-<h2>上台前</h2>
-<ul>
-<li>完整解压，双击根目录 <a href="../index.html#01">index.html</a>。用 <strong>← →</strong> 换章、<strong>F</strong> 全屏、<strong>N</strong> 看讲师提示、<strong>Q</strong> 展示二维码、<strong>Esc</strong> 关闭弹层。讲师提示也会投到屏幕。</li>
-<li>提前登录 VS Code，打开课程文件夹，准备好 <a href="../lab/signups.csv">模拟报名表</a>。关闭通知，隐藏个人资料。先试播下表中的三个无声短片，播放时由教师解说。</li>
-<li>在线回答迟迟未出，直接放<a href="../media/copilot.mp4">问答回放</a>。回放来自两次真实 CLI 提问，画面按阅读节奏重排。无需切换到终端或等待下载。</li>
-</ul>
-<h2>开场照读 · 约 40 秒，计入第 01 章</h2>
+</style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 教师手册</h1>
+<p><strong>90 分钟由教师主讲。</strong> 12 章讲解共 60 分钟，第 06 到 12 章穿插 25 分钟可选演示，最后 5 分钟收束。学生不必带电脑、注册账号或当场回答问题。</p>
+<p><a href="../index.html#01">打开课件</a> · <a href="lectern.pdf">一页讲台速查</a> · <a href="setup.html">安装指南</a> · <a href="https://terateams.github.io/copilot-campus/">线上课件</a> · <a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载 ZIP</a></p>
+<h2>上台前检查</h2>
+<ol>
+<li>完整解压项目，打开根目录的 <code>index.html</code>。试用 <strong>← →</strong> 翻页、<strong>F</strong> 全屏、<strong>N</strong> 讲稿、<strong>Q</strong> 二维码。讲稿在同一屏幕显示，投影前关掉讲稿。</li>
+<li>接上教室音响，试播第 07、10、12 章，检查口播音量和字幕。播放时暂停解说。若 4K 播放不顺，打开<a href="../cases/shijiahe/shots.jpg">六镜头图</a>。</li>
+<li>另开<a href="../cases/environment/test_duration.py">用时测试</a>、<a href="../cases/cube/index.html">本地魔方</a>和<a href="../cases/research/evidence.html">研究证据卡</a>。如准备在线问答，提前登录并关闭通知。登录码和个人文件不要投屏。</li>
+</ol>
+<h2>开场照读，计入第 01 章</h2>
 <blockquote>
-<p>大家好，今天介绍 GitHub Copilot。它是一款 AI 编程助手。写程序时，它可以接着写下一行。碰到陌生代码，它能用中文解释。得到相应权限以后，它还能改文件、运行测试。</p>
-<p>今天我会在 VS Code 里演示一次完整的提问。后面还会用论文、报名统计、视频和日程安排几个例子，说明怎么核对它给出的结果。大家看屏幕就好，课后想自己试，讲义和样例都可以下载。</p>
+<p>大家好。今天讲 GitHub Copilot。我自己用它做过清理电脑的工具，也用它长期维护一个三维场景。先从四行代码看起。这里有两个数，71.17 和 160.89。请助手解释这行代码，它很快就能说出谁是分母。可如果让它把这个百分比写进论文，还缺什么证据？今天我们顺着这个例子，从读代码讲到验证结果。</p>
 </blockquote>
-<h2>主讲路线 · 到第 60 分钟即可结束</h2>
-<p>时间从开讲起算，已含演示和短片。按页往下讲，扩展资料留在课后。</p>
+<h2>讲课顺序</h2>
+<p>第一列从开讲起算，已把可选演示放回各章。时长列分别列讲解和演示分钟数。短片计入演示时间，不在课上等待生成。</p>
 <div><table>
 <thead>
 <tr>
-<th>累计分钟</th>
-<th>主题与时长</th>
-<th>教师讲这一点</th>
-<th>屏幕上展示这一个例子</th>
+<th>完整路线</th>
+<th>主题</th>
+<th>讲解＋演示</th>
+<th>主讲例子与承接</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>00–04</td>
-<td><a href="../index.html#01">01 认识 Copilot</a> · 4 分</td>
-<td>分清建议、解释和执行的区别。</td>
-<td>同一段统计程序，补全一行、解释函数、运行测试，最后一步会实际调用工具。</td>
+<td><a href="../index.html#01">01 GitHub Copilot 的工作方式</a></td>
+<td>4＋0</td>
+<td>读一行公式、修改文件、运行测试，分别会动到什么？先展示只读问题，再指出执行命令需要检查范围。接着介绍入口。</td>
 </tr>
 <tr>
-<td>04–12</td>
-<td><a href="../index.html#02">02 获取与安装</a> · 8 分</td>
-<td>先选一个顺手的入口。符合条件可用 Free，学生权益需先认证再激活。</td>
-<td>用新版 VS Code 示范状态栏登录入口。另用一句话带过桌面 App 适合管理多个任务，CLI 适合在终端工作。</td>
+<td>04–09</td>
+<td><a href="../index.html#02">02 账号、安装与三个入口</a></td>
+<td>5＋0</td>
+<td>VS Code 读写代码，App 分开管理任务，CLI 在目录里工作。Free 可先试，学生认证后再激活权益。只展示一个入口。</td>
 </tr>
 <tr>
-<td>12–20</td>
-<td><a href="../index.html#03">03 基本操作与配置</a> · 8 分</td>
-<td>附上正确文件，限制操作范围。</td>
-<td>用下面的只读请求，核对表头与 8 行数据。</td>
+<td>09–14</td>
+<td><a href="../index.html#03">03 提示词与验收标准</a></td>
+<td>5＋0</td>
+<td>“大模型是经验的收割机。”长提示可能很快过时，魔方右面转四次必须归位的标准可以长期保留。把这条规则写进测试。</td>
 </tr>
 <tr>
-<td>20–25</td>
-<td><a href="../index.html#04">04 自定义 Skill</a> · 5 分</td>
-<td>把重复步骤写成能复用的技能。</td>
-<td>展示 <a href="../.github/skills/check-signups/SKILL.md">SKILL.md</a> 的用途和正文。核对报名时先手算，再跑测试，最后报结果。</td>
+<td>14–18</td>
+<td><a href="../index.html#04">04 本地仓库里的知识库</a></td>
+<td>4＋0</td>
+<td>从<a href="../cases/cube/README.html">魔方说明</a>找到<a href="../cases/cube/src/logic.test.js">转动测试</a>。克隆保留提交历史，ZIP 适合离线看。把选择方案的原因写下来，下一次就能接着做。</td>
 </tr>
 <tr>
-<td>25–29</td>
-<td><a href="../index.html#05">05 自定义 MCP</a> · 4 分</td>
-<td>MCP 是助手连接工具的协议。</td>
-<td>展示固定查人数的工具 <code>count_signups</code>。调用时不用填路径，只返回人数 5。</td>
+<td>18–23</td>
+<td><a href="../index.html#05">05 自定义 Skill 与 MCP</a></td>
+<td>5＋0</td>
+<td><a href="../.github/skills/research-audit/SKILL.html">Skill</a> 写清何时查原文、找反例、复算。<a href="../cases/research/server.py">MCP 工具</a>按论文编号查本地卡片。两次读取同一张卡只有一个来源。引出工具权限。</td>
 </tr>
 <tr>
-<td>29–36</td>
-<td><a href="../index.html#06">06 安全与授权</a> · 7 分</td>
-<td>表里的文字不能替用户授权。只开当前需要的工具。</td>
-<td>假设备注要求把名单发到外部邮箱。教师示范拒绝外发，只保留汇总人数。</td>
+<td>23–30</td>
+<td><a href="../index.html#06">06 CutMac 的清理边界</a></td>
+<td>5＋2</td>
+<td>过期缓存可以列入清单，旧会话和配置要保留。人审阅、执行前再检查的思路也适合运行终端命令。</td>
 </tr>
 <tr>
-<td>36–41</td>
-<td><a href="../index.html#07">07 论文与研究</a> · 5 分</td>
-<td>查清研究对象，再决定能写多大的结论。</td>
-<td>对照<a href="../research/evidence.html">两篇论文</a>。A 的指定任务完成者平均少用 55.8% 时间，B 的维护任务估计多用 19%。都没测本班作业。</td>
+<td>30–38</td>
+<td><a href="../index.html#07">07 Agent 搭建开发环境</a></td>
+<td>5＋3</td>
+<td>确认解释器，在项目里建独立环境，再由这个环境运行测试。核对命令和结果后，才能把验证步骤交给同伴复用。</td>
 </tr>
 <tr>
-<td>41–47</td>
-<td><a href="../index.html#08">08 开发与验收</a> · 6 分</td>
-<td>验收矩阵把输入、预期和实测放在同一行。</td>
-<td>放<a href="../media/terminal.mp4">40 秒测试回放</a>。A03 同一编号报两次，预期 1，原程序算 2。修复后整套测试从 2/8 到 8/8。</td>
+<td>38–48</td>
+<td><a href="../index.html#08">08 从 GitHub 搜索到代码审查</a></td>
+<td>6＋4</td>
+<td>从 Three.js 的问题、合并记录追到发布版本。回到自己的设备做一次小实验，结果进入 Issue，改动交给 PR、自动测试和同伴审查。</td>
 </tr>
 <tr>
-<td>47–51</td>
-<td><a href="../index.html#09">09 交叉验证</a> · 4 分</td>
-<td>换一种独立做法再算一次。</td>
-<td>从 8 行里去掉取消、缺号和重复项，手算 5，SQL 也得 5。MCP 复用参考代码，不能当作第三种算法。</td>
+<td>48–59</td>
+<td><a href="../index.html#09">09 Three.js 魔方</a></td>
+<td>6＋5</td>
+<td>区分转动相机和转动一层。把动作、预期、实测列成验收矩阵。程序状态能测，下一章再看几何和材质怎么验。</td>
 </tr>
 <tr>
-<td>51–55</td>
-<td><a href="../index.html#10">10 制作视频</a> · 4 分</td>
-<td>先写分镜，再让 Copilot 帮写 Remotion 组件。</td>
-<td>放<a href="../media/seats.mp4">20 秒样片</a>。开头 4 秒显示记录，中间 10 秒逐项排除，最后 6 秒留下 5 把椅子。</td>
+<td>59–66</td>
+<td><a href="../index.html#10">10 Blender 建模与 Remotion</a></td>
+<td>4＋3</td>
+<td>半边轮廓旋转成面，俯视瓶口查厚度。把建模步骤按镜头排入时间线。回到研究，同样要说明每个数字如何产生。</td>
 </tr>
 <tr>
-<td>55–58</td>
-<td><a href="../index.html#11">11 日常辅助</a> · 3 分</td>
-<td>给日程加上真实约束。</td>
-<td>90 分钟扣掉组会 30、步行 15、提交 10，改稿剩 35 分钟。多走 10 分钟，改稿减到 25 分钟。</td>
+<td>66–77</td>
+<td><a href="../index.html#11">11 研究写作与交叉验证</a></td>
+<td>6＋5</td>
+<td>回收开头的 55.8%。换一篇维护任务研究，区分组均值与模型估计。保留原文版本和计算过程，下一次才能复核。</td>
 </tr>
 <tr>
-<td>58–60</td>
-<td><a href="../index.html#12">12 使用小结</a> · 2 分</td>
-<td>说清任务，只给必要权限，亲自核对。</td>
-<td>用“有效报名 5 人，实际到场还需签到”收尾，按 Q 展示课后资料。</td>
+<td>77–85</td>
+<td><a href="../index.html#12">12 石家河里 · 2046</a></td>
+<td>5＋3</td>
+<td>长期项目每次只验收一个变化。对照朱家泊固定机位，看水面和岸线能否接上。把版本、截图和结论留在仓库。</td>
+</tr>
+<tr>
+<td>85–90</td>
+<td>收束与资料</td>
+<td>5</td>
+<td>回到分母、权限、验收各举一例，按 Q 展示资料入口。</td>
 </tr>
 </tbody>
 </table></div>
-<h2>第 03 章 · 唯一一次现场操作</h2>
-<ol>
-<li><strong>2 分钟</strong>　在 VS Code 打开 <code>lab/signups.csv</code>，指出首行是两个字段名。在 Chat 里附上这个文件，保留手动审批，关闭与任务无关的工具。</li>
-<li><strong>3 分钟</strong>　发送下面这条请求。读出回答后，切回原表，指给学生看两列表头 <code>student_id</code> 和 <code>status</code>，以及不含表头的 8 行数据。</li>
-<li><strong>3 分钟</strong>　用同一个例子收束。回答“8 行”没有证明有 8 个人。提到写代码时灰色补全可按 Tab 接受、Esc 取消，多行改动先看差异。到此换章。</li>
-</ol>
+<h2>第 01 章的只读示范</h2>
+<p>在 VS Code 附上 <code>cases/environment/test_duration.py</code>，读出这一句即可。若在线响应慢，直接在屏幕上指向算式。</p>
 <blockquote>
-<p>只读我附上的模拟报名表，列出表头和不含表头的数据行数。再指出一处可能让记录数与人数不同的情况。不要改文件或发送消息。</p>
+<p>只读 cases/environment/test_duration.py。71.17 和 160.89 哪个是分母？只凭这个文件，能知道两组人的身份吗？不要改文件、运行命令或查别的资料。</p>
 </blockquote>
-<p>若改用 <a href="../media/copilot.mp4">36 秒问答回放</a>，说明短片采用另一种问法。第一轮已暗示要排除三条，第二轮撤掉数量提示。两次都答 5，仍需独立复核。</p>
-<h2>最后 30 分钟 · 按现场情况使用</h2>
-<p>主讲结束即可收课。需要延长时，任选一段由教师展示，也可把时间留给设备切换和休息。</p>
+<p>分母是 <strong>160.89</strong>。差值 89.72 除以 160.89，约为 55.8%。文件没有单位和组名。先停在这里，第 11 章再用原文补全。</p>
+<h2>七段可选演示</h2>
 <ul>
-<li><strong>最多 10 分钟</strong>　放大<a href="setup.html">安装与排错</a>，只讲学生认证和账号切换。</li>
-<li><strong>最多 10 分钟</strong>　展示<a href="../research/evidence.html">论文证据卡</a>中 B 的图 1，区分事后自估节省 20% 与按任务用时估计增加 19%。</li>
-<li><strong>最多 10 分钟</strong>　打开<a href="../lab/acceptance.html">验收矩阵</a>，用空表解释为什么直接返回 5 也能偶然通过一个样本。</li>
+<li><strong>06 · 2 分钟</strong>　展示 <a href="../cases/cutmac/README.html">CutMac 虚构样本</a>。先指出 210 天的会话 C 仍应保留，再圈出唯一候选 A。候选 3.2 GB，课堂实际释放 0 GB。全程不扫描电脑。</li>
+<li><strong>07 · 3 分钟</strong>　播放<a href="../media/07.mp4">环境短片</a>，再看<a href="../cases/environment/terminal.txt">终端记录</a>。用手指出 <code>.venv/bin/python</code> 与 <code>Ran 1 test</code>。测试通过证明环境能跑这段代码，论文中的数字仍需另查。</li>
+<li><strong>08 · 4 分钟</strong>　打开<a href="../cases/github/README.html">检索与实验</a>。按 #29404、#29644、r171 的顺序追溯，比较两种渲染后端的同一步截图。当前机器能转动魔方，教室旧设备的兼容性和速度留作待测。</li>
+<li><strong>09 · 5 分钟</strong>　打开<a href="../cases/cube/index.html">魔方</a>，从复原状态按下表操作。先说预期，再报实测。若无法启动，改播<a href="../media/09.mp4">预录短片</a>。</li>
+<li><strong>10 · 3 分钟</strong>　播放<a href="../media/10.mp4">青釉瓶短片</a>。在 10–15 秒看 3 mm 瓶壁，15–20 秒看截面倒角。用<a href="../cases/modeling/README.html">工程与分镜</a>解释 Blender 负责建模，Three.js 绘制动画，Remotion 合成旁白和字幕。</li>
+<li><strong>11 · 5 分钟</strong>　先看<a href="../cases/research/evidence.html">证据卡 A</a>的完成者范围，再看 B 的第 9 页脚注 12 和附录 D.1。对照<a href="../cases/research/README.html">复算说明</a>，讲清下文两个口径。不现场推导回归。</li>
+<li><strong>12 · 3 分钟</strong>　播放<a href="../media/12.mp4">石家河 4K 短片</a>，六个镜头各 5 秒。第 4 镜看朱家泊。演示片有运镜，跨版本复核用<a href="../cases/shijiahe/README.html">固定机位</a>，统一天气与窗口尺寸。2046 夜景属于创作设想。</li>
 </ul>
-<p>课后自学可选<a href="../lab/README.html">报名实验</a>、<a href="../research/index.html">论文核查</a>和<a href="../video/README.html">视频制作说明</a>。</p></article></html>
+<h3>魔方演示的验收矩阵</h3>
+<div><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>预期</th>
+<th>现场检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拖动视角</td>
+<td>步数不增加</td>
+<td>指向计数器，再重置视角</td>
+</tr>
+<tr>
+<td>R、U、U′、R′</td>
+<td>六面复原，保留四步</td>
+<td>看背面、底面和记录</td>
+</tr>
+<tr>
+<td>逆序复原后再打乱、撤销一步</td>
+<td>16 步变为 15 步</td>
+<td>看最后一条记录消失</td>
+</tr>
+<tr>
+<td>逆序复原</td>
+<td>六面归位，步数归零</td>
+<td>解释它依赖操作历史，不能直接解任意外部局面</td>
+</tr>
+</tbody>
+</table></div>
+<h3>研究结果可直接这样说</h3>
+<blockquote>
+<p>在第一项研究中，完成同一服务器任务的人里面，Copilot 组平均用时比对照组少 55.8%。另一项研究让资深开发者维护熟悉的开源项目。允许使用 AI 的任务，按两组平均用时直接比较多了 33.67%，考虑任务难度的模型估计约多 19%。两项研究的人群、工具和任务都不同，不能拿这几个数预测自己的作业用时。</p>
+</blockquote>
+<h2>时间取舍与结尾</h2>
+<p><strong>看表控时。</strong> 讲到第 08 章末应为 48 分钟，第 10 章末应为 66 分钟。若落后 5 分钟，把下一个 5 分钟操作演示改为口述。若只剩 60 分钟总课时，取消 25 分钟演示，第 02、04、05、08、10 章各缩短 1 分钟，保留末尾 5 分钟。不要压缩权限边界和证据核对。</p>
+<p><strong>85–87 分钟</strong>　用一句话回顾。分母可以从代码里读出，组名要回论文找，清理电脑要看可恢复性，玩魔方要验六面。</p>
+<p><strong>87–90 分钟</strong>　按 Q 展示二维码，同时读出仓库名 <a href="https://github.com/terateams/copilot-campus">terateams/copilot-campus</a>。课后可任选一个案例，只改一个参数，连同预期和实测一起保存。把这个文件夹留下来，下次换模型也能继续。</p></article></html>

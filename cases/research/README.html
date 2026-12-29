@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>写一个能核查论文的 Skill</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>写一个能核查论文的 Skill</h1>
+<p>“用 AI 写程序可以节省一半时间。”这句话能放进论文吗？</p>
+<h2>先让 Agent 追到原文</h2>
+<p>在仓库根目录打开 Copilot，给出一句要求。</p>
+<blockquote>
+<p>用 research-audit 核查“用 AI 写程序可以节省一半时间”。从 55.8% 追到原文，再找一项开发者反而变慢的研究。列出分母、计时方法和页码，运行复算，最后写两句能放进综述的话。</p>
+</blockquote>
+<p>联网时可分别搜索 <code>"GitHub Copilot" "55.8%" completion time</code> 和 <code>"experienced developers" AI slowdown randomized</code>。打开 PDF 查结果、脚注和附录，再追到数据仓库。断网时可先读<a href="evidence.html">两张证据卡</a>，将原文核对标为待办。</p>
+<p><a href="../../.github/skills/research-audit/SKILL.html">本例的 SKILL.md</a>只有四步。要写自己的版本，在 <code>.github/skills/</code> 下新建一个目录，把文件复制为 <code>SKILL.md</code>，将 <code>name</code> 改成目录名，在 <code>description</code> 写何时使用。再把最后一节换成自己的资料位置、检验方法和验收条件。<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills">GitHub 的 Skill 配置说明</a></p>
+<h2>用结果检查结论</h2>
+<p>在仓库根目录运行第一行即可离线复算。第二行会联网读取作者发布的固定版本 CSV，并核对文件指纹和两组统计量。两行都只用 Python 标准库。</p>
+<pre><code class="language-sh">python3 cases/research/verify.py
+python3 cases/research/verify.py --online
+</code></pre>
+<div><table>
+<thead>
+<tr>
+<th>核验点</th>
+<th>原文</th>
+<th>独立复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 完成任务者的平均用时</td>
+<td><a href="https://arxiv.org/pdf/2302.06590v1#page=5">第 5 页</a>少 55.8%</td>
+<td>(160.89 − 71.17) ÷ 160.89 ≈ 55.7648%</td>
+</tr>
+<tr>
+<td>B 两组平均用时直接相比</td>
+<td><a href="https://arxiv.org/pdf/2507.09089v2#page=9">第 9 页脚注 12</a>多 34%</td>
+<td>134.4853 ÷ 100.6087 − 1 ≈ 33.67%</td>
+</tr>
+<tr>
+<td>B 按论文模型估计</td>
+<td><a href="https://arxiv.org/pdf/2507.09089v2#page=28">附录 D.1</a>的模型，<a href="https://arxiv.org/pdf/2507.09089v2#page=8">第 8 页</a>报告多 19%</td>
+<td>从 <a href="https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/tree/7ff2d7670235f531dff77eff58355bd77392f396">246 项任务</a>独立计算回归系数，换算后多 18.84%</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 只核对论文给出的均值。B 的<a href="https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/blob/7ff2d7670235f531dff77eff58355bd77392f396/regression.py">作者脚本</a>调用统计库，<a href="verify.py">课堂脚本</a>用组内数据先算共同斜率，再计算两组截距差。两种方法核对同一个点估计，本例未复算置信区间。</p>
+<p><strong>可写入综述的两句话</strong></p>
+<p>在一项指定 JavaScript 服务器任务的实验中，完成任务的开发者里，获准使用 Copilot 的一组平均耗时少 55.8%（<a href="https://arxiv.org/pdf/2302.06590v1#page=5">Peng 等，2023</a>）。另一项针对资深开发者维护熟悉开源项目的实验发现，允许使用 2025 年初的 AI 工具时，估计用时增加 19%（<a href="https://arxiv.org/pdf/2507.09089v2#page=8">Becker 等，2025</a>）。</p>
+<p>B 主要使用 Cursor 与 Claude，可以质疑“所有 AI 编程任务都能省时”的推广。两篇研究的任务、工具和样本都不同，不能据此推算本班学生用 Copilot 会省多少时间。</p>
+<h2>可选扩展 · 把本地证据卡接入 MCP</h2>
+<p>Skill 规定核查步骤。MCP 在这里提供一个只读工具，按带版本号的论文编号查卡，数据来自同一份 <code>evidence.md</code>。查卡本身不联网。先在仓库根目录运行以下命令，使用 Python 3.11 以上版本。首次安装依赖需联网。</p>
+<pre><code class="language-sh">python3 -m venv .venv
+.venv/bin/python -m pip install -r cases/research/requirements.txt
+.venv/bin/python cases/research/check_mcp.py
+</code></pre>
+<p>Windows 将 <code>python3</code> 换成 <code>py -3</code>，将 <code>.venv/bin/python</code> 换成 <code>.venv\Scripts\python.exe</code>。测试会启动本地服务，依次握手、列出工具、读两张卡，再故意传入未收录的版本。末尾显示“已拒绝”即符合预期。</p>
+<ul>
+<li><strong>Copilot CLI</strong>　在已克隆的 Git 仓库根目录执行 <code>.venv/bin/python cases/research/configure_mcp.py</code> 预览，核对路径后追加 <code>--write</code> 新建本机 <code>.mcp.json</code>。已有配置会原样保留，此时手动合并预览中的 <code>researchCards</code> 到 <code>mcpServers</code> 下。重新打开受信任的项目，用 <code>/mcp</code> 检查连接。<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers">CLI 配置文档</a></li>
+<li><strong>VS Code</strong>　也可只用<a href="../../.vscode/mcp.legacy.example.json">编辑器配置示例</a>，将 <code>researchCards</code> 合并到 <code>.vscode/mcp.json</code> 的 <code>servers</code> 下。Windows 的解释器路径用 <code>${workspaceFolder}/.venv/Scripts/python.exe</code>。核对启动命令后再启用服务。<a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration">编辑器配置文档</a></li>
+</ul>
+<p>连接后试一句“用 get_evidence 查 2507.09089v2，说明 34% 与 19% 的区别”。在工具调用详情中确认参数和返回的原文链接。</p>
+<p><strong>加自己的论文</strong>　在 <code>evidence.md</code> 新增以 <code>## C　论文标题</code> 开始的段落，标题中字母后保留全角空格，正文写入带版本号的 arXiv 编号。在 <a href="server.py">server.py</a> 的 <code>CARDS</code> 为该编号添加值 <code>"C"</code>，并在 <a href="check_mcp.py">check_mcp.py</a> 加入能验证该卡内容的数值。重启服务后重新测试。沿用固定文件和编号清单，让工具只读选定的材料。</p></article></html>
