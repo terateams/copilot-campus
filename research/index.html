@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哪一句能原样留下？ · GitHub Copilot 论文核查练习</title>
+<style>
+:root{
+  color-scheme: light; --paper:#faf8f2; --ink:#192a35; --muted:#526066; --line:#c2cbc9;
+  --surface:#fffefa; --accent:#075c52; --tint:#e0eee6; --mark:#a53b1f; --bar:#75868d;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --paper:#10191e; --ink:#eff6f1; --muted:#becacb; --line:#455359;
+  --surface:#18252a; --accent:#96e5cf; --tint:#203b38; --mark:#ffae94; --bar:#8a9da5;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink); font:clamp(16px,1.2vw,23px)/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums}
+main{width:min(92%,82em);margin:0 auto;padding:1em 0 3em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.4vw,72px);line-height:1.25;letter-spacing:-.035em;margin:.48em 0 .16em}
+h2{font-size:1.15em;line-height:1.4}
+a{white-space:nowrap;color:var(--accent);text-underline-offset:.22em}
+button,select,input{font:inherit;cursor:pointer}
+button,select{min-height:44px;padding:.48em .8em;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+button:enabled:hover,select:hover,label:has(input:hover){background:var(--tint);border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible,label:has(input:focus-visible){outline:3px solid var(--mark);outline-offset:3px}
+header,nav,.row,.foot,.tools,.measure{display:flex;align-items:center;justify-content:space-between;gap:.75em;flex-wrap:wrap}
+header{padding-bottom:.75em;border-bottom:2px solid var(--ink);font-size:.9em}
+header strong{font-weight:700;letter-spacing:.03em}
+#time{min-width:5ch;font:600 1.32em/1 Menlo,monospace}
+#time.done,.bad{color:var(--mark)}
+.back{display:none}
+.lead,small,footer,.citation{color:var(--muted)}
+small,footer,.citation{font-size:.86em}
+.grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:4%;margin:1.25em 0}
+fieldset{border:0;margin:0;min-width:0;padding:0}
+.item{display:grid;grid-template-columns:2.25em 1fr;gap:.25em 0;padding:.73em 0;border-top:1px solid var(--line)}
+.idx{font:italic 700 1.45em/1.12 Georgia,serif;color:var(--mark);grid-row:1/4}
+.claim{font-size:1.13em;font-weight:580;line-height:1.5}
+.choices{display:flex;gap:.5em;margin-top:.2em}
+label{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:.35em .92em;min-height:44px;font-size:.92em;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+label:has(input:checked),.primary{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+input{width:1px;height:1px;clip-path:inset(50%);position:absolute}
+.reason{font-size:.95em;margin-top:.35em}
+.good,.tag{color:var(--accent)}
+nav{padding-top:1em;border-top:1px solid var(--line)}
+#status{font-weight:650}
+article{background:var(--surface);border-top:3px solid var(--accent);padding:1em 1.25em 1.14em;margin-bottom:1.2em}
+article+article{border-top-color:var(--mark)}
+article+article .tag{color:var(--mark)}
+.tag{font:600 .92em/1.4 Menlo,monospace}
+article h2{margin:.26em 0}
+article p{font-size:.96em;line-height:1.6}
+.measure{gap:.7em;display:grid;grid-template-columns:5em 1fr 6.2em;margin:.5em 0;font-size:.89em}
+.measure b{text-align:right}
+.line{height:.75em;background:var(--tint)}
+.line i{display:block;height:100%;background:var(--bar)}
+.line .a{background:var(--accent)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin:.6em 0;border-top:1px solid var(--line);padding-top:.55em}
+.compare b{display:block;font-size:1.85em;line-height:1.15;letter-spacing:-.02em}
+.wrapup{padding:1.15em 1.4em;border-left:4px solid var(--accent);background:var(--tint);margin:1.25em 0}
+.wrapup p{margin-top:.45em}
+details{border-top:1px solid var(--line);padding:.8em 0}
+summary{cursor:pointer;font-weight:650;padding:.5em 0;color:var(--accent)}
+details p{max-width:65em;margin:.5em 0}
+footer{border-top:1px solid var(--line);padding-top:1.2em}
+@media(max-width:930px){
+  .back{display:inline-block;margin-top:.6em}
+  .grid{display:block}aside{margin-top:1.5em;display:grid;grid-template-columns:1fr 1fr;gap:1em}
+  header{gap:.55em}.choices label{flex:1}article{margin-bottom:0}
+}
+@media(max-width:680px){
+  aside{display:block}article{margin-bottom:1em}header .tools{width:100%;gap:.3em}
+  .choices{gap:.35em}.choices label{font-size:.88em;padding:.35em .2em}
+  .tools{gap:.4em}button,select{padding:.45em .62em}article{padding:.85em}
+  .item{grid-template-columns:1.85em 1fr}.idx{font-size:1.25em}
+  .claim{font-size:1.05em}#status{width:100%}nav .tools{width:100%}
+}
+@media print{
+  :root,:root[data-theme]{color-scheme:light;--paper:white;--surface:white;--ink:black;--accent:black;--muted:#333;--mark:black;--line:#888}
+  .back{display:none}body{font-size:11pt}main{width:auto;padding:0}.grid{display:block}.tools,nav,.lead a,details{display:none}
+  aside{display:grid;grid-template-columns:1fr 1fr;gap:1em}article,.item{break-inside:avoid}label{min-height:auto}
+  .choices label:has(input:checked){text-decoration:underline;color:black}.choices label:has(input:checked)::before{content:"✓ "}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong>GitHub Copilot　/　论文核查练习</strong>
+  <div class="tools">
+    <span id="time" role="timer" aria-label="剩余时间">05:00</span>
+    <button id="clock">开始计时</button><button id="restart">重置计时</button>
+    <select aria-label="页面配色" id="mode"><option value="auto">随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+  </div>
+</header>
+<h1>哪一句能原样留下？</h1>
+<p class="lead">这份开题报告的草稿里混入了错误。两人分读<a href="#sources">证据卡</a>，独立判断后再交换理由。</p>
+<div class="grid">
+  <section aria-label="待审草稿">
+    <form id="ballot"></form>
+    <nav aria-label="答案操作">
+      <span id="status" role="status">已判断 0 / 4</span>
+      <div class="tools">
+        <button id="reset">重新作答</button>
+        <button class="primary" id="reveal" disabled>揭晓答案</button>
+      </div>
+    </nav>
+  </section>
+  <aside id="sources" aria-label="论文证据卡">
+    <article>
+      <div class="row"><span class="tag">A　Peng 等 · 2023</span><small>按人分组</small></div>
+      <h2>用 JavaScript 写 HTTP 服务器</h2>
+      <p>95 名职业开发者随机分组。只看完成者，从创建仓库到首次通过全部 12 项测试，平均耗时如下。</p>
+      <div class="measure">对照组<span class="line"><i></i></span><b>160.89 分钟</b></div>
+      <div class="measure">Copilot 组<span class="line"><i class="a" style="width:44.24%"></i></span><b>71.17 分钟</b></div>
+      <div class="citation">查原文　<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2302.06590v1#page=3">第 3–4 页设计</a>　<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2302.06590v1#page=5">第 5 页结果</a></div>
+    </article>
+    <article>
+      <div class="row"><span class="tag">B　Becker 等 · 2025</span><small>按任务分组</small></div>
+      <h2>维护熟悉的开源项目</h2>
+      <p>16 名资深开发者，246 项任务。136 项允许使用 AI，110 项禁用。主要工具为 Cursor Pro 和 Claude。</p>
+      <div class="compare">
+        <div><small>事后自估耗时变化</small><b class="good">−20%</b></div>
+        <div><small>按任务用时估计</small><b class="bad">+19%</b></div>
+      </div>
+      <p>研究者根据开发者逐项报告的用时，校正任务难度后估计差异。</p>
+      <div class="citation">查原文　<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2507.09089v2#page=2">第 2 页图 1</a>　<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2507.09089v2#page=6">第 6 页方法</a>　<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2507.09089v2#page=8">第 8 页结果</a></div>
+    </article>
+      <a class="back" href="#ballot">↑ 返回作答</a>
+  </aside>
+</div>
+<section hidden id="ending" class="wrapup">
+  <h2>把最后一句改成可研究的问题</h2>
+  <p>同样的通过标准下，本班同学用 Copilot 完成两份难度相近的作业，会多花还是少花时间？把读题、核查和返工都算进去，另记未通过的人数。</p>
+</section>
+<details>
+  <summary>把这段提示词交给 Copilot 复核</summary>
+  <p>在 VS Code 聊天中附上项目内的 research/evidence.md，再复制下面的提示词和草稿。</p>
+  <p id="prompt">只根据证据卡核查草稿。每句拆成独立主张，列出判断、卡号、原文页码和最小改写。区分人数与任务数、自估与按用时计算的结果。缺资料就写待查，不编引文和出处，不改文件。最后给我一个需要补做实验才能回答的问题。</p>
+  <ol id="draft"></ol>
+  <button id="copy">复制提示词和草稿</button><span id="notice" role="status"></span>
+</details>
+<details>
+  <summary>查看综述改写示例</summary>
+  <p>Peng 等（2023，第 5 页）在完成同一项服务器任务的开发者中观察到，Copilot 组的平均用时减少了 55.8%。Becker 等（2025，第 2、6、8 页）研究了资深开发者在熟悉的开源项目中的工作，估计允许使用 AI 时任务耗时平均增加了 19%。两项研究的参与者、任务和可用工具均有差异，尚不能据此估计本班作业的节时幅度。</p>
+  <p>正式写作请回到原文核实作者、数字、页码和限定条件，并按课程要求披露 AI 辅助环节。</p>
+</details>
+<footer>证据卡由两篇公开预印本整理。练习可离线完成，原文链接需要联网。作答只留在当前页面。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const system=matchMedia('(prefers-color-scheme: dark)');
+function theme(){
+  const m=el('mode').value;
+  document.documentElement.dataset.theme=m==='auto'?(system.matches?'dark':'light'):m;
+  try{localStorage.setItem('paper-lab-mode',m)}catch{}
+}
+try{el('mode').value=localStorage.getItem('paper-lab-mode')||'auto'}catch{}
+theme();system.addEventListener('change',theme);el('mode').onchange=theme;
+const questions=[
+  ['A 的服务器任务中，只看完成者，Copilot 组平均用时少了 55.8%。',0,'A 第 5 页。用 160.89 减去 71.17，差值再除以 160.89，约为 55.8%。别删掉“只看完成者”。'],
+  ['B 的 246 名开发者验证了同样的结论。',1,'B 第 2 页。16 人完成 246 项任务，耗时变化方向也和 A 相反。'],
+  ['B 根据任务用时算出，允许使用 AI 可以节约 20% 的时间。',1,'B 第 2 页图 1 和第 6 页方法。事后自估节约 20%，按逐项用时估计多花 19%。'],
+  ['因此，本班同学用 GitHub Copilot 做编程作业，平均至少能省一半时间。',2,'A 第 3 页、B 第 4 页。两篇都没有测试本班同学的作业。B 也没有单独检验 GitHub Copilot。']
+];
+const options=['支持','与资料冲突','证据不足'];
+const ballot=el('ballot');
+questions.forEach(([claim],i)=>{
+  const li=document.createElement('li');li.textContent=claim;el('draft').append(li);
+  const row=document.createElement('div');row.className='item';
+  row.innerHTML='<span class="idx">0'+(i+1)+'</span><p class="claim" id="c'+i+'">'+claim+'</p><div class="choices" role="radiogroup" aria-labelledby="c'+i+'">'+options.map((s,k)=>'<label><input type="radio" name="item'+i+'" value="'+k+'">'+s+'</label>').join('')+'</div><p class="reason" hidden></p>';
+  ballot.append(row);
+});
+function judge(show){
+  const answers=questions.map((q,i)=>ballot.elements['item'+i].value);
+  const total=answers.filter(a=>a!=='').length;
+  let right=0;
+  questions.forEach(([,key,reason],i)=>{
+    const p=ballot.children[i].querySelector('.reason');
+    p.hidden=!show;
+    if(!show)return;
+    const hit=Number(answers[i])===key;
+    right+=Number(hit);
+    p.innerHTML='<strong class="'+(hit?'good':'bad')+'">'+(hit?'✓ 一致':'需复核')+' · '+options[key]+'</strong>　'+reason;
+  });
+  el('status').textContent=show?'与参考答案一致 '+right+' / 4':'已判断 '+total+' / 4';
+  el('reveal').disabled=total!==4;
+  el('reveal').textContent=show?'收起答案':'揭晓答案';
+  el('ending').hidden=!show;
+}
+ballot.onchange=()=>judge(false);
+el('reveal').onclick=()=>{
+  const open=el('ending').hidden;
+  judge(open);if(open)ballot.scrollIntoView({block:'start'});
+};
+el('reset').onclick=()=>{
+  ballot.reset();judge(false);document.querySelectorAll('details').forEach(d=>d.open=false);
+  ballot.querySelector('input').focus();
+};
+let remaining=300000,until,handle;
+function tick(){
+  if(handle)remaining=Math.max(0,until-Date.now());
+  const seconds=Math.ceil(remaining/1000);
+  el('time').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  if(!remaining){clearInterval(handle);handle=null}
+  el('time').classList.toggle('done',!remaining);
+  el('clock').textContent=handle?'暂停计时':remaining&&remaining<300000?'继续计时':'开始计时';
+}
+el('clock').onclick=()=>{
+  if(handle){tick();clearInterval(handle);handle=null}
+  else{until=Date.now()+(remaining||300000);handle=setInterval(tick,250)}
+  tick();
+};
+el('restart').onclick=()=>{clearInterval(handle);handle=null;remaining=300000;tick()};
+el('copy').onclick=async()=>{
+  const command=el('prompt').textContent+'\n\n待审草稿\n'+questions.map(([claim],i)=>(i+1)+'. '+claim).join('\n');
+  try{await navigator.clipboard.writeText(command);el('notice').textContent='  已复制'}
+  catch{const range=document.createRange();range.setStartBefore(el('prompt'));range.setEndAfter(el('draft'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);el('notice').textContent='  已选中，请手动复制'}
+};
+judge(false);
+</script>
+</body>
+</html>

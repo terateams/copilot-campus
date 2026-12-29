@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182640"><title>GitHub Copilot 公开课 · 今晚搬几把椅子？</title>
+<link rel="icon" href="video/public/study.svg"><link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<aside id="sidebar">
+<a id="brand" href="#01"><span class="logo">&gt;_</span><div>GitHub Copilot<small>大学实作课　/　90 分钟</small></div></a>
+<nav aria-label="课程目录"></nav>
+<button data-action="library" class="library">课程资料包 <span>↗</span></button>
+</aside>
+<div id="shade" hidden></div>
+<div id="shell">
+<header><div class="row"><button id="menu" data-action="menu" title="收展目录" aria-label="收展目录">☰</button><span id="crumb"></span></div>
+<div class="row toolbar">
+<button data-action="notes" title="讲师提示 N"><span data-icon="note"></span><b>讲师提示</b></button>
+<button data-action="share" title="扫码取课 Q"><span data-icon="qr"></span><b>扫码取课</b></button>
+<button data-action="theme" title="明暗切换" aria-label="明暗切换"><span data-icon="sun"></span></button>
+<button data-action="full" title="全屏 F" aria-label="切换全屏"><span data-icon="full"></span></button>
+</div></header>
+<main id="main" tabindex="-1"><article id="lesson"></article></main>
+<footer>
+<div class="row"><button id="prev" data-action="prev" title="上一章 ←" aria-label="上一章">←</button><span id="position"></span><div id="track"></div></div>
+<div class="row"><button data-action="clip" id="clip"></button><button data-action="next" id="next" class="primary"></button></div>
+</footer>
+</div>
+<dialog id="dialog"><div id="dialogTop"><strong id="dialogTitle"></strong><button aria-label="关闭" data-action="close">×</button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>此课件需要启用 JavaScript。也可以直接播放 media/course.mp4 或打开 guide/教师手册.html。</noscript>
+<script src="src/lessons.js"></script><script src="src/app.js"></script>
+</body></html>
