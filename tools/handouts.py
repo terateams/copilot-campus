@@ -11,7 +11,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
 """
-for name in ['guide/安装与排错','guide/教师手册','lab/README','lab/acceptance','research/evidence','research/answer','research/README','lab/copilot/README']:
+for name in ['guide/安装与排错','guide/教师手册','lab/README','lab/acceptance','research/evidence','research/answer','research/README','lab/copilot/README','video/README']:
  path=Path(name+'.md')
  root='../'*name.count('/')
  doc=markdown.markdown(path.read_text(),extensions=['tables','fenced_code','sane_lists'])

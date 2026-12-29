@@ -1,18 +1,19 @@
 import React from 'react'
 import {Img,staticFile,useCurrentFrame} from 'remotion'
 import {Seats,ink,blue,yellow,ramp,red} from './Seats'
-import {boards} from './boards'
+import {boards,designs} from './boards'
 const accent=['#bed2ff',yellow,'#99ebce','#ffac94']
 const box={border:'4px solid '+ink,borderRadius:22,boxShadow:'0 10px 0 '+ink}
 export const Visual=({id,n}:{id:number,n:number})=>{
  const f=useCurrentFrame()
  const t=f/n
  const items=boards[id].slice(2)
+ id=designs[id]
  const show=(i:number)=>({opacity:ramp(f-5-i*n*.19),translate:'0 '+(1-ramp(f-5-i*n*.19))*23+'px'})
  if([0,3,32,44,47].includes(id))return <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'0 90px 0 38px'}}>
  <div style={{display:'flex',flexDirection:'column',gap:18}}>{items.map((v,i)=><div key={v} style={{...show(i),fontSize:id===0?82:60,backgroundColor:i===2?yellow:'transparent',fontWeight:850,padding:'3px 25px',width:'fit-content',rotate:i===2?'-1deg':''}}>{v}</div>)}</div>
  <Img src={staticFile('study.svg')} style={{height:530,translate:'0 '+(Math.sin(f/40)*9)+'px',scale:1+.035*t}}/></div>
- if(id===12||id===13)return <div style={{paddingTop:52}}><Seats phase={id===12?0:Math.min(3,Math.floor(t*5))}/><div style={{fontSize:43,textAlign:'center',marginTop:74,fontWeight:700,color:blue}}>{id===12?'发现异常了吗？　先看状态，再看编号。':'有效报名　S01　S02　S04　S05　S06'}</div></div>
+ if(id===12||id===13)return <div style={{paddingTop:52}}><Seats phase={id===12?0:Math.min(3,Math.floor(t*5))}/><div style={{fontSize:43,textAlign:'center',marginTop:74,fontWeight:700,color:blue}}>{id===12?'先看报名状态，再核对编号。':'有效报名　S01　S02　S04　S05　S06'}</div></div>
  if([7,16,18,21,26,27,38].includes(id))return <div style={{...box,background:ink,color:'#fcfaf0',padding:'37px 64px',fontFamily:'Menlo,Consolas,monospace',fontWeight:550}}>
  <div style={{display:'flex',gap:14,marginBottom:24}}>{['#ff7053',yellow,'#8be6c8'].map(col=><div key={col} style={{width:22,height:22,borderRadius:50,background:col}}/>)}</div>
  {items.map((v,i)=><div key={i} style={{...show(i),lineHeight:1.65,fontSize:49,color:i===items.length-1?yellow:i===0?'#8be6c8':'white',whiteSpace:'pre'}}>{v.slice(0,Math.ceil(ramp(f-7-i*n*.19,0,Math.min(n*.18,32))*v.length))}<span style={{opacity:(f%30<16&&i===Math.min(items.length-1,Math.floor((f-7)/(n*.19))))?1:0}}>▏</span></div>)}</div>

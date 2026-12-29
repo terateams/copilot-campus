@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Copilot 讲台速查 · 90 分钟</title>
+<title>GitHub Copilot 讲台速查 · 60 分钟主讲</title>
 <style>
 /* 修改下面的 HTML 文字后，在浏览器用 A4 横向、100% 缩放、无页眉页脚打印。 */
 @page { size: A4 landscape; margin: 0; }
@@ -25,8 +25,8 @@ header p b { color: var(--accent); }
 .repo span { display:block; margin-top: 1mm; font: 10pt/1.5 Menlo,Consolas,monospace; color: var(--accent); }
 .layout { display: grid; grid-template-columns: 168.7mm 99mm; column-gap: 7mm; min-height:0; }
 table { border-collapse:collapse; width:100%; height:100%; table-layout:fixed; }
-col.time { width:24mm; }
-col.chapter { width:35mm; }
+col.time { width:21mm; }
+col.chapter { width:40mm; }
 th, td { text-align:left; padding:0 1.5mm; white-space:nowrap; }
 thead { height:10mm; }
 th, .rail h2 { font-size:11pt; border-top:2pt solid var(--ink); font-weight:700; color:var(--ink); }
@@ -74,7 +74,7 @@ footer i { font-size: 10pt; font-style: normal; color:var(--gray); font-weight:5
       </svg>
       <div>
         <h1>GitHub Copilot　<mark>讲台速查</mark></h1>
-        <p><b>90 分钟</b>　两人一组，先写预期，再找反例，最后交出证据。</p>
+        <p><b>主讲 60 分钟</b>　预留 30 分钟机动。现场只演示 VS Code。</p>
       </div>
     </div>
     <a class="repo" href="https://github.com/terateams/copilot-campus">
@@ -84,46 +84,45 @@ footer i { font-size: 10pt; font-style: normal; color:var(--gray); font-weight:5
   </header>
   <div class="layout">
     <section>
-      <table aria-label="90 分钟课堂时间表">
+      <table aria-label="60 分钟主讲时间表">
         <colgroup><col class="time"><col class="chapter"><col></colgroup>
         <thead><tr><th>累计分钟</th><th>章　主题</th><th>台上动作与核对要点</th></tr></thead>
         <tbody>
-          <tr><td>00-05</td><td><small>01</small>开场投票</td><td>八条记录，搬几把椅子？投 8、7、6、5，暂不揭晓。</td></tr>
-          <tr><td>05-14</td><td><small>02</small>三个入口</td><td>教育认证后再激活。VS Code 附表，App 看改动，CLI 提问。</td></tr>
-          <tr><td>14-21</td><td><small>03</small>提示与配置</td><td>把“整理一下”改成只读、列异常、先给计划。看完再按 Tab。</td></tr>
-          <tr class="pivot"><td>21-33</td><td><small>04</small>验收矩阵</td><td>排除取消、缺号和重复项。A03 同号两次，预期 1，原版 2。</td></tr>
-          <tr><td>33-39</td><td><small>05</small>交叉验证</td><td>手算、Python、SQL 复算。加 S02 仍是 5，加 S07 是 6。</td></tr>
-          <tr><td>39-47</td><td><small>06</small>Skill</td><td>看 SKILL.md。验收时用 check-signups，写海报无需读表。</td></tr>
-          <tr><td>47-55</td><td><small>07</small>MCP</td><td>查工具调用。count_signups 无参数，返回 5，复用参考算法。</td></tr>
-          <tr class="pivot"><td>55-63</td><td><small>08</small>安全</td><td>拒绝备注中的外发要求。读什么？改哪里？发给谁？</td></tr>
-          <tr><td>63-73</td><td><small>09</small>论文</td><td>核对四句。支持、冲突、冲突、证据不足。请改票者报页码。</td></tr>
-          <tr><td>73-80</td><td><small>10</small>视频</td><td>20 秒分镜拆成 4、10、6 秒。检查片尾写的是有效报名人数。</td></tr>
-          <tr><td>80-85</td><td><small>11</small>日常</td><td>改稿 35、提交 10、步行 15、组会 30。延误 10 分怎么调？</td></tr>
-          <tr class="pivot"><td>85-90</td><td><small>12</small>答辩</td><td>同桌交换，挑一条反例。抽两组各讲 20 秒，最后展示二维码。</td></tr>
+          <tr><td>00-04</td><td><small>01</small>认识 Copilot</td><td>用一段程序说明补全代码、解释函数和运行测试的区别。</td></tr>
+          <tr class="pivot"><td>04-12</td><td><small>02</small>获取与安装</td><td>免费与学生方案。指明 VS Code 登录处，略讲 App、CLI。</td></tr>
+          <tr class="pivot"><td>12-20</td><td><small>03</small>基本操作与配置</td><td>Chat 附表，只读问行数，回到原表核对。保留手动审批。</td></tr>
+          <tr><td>20-25</td><td><small>04</small>自定义 Skill</td><td>用 SKILL.md 保存核查流程。先手算，再测试，报结果。</td></tr>
+          <tr><td>25-29</td><td><small>05</small>自定义 MCP</td><td>协议连接工具。count_signups 不接收路径，只返回人数。</td></tr>
+          <tr class="pivot"><td>29-36</td><td><small>06</small>安全与授权</td><td>备注要求外发名单，拒绝外发，只给汇总结果。</td></tr>
+          <tr><td>36-41</td><td><small>07</small>论文与研究</td><td>A 完成者少用 55.8%，B 估计多用 19%。都没测本班作业。</td></tr>
+          <tr><td>41-47</td><td><small>08</small>开发与验收</td><td>A03 同号两次，预期 1，原版 2。测试从 2/8 到 8/8。</td></tr>
+          <tr><td>47-51</td><td><small>09</small>交叉验证</td><td>手算和 SQL 都得 5。MCP 复用参考算法，不能独立复核。</td></tr>
+          <tr><td>51-55</td><td><small>10</small>制作视频</td><td>放 seats.mp4。20 秒样片拆为 4、10、6 秒三个镜头。</td></tr>
+          <tr><td>55-58</td><td><small>11</small>日常辅助</td><td>改稿 35、提交 10、步行 15、组会 30。多走 10 分，改稿 25。</td></tr>
+          <tr><td>58-60</td><td><small>12</small>使用小结</td><td>有效报名 5 人，实际到场还需签到。按 Q 展示课后资料。</td></tr>
         </tbody>
       </table>
     </section>
     <aside class="rail">
       <section>
         <h2>上课前 <span>先试播，隐藏通知和个人信息</span></h2>
-        <p>打开 <code>index.html</code>，另开论文练习页<br><code>research/index.html</code>。投屏只留模拟数据。</p>
+        <p>打开本地 <code>index.html</code>，用模拟数据演示。<br>按 <code>Esc</code> 关弹层，讲师提示也会投到屏幕。</p>
         <div class="quick"><kbd>← →</kbd>换章<kbd>F</kbd>全屏<kbd>N</kbd>提示<kbd>Q</kbd>二维码</div>
       </section>
       <section>
-        <h2>现场演示 <span>项目根目录，逐条运行</span></h2>
-        <div class="cmd"><code>python3 lab/test_signups.py starter</code><b class="first">2/8</b></div>
-        <div class="cmd"><code>python3 lab/test_signups.py solution</code><b>8/8</b></div>
-        <div class="cmd"><code>python3 lab/check_sql.py</code><b>5</b></div>
-        <p class="memo">首次失败是练习设计。漏写 starter 会测参考版。<br>Windows 可用 <code>py -3</code> 替换 <code>python3</code>。</p>
+        <h2>现场只做一次 <span>VS Code · 第 03 章</span></h2>
+        <p>给 Chat 附上 <code>lab/signups.csv</code>，输入</p>
+        <p class="tip"><b>只读附件，列出表头和不含表头的数据行数。<br>指出一处可能让记录数与人数不同的情况。<br>不要改文件或发送消息。</b></p>
+        <p class="memo">核对 <code>student_id</code> 和 <code>status</code> 两列，8 行数据。<br>第 2、4 行均为 S02，记录数不能直接当人数。</p>
       </section>
       <section>
-        <h2>卡住就切换 <span>在线请求最多等 20 秒</span></h2>
-        <p>断网放 <code>media/terminal.mp4</code> 演示测试。<br>无投影就板书，圈掉第 3、4、5 条数据。</p>
-        <p class="tip"><b>S01　S02　S03 取消　S02　空　S04　S05　S06</b><br>有效报名 5 人。实际到场还要核对签到表。</p>
+        <h2>预制短片 <span>均在 media 目录，由教师解说</span></h2>
+        <p>03 备用　<code>copilot.mp4</code>　36 秒问答回放<br>08 演示　<code>terminal.mp4</code>　40 秒测试回放<br>10 演示　<code>seats.mp4</code>　20 秒座位样片</p>
+        <p class="memo">学生无需注册。主讲结束即可收课，机动时间<br>可选讲安装排错、论文证据或验收矩阵。</p>
       </section>
     </aside>
   </div>
-  <footer><span>最后一问</span><b>看到什么证据，我才敢用这个答案？</b><i>任务单　材料与目标　/　验收标准　/　反例　/　本人确认</i></footer>
+  <footer><span>收尾</span><b>先说明任务，只给必要权限，最后亲自核对结果。</b><i>在线课件　<a style="color:inherit;text-decoration:none" href="https://terateams.github.io/copilot-campus/">terateams.github.io/copilot-campus/</a></i></footer>
 </main>
 </body>
 </html>
