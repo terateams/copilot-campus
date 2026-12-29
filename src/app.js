@@ -89,7 +89,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('nav a,.brand')||e.target===q('#shade'))closeMenu();
  if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}
 });
-box.addEventListener('close',()=>{const v=box.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}q('#detail').innerHTML=''});
+box.addEventListener('close',()=>{if(box.open)return;const v=box.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}q('#detail').innerHTML=''});
 window.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||box.open)return;
  if(e.key==='Escape'){closeMenu();document.body.classList.remove('focus');return}

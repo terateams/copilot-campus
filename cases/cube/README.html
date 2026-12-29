@@ -48,6 +48,40 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <h2>为什么能复原</h2>
 <p><a href="src/logic.js">逻辑代码</a>为每个色片记两个整数向量，分别代表位置和朝向。转动一层时，只更新这一层的色片。<a href="src/main.js">绘图代码</a>用 Three.js 在两次状态之间画出旋转动画。即使一直转动，下一步仍然从准确的整数坐标开始。</p>
 <p><a href="https://github.com/talkincode/kidslab/tree/main/src/magic-cube">KidsLab 的魔方课件</a>使用 Three.js，并提供层先法求解器。本例为课堂独立实现，利用本局的操作记录按相反顺序执行逆操作。它只能撤回已记录的动作，无法求解从外部导入的任意局面。</p>
+<h2>一个会骗过两项测试的错误</h2>
+<p>在独立副本里，让 <code>turn</code> 一开始就返回，所有转动都会失效。实际运行同一组测试，结果如下。</p>
+<div><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>转动失效时</th>
+<th>恢复代码后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>转一次，指定角块到达预期位置</td>
+<td>失败</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>四次或正反两次后回到原位</td>
+<td>通过</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>一次右手公式改变状态，六次归位</td>
+<td>失败</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>1024 步后所有位置合法，撤回后归位</td>
+<td>通过</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一项只核对位置是否合法、最终能否恢复。一直停在原位也满足这些条件。要查动作是否发生，得在第一次转动之后检查一块色片去了哪里。</p>
 <h2>自己改一处</h2>
 <p>在本目录用 Node.js 22 或更新版本运行以下命令。测试可单独离线运行。首次安装构建依赖需要网络。</p>
 <pre><code class="language-sh">node --test src/logic.test.js
