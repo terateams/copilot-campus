@@ -15,6 +15,10 @@ files=[*Path('cases').rglob('*.md'),Path('guide/setup.md'),Path('guide/teacher.m
 for path in files:
  if 'node_modules' in path.parts:continue
  name=str(path.with_suffix(''))
+ output=path.with_suffix('.html')
+ if path.name=='SKILL.md':
+  output=Path('cases/research/skill.html')
+  name='cases/research/skill'
  root='../'*name.count('/')
  source=path.read_text()
  if source.startswith('---'):source='# 研究与引用核查\n\n```markdown\n'+source+'\n```'
@@ -22,9 +26,10 @@ for path in files:
  def replace(m):
   href=m[1]
   clean=href.split('#')[0]
+  if clean.endswith('.github/skills/research-audit/SKILL.md'):return 'href="'+root+'cases/research/skill.html"'
   if clean.startswith('http') or not clean.endswith('.md'):return m[0]
   if (path.parent/clean).with_suffix('.html').exists() or (path.parent/clean).is_file():return 'href="'+href.replace('.md','.html')+'"'
   return m[0]
  doc=re.sub(r'href="([^"]+)"',replace,doc).replace('<table>','<div><table>').replace('</table>','</table></div>')
  title=html.escape(source.splitlines()[0].strip('# '))
- path.with_suffix('.html').write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><article><a class="top" href="{root}index.html">← GitHub Copilot　/　工程实践课</a>{doc}</article></html>')
+ output.write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><article><a class="top" href="{root}index.html">← GitHub Copilot　/　工程实践课</a>{doc}</article></html>')

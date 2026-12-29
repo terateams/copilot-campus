@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"/>
+<title>GitHub Copilot 工程实践课 · 十二张图解</title>
+<style>
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box}
+body{background:#e2e8ef;font:22px/1.54 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#112337; margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{background:white;width:1600px;height:900px;padding:43px 64px 37px;display:flex;flex-direction:column;break-after:page;margin:24px auto;overflow:hidden}
+section:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:19px}
+header{padding-bottom:17px;border-bottom:2px solid #c7d4e4;color:#486179}
+header b{font-size:22px;color:#142946}
+header span{font:17px Menlo,Consolas,monospace;letter-spacing:1.7px}
+h1{font-size:44px;letter-spacing:-.6px;line-height:1.28;margin:27px 0 9px;font-weight:650}
+h1 b{color:#145ab4;font:38px Menlo,Consolas,monospace;margin-right:26px}
+p{margin:0;color:#344e68;font-size:24px}
+main{display:grid;grid-template-columns:920px 510px;gap:42px;margin-top:31px;height:438px}
+figure{background:#0d1928;margin:0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;height:438px}
+figure img{display:block;width:100%;height:390px;object-fit:contain}figcaption{display:flex;align-items:center;padding-left:24px;height:48px;background:#15273c;color:#d3e4f3;font-size:18px}figcaption b{color:#74d9cb;margin-right:20px;font-weight:500}
+h2{margin:0 0 0;font-size:21px;color:#1b5ca9;letter-spacing:1px}
+article{display:flex;flex-direction:column;height:438px;justify-content:space-between}
+dl,dt,dd{margin:0}dl{padding-top:12px;border-top:1px solid #c5d4e4}
+dt{font-size:23px;font-weight:630;line-height:1.4}dd{margin-top:7px;font-size:21px;color:#344d67;line-height:1.52}
+aside{display:grid;align-items:baseline;grid-template-columns:129px auto;background:#eff5fc;margin-top:25px;font-size:21px;line-height:1.48;padding:17px 24px;border-left:4px solid #276bbd;min-height:94px}
+aside b{color:#185593}
+footer{margin-top:auto;padding-top:16px;color:#527093;border-top:1px solid #cedbe9}
+a{color:#1a5bae;text-decoration:none;font-weight:550}footer div{display:flex;gap:34px}
+@media print{body{background:white}section{margin:0}}
+</style>
+<body>
+<script src="../src/lessons.js"></script><script src="../src/times.js"></script>
+<script>
+const root='https://terateams.github.io/copilot-campus/';
+const url=v=>v.startsWith('https://')?v:root+v;
+const pad=v=>String(v).padStart(2,'0');
+document.body.innerHTML=lessons.map((page,i)=>{
+ const n=pad(i+1);
+ return '<section><header><b>GitHub Copilot　 /　 工程实践课</b><span>TERATEAMS　　'+groups[page.group]+'　　'+n+' / 12</span></header>'+
+ '<h1><b>'+n+'</b>'+page.title+'</h1><p>'+page.lead+'</p><main><figure><img src="../figures/'+n+'.svg"><figcaption><b>图 '+n+'</b>'+page.figure+'</figcaption></figure>'+
+ '<article><h2>核心问题</h2>'+page.qa.map(([q,a])=>'<dl><dt>'+q+'</dt><dd>'+a+'</dd></dl>').join('')+'</article></main>'+
+ '<aside><b>任务示例</b><span>'+page.task+'</span></aside><footer><a href="'+root+'#'+n+'">在线课件　↗</a><div>'+
+ page.links.map(([title,v])=>'<a href="'+url(v)+'">'+title+'　↗</a>').join('')+'<a href="'+root+'media/'+n+'.mp4">播放短片　0:'+pad(Math.round(times[i]/30))+'　↗</a></div></footer></section>';
+}).join('')
+</script>
+</body></html>

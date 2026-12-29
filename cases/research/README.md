@@ -48,8 +48,21 @@ python3 -m venv .venv
 Windows 将 `python3` 换成 `py -3`，将 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。测试会启动本地服务，依次握手、列出工具、读两张卡，再故意传入未收录的版本。末尾显示“已拒绝”即符合预期。
 
 - **Copilot CLI**　在已克隆的 Git 仓库根目录执行 `.venv/bin/python cases/research/configure_mcp.py` 预览，核对路径后追加 `--write` 新建本机 `.mcp.json`。已有配置会原样保留，此时手动合并预览中的 `researchCards` 到 `mcpServers` 下。重新打开受信任的项目，用 `/mcp` 检查连接。[CLI 配置文档](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers)
-- **VS Code**　也可只用[编辑器配置示例](../../.vscode/mcp.legacy.example.json)，将 `researchCards` 合并到 `.vscode/mcp.json` 的 `servers` 下。Windows 的解释器路径用 `${workspaceFolder}/.venv/Scripts/python.exe`。核对启动命令后再启用服务。[编辑器配置文档](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+- **VS Code**　也可只用[编辑器配置示例](vscode.example.json)，将 `researchCards` 合并到 `.vscode/mcp.json` 的 `servers` 下。Windows 的解释器路径用 `${workspaceFolder}/.venv/Scripts/python.exe`。核对启动命令后再启用服务。[编辑器配置文档](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 
 连接后试一句“用 get_evidence 查 2507.09089v2，说明 34% 与 19% 的区别”。在工具调用详情中确认参数和返回的原文链接。
 
 **加自己的论文**　在 `evidence.md` 新增以 `## C　论文标题` 开始的段落，标题中字母后保留全角空格，正文写入带版本号的 arXiv 编号。在 [server.py](server.py) 的 `CARDS` 为该编号添加值 `"C"`，并在 [check_mcp.py](check_mcp.py) 加入能验证该卡内容的数值。重启服务后重新测试。沿用固定文件和编号清单，让工具只读选定的材料。
+
+## 在 Copilot CLI 里实测一次
+
+本次只给临时会话附加上面生成的配置，允许调用一个本地查询工具。工具连接成功，未修改已有客户端配置。课堂可以直接展示这段调用摘录。
+
+| 环节 | 观察结果 |
+| --- | --- |
+| 发给助手 | 查 2507.09089v2，指出允许用 AI 后多花的百分数和原文定位。 |
+| 调用详情 | `researchCards-get_evidence` 接收 `{"paper_id":"2507.09089v2"}`，调用成功。 |
+| 助手根据本地卡片作答 | 平均多花 19%。定位到第 2 页图 1 及第 8 页结果。 |
+| 人的复核 | 再读第 9 页脚注 12 和附录 D.1。用作者数据重算，调整后 18.84% 可四舍五入为 19%。 |
+
+工具调用成功只能说明读到了这张卡。卡片有错时，回答很可能跟着错。所以检索以后仍要保留回到论文和重算的步骤。

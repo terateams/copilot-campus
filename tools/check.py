@@ -1,0 +1,60 @@
+"""Verify links, timeline, image dimensions, and sound in the exported course."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+import json
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class References(HTMLParser):
+    def __init__(self, f):
+        super().__init__()
+        self.f = f
+        self.feed(f.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        for key, url in attrs:
+            if key not in ("href", "src") or not url:
+                continue
+            u = urlsplit(url)
+            if not u.scheme and not u.netloc:
+                dest = self.f.parent / unquote(u.path)
+                assert dest.exists(), (self.f, url)
+
+
+def main():
+    for folder in ("guide", "video", "cases", ".github", "."):
+        pattern = "*.html" if folder == "." else "**/*.html"
+        for path in (ROOT / folder).glob(pattern):
+            if "node_modules" not in path.parts:
+                References(path)
+    chapters = json.loads((ROOT / "video/src/timing.json").read_text())
+    assert len(chapters) == 12
+    count = 0
+    for num, ch in enumerate(chapters, 1):
+        assert ch["start"] == count
+        count += ch["n"]
+        assert ch["n"] < 1800
+        assert (ROOT / f"figures/{num:02}.svg").exists()
+        for shot in ch["shots"]:
+            assert (ROOT / "video/public" / shot["file"]).exists()
+    assert chapters[-1]["n"] == 900
+    assert [s["start"] for s in chapters[-1]["shots"]] == list(range(0,900,150))
+    for num, ch in enumerate(chapters+[{"n":count}], 1):
+        stem = "course" if num==13 else f"{num:02}"
+        file = ROOT / "media" / f"{stem}.mp4"
+        info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-of", "json", "-show_streams", str(file)]))
+        v, = [s for s in info["streams"] if s["codec_type"]=="video"]
+        a, = [s for s in info["streams"] if s["codec_type"]=="audio"]
+        assert (v["width"],v["height"])==((3840,2160) if num==12 else (1920,1080))
+        assert v["codec_name"]=="h264" and a["codec_name"]=="aac"
+        assert int(v["nb_frames"])==ch["n"] and v["avg_frame_rate"]=="30/1"
+        assert abs(float(a["duration"])-float(v["duration"]))<0.06
+        print(stem, v["width"], v["height"], v["nb_frames"], "frames + AAC")
+    print("OK")
+
+
+if __name__ == "__main__":
+    main()

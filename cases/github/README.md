@@ -8,7 +8,7 @@
 
 > 搜索 mrdoob/three.js 已合并的 PR，关键词 Codesplit WebGL/WebGPU。追到原始问题、发布版本和后续修复。逐条给链接。哪些结论还得在我的电脑上验证？
 
-需要给当前会话启用 GitHub 搜索工具及相应读取权限。没有工具时，在 [GitHub 搜索页](https://github.com/mrdoob/three.js/pulls?q=is%3Apr+is%3Amerged+Codesplit+WebGL%2FWebGPU) 查找，把原文交给 Copilot 整理。可对照[本次 GitHub CLI 检索记录](search.txt)。
+需要给当前会话启用 GitHub 搜索工具及相应读取权限。没有工具时，在 [GitHub 搜索页](https://github.com/mrdoob/three.js/pulls?q=is%3Apr+is%3Amerged+Codesplit+WebGL%2FWebGPU) 查找，把原文交给 Copilot 整理。这次由 Copilot CLI 调用 GitHub CLI 的 `gh search prs` 检索。可对照[本次检索记录](search.txt)。
 
 | 查到的原始资料 | 对项目决策有何用处 |
 | --- | --- |
@@ -41,3 +41,13 @@ node experiment.mjs
 | 模拟浏览器没有 WebGPU 接口 | 自动回到 WebGL 2 | 已复原，4 步 | 0 步 |
 
 两张截图均取自第一步 R，便于核对前面最右一列的颜色和方向。第三行是额外的浏览器模拟，仍需在教室旧电脑上确认。4 项逻辑测试通过，只能说明转动规则正确。要比较帧率，需固定设备、分辨率和动作序列再测。
+
+## 课后把这一步交给 GitHub
+
+在自己的练习仓库保留原目录结构，审阅[最小工作流](cube-ci.yml)后放入 `.github/workflows/cube-ci.yml`。参考 [GitHub Actions 快速入门](https://docs.github.com/en/actions/writing-workflows/quickstart)。课程仓库只提供这个样本。它在魔方源码发生变化的拉取请求里运行四项状态测试，也可从默认分支手动启动。
+
+**给 Copilot 的后续任务**
+
+> 读 cases/cube/src/logic.test.js，说明哪条断言能发现“右面旋转按钮没有效果”。仅在实验分支把转动逻辑改为直接返回，运行测试，指出哪条预期失败。恢复本次实验改动，复跑后生成 PR 说明，先不要发布。
+
+本地从仓库根目录执行 `node --test cases/cube/src/logic.test.js`。测试应先发现故意引入的逻辑错误，恢复后四项通过。若真实问题只是界面按钮没有绑定，逻辑测试仍可能全绿。这时还需在浏览器点一次 R，核对右面色片的运动，再检查其余方向。

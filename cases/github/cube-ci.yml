@@ -1,0 +1,20 @@
+# 复制到自己练习仓库的 .github/workflows/cube-ci.yml 后生效。
+name: 魔方状态检查
+on:
+  pull_request:
+    paths:
+      - 'cases/cube/src/**'
+      - '.github/workflows/cube-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: 核对色片状态与逆操作
+        run: node --test cases/cube/src/logic.test.js

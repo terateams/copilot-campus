@@ -2,12 +2,12 @@
 
 **90 分钟由教师主讲。** 12 章讲解共 60 分钟，第 06 到 12 章穿插 25 分钟可选演示，最后 5 分钟收束。学生不必带电脑、注册账号或当场回答问题。
 
-[打开课件](../index.html#01) · [一页讲台速查](lectern.pdf) · [安装指南](setup.md) · [线上课件](https://terateams.github.io/copilot-campus/) · [下载 ZIP](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip)
+[打开课件](../index.html#01) · [十二页投影备用 PDF](atlas.pdf) · [一页讲台速查](lectern.pdf) · [安装指南](setup.md) · [线上课件](https://terateams.github.io/copilot-campus/) · [下载 ZIP](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip)
 
 ## 上台前检查
 
 1. 完整解压项目，打开根目录的 `index.html`。试用 **← →** 翻页、**F** 全屏、**N** 讲稿、**Q** 二维码。讲稿在同一屏幕显示，投影前关掉讲稿。
-2. 接上教室音响，试播第 07、10、12 章，检查口播音量和字幕。播放时暂停解说。若 4K 播放不顺，打开[六镜头图](../cases/shijiahe/shots.jpg)。
+2. 接上教室音响，试播第 07、10、12 章，检查口播音量和字幕。播放时暂停解说。若 4K 播放不顺，在播放器下方点“改播 1080p”，会从合辑的最后一章开始。也可打开[六镜头图](../cases/shijiahe/shots.jpg)。
 3. 另开[用时测试](../cases/environment/test_duration.py)、[本地魔方](../cases/cube/index.html)和[研究证据卡](../cases/research/evidence.md)。如准备在线问答，提前登录并关闭通知。登录码和个人文件不要投屏。
 
 ## 开场照读，计入第 01 章

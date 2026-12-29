@@ -53,7 +53,7 @@ const lessons=[
  ['怎样改成自己的工具？','替换卡片和白名单，先验证握手、工具列表和错误编号，再接入客户端。']],
  task:'用 research-audit 检查“编程助手节约一半时间”。用 get_evidence 查询 2302.06590v1，再打开原文，找出不能把结论推广到所有人的理由。',
  note:'打开技能文件只看开头的 name 和 description，再看第一个步骤。工具查询了证据卡，仍要去原文核对。MCP 服务本身会执行代码，来源和允许访问的范围都要检查。',
- links:[['查看 SKILL.md','.github/skills/research-audit/SKILL.html'],['自定义与连接','cases/research/README.html']]
+ links:[['查看 SKILL.md','cases/research/skill.html'],['自定义与连接','cases/research/README.html']]
 },
 {
  group:1,label:'安全与 CutMac',title:'CutMac 的清理边界',time:5,

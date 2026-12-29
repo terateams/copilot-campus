@@ -40,7 +40,7 @@ function popup(title,detail,kind=''){
  box.className=kind;
  q('#boxTitle').textContent=title;
  q('#detail').innerHTML=detail;
- box.showModal();
+ if(!box.open)box.showModal();
 }
 const switchPage=n=>{if(n>=0&&n<12)location.hash=pad(n+1)};
 function cmd(action){
@@ -61,14 +61,27 @@ function cmd(action){
  if(action==='diagram'){
   popup('图 '+no+'　'+l.figure,'<div class="large"><img src="figures/'+no+'.svg" alt="'+l.figure+'"></div><div class="links"><a download href="figures/'+no+'.svg">下载 SVG 信息图</a></div>','wide');return;
  }
- if(action==='clip'||action==='course'){
-  const all=action==='course',src='media/'+(all?'course':no)+'.mp4';
-  popup(all?'GitHub Copilot · 全课回放':no+'　'+l.title,'<video playsinline controls preload="auto" src="'+src+'"></video><div class="links"><a download href="'+src+'">下载 '+(current===11&&!all?'4K':'1080p')+' 视频</a>'+(all?'<a download href="media/course.srt">字幕 SRT</a>':'')+'<a target="_blank" href="video/README.html">制作说明</a></div>','wide film');
-  q('video').play().catch(()=>{});return
+ if(['clip','course','hd'].includes(action)){
+  const all=action!=='clip',start=action==='hd'?11:0;
+  const filename='media/'+(all?'course':no)+'.mp4';
+  const src=filename+(location.protocol.startsWith('http')?'?v=2':'');
+  const marks=lessons.map((_,i)=>times.slice(0,i).reduce((a,b)=>a+b,0)/30);
+  const picker='<select id="scene" aria-label="选择回放章节">'+lessons.map((s,i)=>'<option value="'+i+'">'+pad(i+1)+'　'+s.label+'</option>').join('')+'</select>';
+  const extra=all?picker+'<a download href="media/course.srt">字幕 SRT</a>':(current===11?'<button data-cmd="hd">改播 1080p</button>':'');
+  if(q('video'))q('video').pause();
+  popup(all?'GitHub Copilot · 全课回放':no+'　'+l.title,'<video playsinline controls preload="auto" src="'+src+'"></video><div class="links">'+extra+'<a download href="'+src+'">下载 '+(current===11&&!all?'4K':'1080p')+(all?' 合辑':' 视频')+'</a><a target="_blank" href="video/README.html">制作说明</a></div>','wide film');
+  const video=q('video'),select=q('#scene');
+  if(all){
+   select.value=String(start);
+   select.onchange=()=>{video.currentTime=marks[select.selectedIndex];video.play().catch(()=>{})};
+   video.ontimeupdate=()=>{if(document.activeElement!==select&&!video.seeking)select.selectedIndex=marks.filter(t=>t<=video.currentTime+.02).length-1};
+   if(start)video.addEventListener('loadedmetadata',()=>video.currentTime=marks[start],{once:true});
+  }
+  video.play().catch(()=>{});return
  }
- if(action==='note')popup(no+'　讲稿 · '+l.time+' 分钟','<p>'+l.note+'</p><div class="links">'+a(['完整教师手册','guide/teacher.html'])+a(['讲台速查 PDF','guide/lectern.pdf'])+'</div>');
+ if(action==='note')popup(no+'　讲稿 · '+l.time+' 分钟','<p>'+l.note+'</p><div class="links">'+a(['完整教师手册','guide/teacher.html'])+a(['讲台速查 PDF','guide/lectern.pdf'])+a(['图解 PDF','guide/atlas.pdf'])+'</div>');
  if(action==='task')popup('任务示例　/　'+l.label,'<p id="taskText">'+l.task+'</p><div class="links"><button id="copy" data-cmd="copy" class="primary">复制任务</button>'+l.links.map(a).join('')+'</div>');
- if(action==='qr')popup('获取课程项目','<div class="qr"><img width="254" height="254" src="media/repo.png" alt="GitHub 仓库二维码"><a href="'+repo+'" target="_blank">github.com/terateams/copilot-campus</a><p>在线阅读，或下载 ZIP 解压后打开 index.html。</p><div class="links">'+a(['在线课件','https://terateams.github.io/copilot-campus/'])+a(['下载 ZIP',repo+'/archive/refs/heads/main.zip'])+'</div></div>');
+ if(action==='qr')popup('获取课程项目','<div class="qr"><img width="254" height="254" src="media/repo.png" alt="GitHub 仓库二维码"><a href="'+repo+'" target="_blank">github.com/terateams/copilot-campus</a><p>在线阅读，或下载 ZIP 解压后打开 index.html。</p><div class="links">'+a(['图解 PDF','guide/atlas.pdf'])+a(['在线课件','https://terateams.github.io/copilot-campus/'])+a(['下载 ZIP',repo+'/archive/refs/heads/main.zip'])+'</div></div>');
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-cmd]');
