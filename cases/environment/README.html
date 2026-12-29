@@ -3,10 +3,10 @@
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
 details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}article>div,details>div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../../src/terms.css?v=7"><script defer src="../../src/terms-data.js?v=7"></script><script defer src="../../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>拿到同学的代码，怎么让它在我的电脑上跑起来？</h1>
+</style><link rel="stylesheet" href="../../src/terms.css?v=8"><script defer src="../../src/terms-data.js?v=8"></script><script defer src="../../src/terms.js?v=8"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="../../index.html#07">← GitHub Copilot　/　工程实践课</a><h1>拿到同学的代码，怎么让它在我的电脑上跑起来？</h1>
 <p>同学发来两个 Python 文件，说它们能算出论文里的 <strong>55.8%</strong>。换到你的电脑上，怎么知道它们真能跑？</p>
 <p>先看<a href="../../media/07.mp4">命令回放</a>的最后几行。Copilot 在终端里建了一个文件夹，还跑了一次测试。<a href="terminal.txt">实际运行记录</a>里有三处值得看。</p>
 <div><table>
@@ -33,14 +33,14 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </table></div>
 <p>打开<a href="test_duration.py">测试文件</a>，里面只有一道计算题。对照组平均花 160.89 分钟，另一组花 71.17 分钟，算出来确实少了约 55.8%。这两个数从哪里来，还得顺着<a href="../research/evidence.html">研究笔记</a>去看<a href="https://arxiv.org/pdf/2302.06590v1#page=5">原论文第 5 页</a>。</p>
 <h2>怎么让 Copilot 动手？</h2>
-<p>先建一个空文件夹，只放入 <a href="verify.py">verify.py</a> 和 <a href="test_duration.py">test_duration.py</a>。读一遍代码，再用 Copilot 打开这个文件夹。</p>
+<p>在解压后的课程包里找到 <code>cases/environment</code>。把 <a href="verify.py">verify.py</a> 和 <a href="test_duration.py">test_duration.py</a> 一起复制到空文件夹，读一遍代码，再用 Copilot 打开这个新文件夹。</p>
 <blockquote>
 <p>看看电脑上有没有 Python 3。只在当前文件夹建一个名叫 .venv 的虚拟环境，运行 verify.py，把实际执行的命令和测试结果给我看。不要联网装东西，也不要改系统设置。需要额外权限时先停下。</p>
 </blockquote>
 <p>这里的 <strong>Agent</strong> 指能替你执行这些操作的助手。<strong>虚拟环境</strong> 就是为这个项目单独准备的一套 Python 和配套的包，方便不同项目用不同版本。</p>
 <p>每次确认前，看清它要执行哪条命令、会改哪里的文件。虚拟环境里的程序仍然能读写你有权访问的文件，所以也要检查脚本内容。</p>
 <h2>课后自己跑一遍</h2>
-<p>下面三行依次检查版本、创建 <code>.venv</code>、运行测试。<a href="verify.py">verify.py</a> 会找到刚建好的环境，再用里面的 Python 运行测试。</p>
+<p>在刚才放入两个文件的目录打开终端。下面三行依次检查版本、创建 <code>.venv</code>、运行测试。<a href="verify.py">verify.py</a> 会找到刚建好的环境，再用里面的 Python 运行测试。</p>
 <pre><code class="language-sh">python3 --version
 python3 -m venv .venv
 python3 verify.py

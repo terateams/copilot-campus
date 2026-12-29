@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f7fb">
 <title>GitHub Copilot · 工程实践课</title>
-<link rel="stylesheet" href="src/style.css?v=7">
-<link rel="stylesheet" href="src/terms.css?v=7">
-<script defer src="src/terms-data.js?v=7"></script>
-<script defer src="src/terms.js?v=7"></script>
-<script defer src="src/compare.js?v=7"></script>
-<script defer src="src/lessons.js?v=7"></script>
-<script defer src="src/times.js?v=7"></script>
-<script defer src="src/app.js?v=7"></script>
+<link rel="stylesheet" href="src/style.css?v=8">
+<link rel="stylesheet" href="src/terms.css?v=8">
+<script defer src="src/terms-data.js?v=8"></script>
+<script defer src="src/terms.js?v=8"></script>
+<script defer src="src/compare.js?v=8"></script>
+<script defer src="src/inventory.js?v=8"></script>
+<script defer src="src/lessons.js?v=8"></script>
+<script defer src="src/times.js?v=8"></script>
+<script defer src="src/app.js?v=8"></script>
 </head>
 <body>
 <div id="shade" hidden></div>
@@ -23,7 +24,7 @@
   </a>
   <nav id="topics"></nav>
   <section class="files">
-    <button data-cmd="course"><i data-icon="movie"></i>全课回放 <span id="total"></span></button>
+    <button data-cmd="course"><i data-icon="movie"></i>短片合集 <span id="total"></span></button>
     <a href="cases/README.html" target="_blank"><i data-icon="folder"></i>案例目录</a>
     <a href="guide/teacher.html" target="_blank"><i data-icon="book"></i>教师手册</a>
   </section>
@@ -34,8 +35,8 @@
  <span class="crumb" id="crumb"></span>
  <div class="controls">
   <button data-glossary title="术语图解 (G)" aria-label="术语图解"><i data-icon="glossary"></i><span>术语图解</span></button>
-  <button data-cmd="note" title="讲稿 (N)"><i data-icon="notes"></i><span>讲稿</span></button>
-  <button data-cmd="qr" title="课程二维码 (Q)"><i data-icon="qr"></i><span>分享</span></button>
+  <button data-cmd="note" title="讲稿 (N)" aria-label="讲稿"><i data-icon="notes"></i><span>讲稿</span></button>
+  <button data-cmd="qr" title="课程二维码 (Q)" aria-label="分享课件"><i data-icon="qr"></i><span>分享</span></button>
   <a href="https://github.com/terateams/copilot-campus" aria-label="GitHub 仓库" target="_blank" rel="noopener"><i data-icon="git"></i><span>GitHub</span></a>
   <button data-cmd="full" class="icon" title="全屏 (F)" aria-label="全屏"><i data-icon="full"></i></button>
  </div>

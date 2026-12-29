@@ -3,12 +3,12 @@
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
 details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}article>div,details>div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../../src/terms.css?v=7"><script defer src="../../src/terms-data.js?v=7"></script><script defer src="../../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>写个魔方小游戏，怎么知道它转对了？</h1>
+</style><link rel="stylesheet" href="../../src/terms.css?v=8"><script defer src="../../src/terms-data.js?v=8"></script><script defer src="../../src/terms.js?v=8"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="../../index.html#09">← GitHub Copilot　/　工程实践课</a><h1>写个魔方小游戏，怎么知道它转对了？</h1>
 <p>先<a href="index.html">打开魔方</a>，看着正面最右边的一列绿色方块，点一次 <strong>R</strong>。这一列绿色应该转到顶面，原来的位置变成黄色。再点 <strong>R′</strong>，绿色就回来了。</p>
-<p>解压后可以直接双击 <code>index.html</code>，不需要联网。浏览器要支持 WebGL 2。也可以先看<a href="../../media/09.mp4">30 秒演示</a>。</p>
+<p>完整解压课程包后，双击 <code>cases/cube/index.html</code> 即可离线玩。浏览器要支持 WebGL 2。也可以先看<a href="../../media/09.mp4">30 秒演示</a>。</p>
 <h2>给 Copilot 的第一句话</h2>
 <blockquote>
 <p>用 Three.js 做一个三阶魔方。先把右面转动做好，写个测试，看看转一次以后，正面右上角的绿色方块去了哪里。</p>
@@ -49,6 +49,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </table></div>
 <p>如果只看最后有没有回到原位，魔方从头到尾没动也能过关。加上第一步的检查，错误就露出来了。</p>
 <h2>再试三个动作</h2>
+<p><strong>先看操作记录。</strong> 如果刚才按过 R 和 R′，六面已经复原，记录里却还有两步。先点「逆序复原」，等它回到 0 步。每次转动都等按钮重新亮起，再按下一步。</p>
 <div><table>
 <thead>
 <tr>
@@ -59,7 +60,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <tbody>
 <tr>
 <td>拖动画面，再点「重置视角」</td>
-<td>可以看到背面，步数始终不变。</td>
+<td>拖动时能看到背面，重置后回到原视角。步数始终不变。</td>
 </tr>
 <tr>
 <td>从复原状态依次点 R、U、U′、R′</td>
@@ -75,7 +76,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <h2>课后看代码</h2>
 <p><a href="src/logic.js">游戏逻辑</a>给 54 个色片各记两件事，它在哪里、朝哪个方向。每次转完一层，用整数记下新位置。<a href="src/main.js">绘图代码</a>负责画出中间的旋转过程。这样连续转很多次，下一步仍能从准确的位置开始。</p>
 <p>本例单独写了一套程序，靠倒着执行本局的操作来复原。要是拿来一个已经打乱、没有操作记录的魔方，它就无从下手了。<a href="https://github.com/talkincode/kidslab/tree/main/src/magic-cube">KidsLab 的魔方课件</a>还提供了逐层求解的方法。</p>
-<p>在本目录用 Node.js 22 或更新版本运行第一行，可以离线测试。要改游戏，可以让 Copilot 把打乱步数改成 10。再执行后两行重新打包，刷新页面，检查撤销一步后还剩几步。首次安装依赖需要联网。</p>
+<p>在本目录用 Node.js 22 或更新版本运行第一行，可以离线测试。要改游戏，可以让 Copilot 把打乱步数改成 10。再执行后两行重新打包，刷新页面，点「打乱」应显示 10 步，再点「撤销一步」应剩 9 步。首次安装依赖需要联网。</p>
 <pre><code class="language-sh">node --test src/logic.test.js
 npm ci
 npm run build

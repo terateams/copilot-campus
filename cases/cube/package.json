@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --alias:three=./node_modules/three/build/three.module.js --minify --outfile=cube.bundle.js --legal-comments=inline --banner:js='/*! Three.js · MIT · see THREE-LICENSE.txt */'",
+    "build": "esbuild src/main.js --bundle --alias:three=./node_modules/three/build/three.module.js --minify --outfile=cube.bundle.js --legal-comments=inline --banner:js=\"/*! Three.js · MIT · see THREE-LICENSE.txt */\"",
     "test": "node --test src/logic.test.js"
   },
   "dependencies": { "three": "0.180.0" },

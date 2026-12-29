@@ -3,10 +3,10 @@
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
 details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}article>div,details>div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../../src/terms.css?v=7"><script defer src="../../src/terms-data.js?v=7"></script><script defer src="../../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>两小时的作业，一小时就能写完？</h1>
+</style><link rel="stylesheet" href="../../src/terms.css?v=8"><script defer src="../../src/terms-data.js?v=8"></script><script defer src="../../src/terms.js?v=8"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="../../index.html#11">← GitHub Copilot　/　工程实践课</a><h1>两小时的作业，一小时就能写完？</h1>
 <p>假设我每天晚上七点开始做作业，查资料、写代码、写报告，九点交。现在我听说有篇论文发现，用 Copilot 能省一半时间。那我今天八点就能交了吗？</p>
 <p><strong>光看这篇论文，算不出来。</strong> 它测了做一道编程题的时间。查资料要多久、报告怎么写，这两件事作者都没测。</p>
 <h2>把课程论文里的一句话改准确</h2>
@@ -110,7 +110,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </table></div>
 <p>这次只在临时会话中接入了这一个本地查询工具，已有的客户端配置没有改动。工具读的是我们写的笔记。万一笔记抄错了，Copilot 也可能跟着答错，所以还得看原文。</p>
 <h3>自己把数字算一遍</h3>
-<p>在仓库根目录运行第一行，电脑用已整理好的数字离线计算。第二行会联网读取作者发布的数据，核对文件版本和两组统计量。两行都只用 Python 自带的功能。</p>
+<p>在仓库根目录运行第一行，电脑用已整理好的数字离线计算。第二行会联网读取作者发布的数据，核对文件版本和两组统计量。两行都只用 Python 自带的功能。Windows 把 <code>python3</code> 换成 <code>py -3</code>。</p>
 <pre><code class="language-sh">python3 cases/research/verify.py
 python3 cases/research/verify.py --online
 </code></pre>
@@ -156,7 +156,7 @@ python3 cases/research/verify.py --online
 .venv/bin/python -m pip install -r cases/research/requirements.txt
 .venv/bin/python cases/research/check_mcp.py
 </code></pre>
-<p>Windows 把 <code>python3</code> 换为 <code>py -3</code>，把 <code>.venv/bin/python</code> 换为 <code>.venv\Scripts\python.exe</code>。</p>
+<p>Windows 用户在整个练习中把 <code>python3</code> 换为 <code>py -3</code>，把 <code>.venv/bin/python</code> 换为 <code>.\.venv\Scripts\python.exe</code>。</p>
 <p>测试会启动本地服务，连接后列出工具、查两篇论文，再故意输入一个没收录的版本。最后一行显示“已拒绝”，说明它能识别不在清单里的版本。</p>
 <h3>选一个常用的入口接上工具</h3>
 <ul>

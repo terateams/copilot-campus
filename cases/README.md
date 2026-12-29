@@ -6,7 +6,7 @@
 
 | 想做什么 | 先打开看看 |
 | --- | --- |
-| [电脑快满了，我该先查什么？](cutmac/README.md) | [四条模拟记录](cutmac/inventory.json) |
+| [电脑快满了，我该先查什么？](cutmac/README.md) | [先看清理演示](cutmac/demo.html) · [四条模拟记录](cutmac/inventory.json) |
 | [换个对话，怎么让 Copilot 接着上次做？](knowledge/README.md) | [上次查到哪一步](cutmac/decision.md) |
 | [做 30 秒的 Remotion 动画，先试哪一镜？](planning/README.md) | [评估与策划 Skill](../.github/skills/assess-and-plan/SKILL.md) · [看 5 秒样片](planning/sample.mp4) · [两小时的安排](../media/05A.mp4) |
 | [用哪个 Agent 做这支 Remotion 短片？](agents/README.md) | [看选型图和比较表](../index.html#05B) · [对照两版字幕](agents/compare.html) · [49 秒讲解](../media/05B.mp4) |
@@ -24,5 +24,5 @@
 | 试什么 | 怎样算通过 | 换个方法核对 |
 | --- | --- | --- |
 | 挑出超过 90 天的缓存和日志 | 只列出 A，电脑里的文件原封不动 | [看清单](cutmac/README.md)，先排除会话和配置，再看天数 |
-| 连按四次 R | 第一次转动，第四次复原，留下四步记录 | [运行测试](cube/src/logic.test.js)，比较 54 个色片的位置和方向 |
-| 算一算完成作业的人平均省了多少时间 | 从 160.89 分钟降到 71.17 分钟，少用约 55.8% | [查论文原文](research/evidence.md)，用计算器算两者之差除以 160.89，再和[脚本结果](research/verify.py)对照 |
+| 连按四次 R | 第一次转动，第四次复原，留下四步记录 | [照着步骤运行测试](cube/README.md)，比较 54 个色片的位置和方向 |
+| 只看做完同一道编程题的人，两组平均用时差多少？ | 对照组 160.89 分钟，允许用 Copilot 的一组 71.17 分钟，少用约 55.8% | [查论文原文](research/evidence.md)，用计算器算两者之差除以 160.89，再运行[复算脚本](research/verify.py)对照 |

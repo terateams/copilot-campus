@@ -32,6 +32,10 @@ def main():
                 References(path)
     chapters = json.loads((ROOT / "video/src/timing.json").read_text())
     assert [c['id'] for c in chapters] == '01 01A 02 03 04 05 05A 05B 06 07 08 09 10 11 12'.split()
+    source = (ROOT / "src/inventory.js").read_text().split("=", 1)[1].strip().rstrip(";")
+    assert json.loads(source) == json.loads((ROOT / "cases/cutmac/inventory.json").read_text())
+    for qr in ("repo", "course"):
+        assert (ROOT / f"media/{qr}.png").is_file()
     count = 0
     for num, ch in enumerate(chapters, 1):
         assert ch["start"] == count
@@ -42,10 +46,12 @@ def main():
             assert (ROOT / "video/public" / shot["file"]).exists()
     assert chapters[-1]["n"] == 900
     assert [s["start"] for s in chapters[-1]["shots"]] == list(range(0,900,150))
-    samples = [{"id": "caption-"+side, "n": 150} for side in ("A", "B")]
+    samples = [{"id": "caption-"+side, "n": 150} for side in ("A", "B")] + [{"id": "sample", "n": 150}]
     for ch in chapters + [{"n": count}] + samples:
         stem = ch.get("id", "course")
         folder = "cases/agents" if stem.startswith("caption-") else "media"
+        if stem == "sample":
+            folder = "cases/planning"
         file = ROOT / folder / f"{stem}.mp4"
         info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-of", "json", "-show_streams", str(file)]))
         v, = [s for s in info["streams"] if s["codec_type"]=="video"]

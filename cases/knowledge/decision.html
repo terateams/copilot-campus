@@ -3,13 +3,13 @@
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
 details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}article>div,details>div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../../src/terms.css?v=7"><script defer src="../../src/terms-data.js?v=7"></script><script defer src="../../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>001　课堂上的魔方，要换一种画图方式吗？</h1>
+</style><link rel="stylesheet" href="../../src/terms.css?v=8"><script defer src="../../src/terms-data.js?v=8"></script><script defer src="../../src/terms.js?v=8"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="../../index.html#04">← GitHub Copilot　/　工程实践课</a><h1>001　课堂上的魔方，要换一种画图方式吗？</h1>
 <p><strong>这次先保留原版。</strong> 原版可以直接打开。新方案也能转动魔方，但我们还不知道它在教室的电脑上能不能画得更流畅。</p>
 <h2>这次试了什么</h2>
-<p>先看<a href="../github/both.jpg">同一步操作的两张截图</a>。右面转一次，两边的颜色和方向都对。接着按 R、U、U′、R′ 做完四步，两边的魔方都复原了。点「逆序复原」后，步数都回到了零。</p>
+<p>先看<a href="../github/both.jpg">同一步操作的两张截图</a>。第一步按 R，两边的颜色和方向都对。接着按 U、U′、R′，一共四步，两边的魔方都复原了。点「逆序复原」后，步数都回到了零。</p>
 <p>浏览器把三维模型画到屏幕上，可以用不同的技术。这里比较的是原版的 <strong>WebGL 2</strong> 和另一种方式 <strong>WebGPU</strong>。我们还模拟了一次浏览器没有 WebGPU 的情况，程序自动改用 WebGL 2，同样完成了这些动作。</p>
 <h2>下次怎么判断要不要换</h2>
 <p>在教室同一台电脑上，用相同大小的画面，重复同一组动作。先看第一次打开要等多久，再看转动时画出每一帧要多久，有没有突然卡住。记录机型、浏览器版本、截图和测量结果。若要比较耗电量，也得另外测。</p>

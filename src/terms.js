@@ -42,7 +42,15 @@
  }
  function find(q){
    phrase=q;const text=q.trim().toLowerCase();
-   const results=data.filter(t=>[t.name,t.full,t.group,...t.aliases,t.meaning].join(' ').toLowerCase().includes(text));
+   function rank(t){
+     const [name,...names]=[t.name,t.full,...t.aliases].map(x=>x.toLowerCase());
+     if(name===text)return 0;
+     if(names.includes(text))return 1;
+     if(name.startsWith(text))return 2;
+     if([name,...names].some(v=>v.includes(text)))return 3;
+     return [t.group,t.meaning].some(v=>v.toLowerCase().includes(text))?4:Infinity;
+   }
+   const results=text?data.map(t=>[t,rank(t)]).filter(([,r])=>isFinite(r)).sort((a,b)=>a[1]-b[1]).map(([t])=>t):data;
    const groups=[...new Set(results.map(t=>t.group))];
    dialog.querySelector('.lex-results').innerHTML=groups.map(g=>'<div><h3>'+escape(g)+'</h3><div class="lex-items">'+results.filter(t=>t.group===g).map(t=>'<button type="button" data-term="'+t.id+'">'+escape(t.name)+'</button>').join('')+'</div></div>').join('')||'<p>没找到这个词。试试中文名或缩写。</p>';
  }
@@ -50,7 +58,7 @@
    fromList=true;
    show('术语图解　·　'+data.length+' 个','<div class="lex-body"><input type="search" aria-label="搜索术语" placeholder="输入术语或缩写，例如 MCP、Skill、Env"><div class="lex-results"></div></div>');
    const input=dialog.querySelector('input');input.value=phrase;find(phrase);
-   input.addEventListener('input',()=>find(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)dialog.querySelector('.lex-items button')?.click()});
+   input.addEventListener('input',()=>find(input.value));input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&input.value.trim())dialog.querySelector('.lex-items button')?.click()});
    if(!matchMedia('(pointer:coarse)').matches)input.focus();
  }
  function explain(id) {
@@ -76,5 +84,10 @@
  },true);
  window.courseTerms={mark,index,explain};
  const article=document.querySelector('article');
- if(article)mark(article);
+ if(article){
+   mark(article);
+   document.addEventListener('keydown',e=>{
+    if(e.key.toLowerCase()==='g'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat&&!dialog.open&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();index()}
+   });
+ }
 })();

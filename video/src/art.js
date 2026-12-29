@@ -183,23 +183,27 @@ globalThis.coursePlate = function (id, step, position, frames = [], part) {
     s+=rect(25,23,990,382,'#091320',9,grid)+line(26,81,1014,81)+m(54,61,'>_   GitHub Copilot CLI',mint,21)+t(983,61,'助手在终端里做了三件事',mid,19,500,'end');
     let rows=[['$ python3 --version','Python 3.15.1'],['$ python3 -m venv .venv','[exit 0]'],['$ python3 verify.py','.venv/bin/python -m unittest -v']];
     rows.forEach(([a,b],k)=>{
-     let y=127+82*k;
+     let y=120+76*k;
      if(j<k)return;
      s+=m(56,y,j===k?type(a,.04,.48):a,white,23);
      if(j>k||p>.56)s+=m(80,y+34,b,blue,21);
      if(j===k&&p<=.56)s+=rect(58+13.85*type(a,.04,.48).length,y-19,11,24,mint);
      if(j>k||p>.56)s+=t(980,y,['电脑上有 Python','建好单独的环境','用它跑测试'][k],mint,20,500,'end');
     });
-    if(j===3)s+=m(80,375,type('test_duration ... ok     Ran 1 test in 0.000s     OK',0,.43),mint,21);
+    if(j===3){
+      s+=m(80,345,type('Ran 1 test in 0.000s',0,.24),mint,22);
+      if(still||p>.25)s+=t(980,345,'跑了 1 项检查',mint,20,500,'end');
+      if(still||p>.34)s+=m(80,381,'OK',mint,23)+t(980,381,'这项检查通过了',mint,20,500,'end');
+    }
   }
   if(id===8){
-    s+=t(35,57,'让 Copilot 搜一下',mint,21)+t(266,57,'谁改过 Three.js？哪一版能用？',white,22)+m(998,57,'WebGL  /  WebGPU',blue,19,'end');
+    s+=t(35,57,'让 Copilot 搜一下',mint,21)+t(266,57,'这两项改动进了 Three.js 哪一版？',white,22)+m(998,57,'WebGL  /  WebGPU',blue,19,'end');
     s+=line(36,81,1005,81);
-    const nodes=[['#29156','提出问题'],['#29404','两种画法分开用'],['#29644','修好插件'],['r171','这一版有了']];
+    const nodes=[['#29156','提出问题'],['#29404','分开两个代码入口'],['#29644','修复插件加载问题'],['r171','收录两项改动']];
     s+=path('M80 185H934 M80 185C164 185 140 136 235 136H678C753 136 731 185 816 185',grid,3);
     s+=path('M80 185C164 185 140 136 235 136H678C753 136 731 185 816 185',blue,3,'none','pathLength="100" stroke-dasharray="'+(still?100:Math.min(100,travel*210))+' 100"');
     nodes.forEach(([a,b],k)=>{const x=[80,340,600,866][k],y=k===1||k===2?136:185;s+=g(k?1:0,dot(x,y,bg,17)+dot(x,y,k===3?mint:blue,10)+m(x,230,a,white,22,'middle')+t(x,262,b,mid,20,500,'middle'),.4)});
-    s+=g(2,rect(35,290,968,54,panel,5)+t(55,325,'实际试试',mint,21,600)+t(220,325,'用新版　/　用旧版　/　自动切回旧版',white,21)+t(978,325,'都能复原',mint,20,500,'end'));
+    s+=g(2,rect(35,290,968,54,panel,5)+t(55,325,'实际试试',mint,21,600)+t(220,325,'用 WebGPU　/　用 WebGL 2　/　自动切换',white,21)+t(978,325,'都能复原',mint,20,500,'end'));
     s+=g(3,t(38,391,'写清问题  →  单独试改  →  请人看代码  →  在自己的电脑上试',white,21)+t(1001,391,'快了多少？还没测',amber,19,500,'end'));
   }
   if(id===9){

@@ -29,17 +29,19 @@ a{color:#1a5bae;text-decoration:none;font-weight:550}footer div{display:flex;gap
 @media print{body{background:white}section{margin:0}}
 </style>
 <body>
-<script src="../src/lessons.js?v=7"></script><script src="../src/times.js?v=7"></script>
+<script src="../src/inventory.js?v=8"></script><script src="../src/lessons.js?v=8"></script><script src="../src/times.js?v=8"></script>
 <script>
 const root='https://terateams.github.io/copilot-campus/';
 const url=v=>v.startsWith('https://')?v:root+v;
 const pad=v=>String(v).padStart(2,'0');
 document.body.innerHTML=lessons.map((page,i)=>{
  const n=chapterIds[i];
+ const lead=n==='02'?'在 VS Code 里登录 GitHub，把第 01 页的清单拖进聊天框，或者直接复制下方的问题和数据。':page.lead;
+ const task=n==='02'?page.task+'<br>'+sampleInventory.map(r=>r.id+' '+r.type+' '+r.days+' 天 '+r.gb+' GB').join('　/　'):page.task;
  return '<section><header><b>GitHub Copilot　 /　 工程实践课</b><span>TERATEAMS　　'+groups[page.group]+'　　'+pad(i+1)+' / '+lessons.length+'</span></header>'+
- '<h1><b>'+n+'</b>'+page.title+'</h1><p>'+page.lead+'</p><main><figure><img src="../figures/'+n+'.svg"><figcaption><b>图 '+n+'</b>'+page.figure+'</figcaption></figure>'+
+ '<h1><b>'+n+'</b>'+page.title+'</h1><p>'+lead+'</p><main><figure><img src="../figures/'+n+'.svg"><figcaption><b>图 '+n+'</b>'+page.figure+'</figcaption></figure>'+
  '<article><h2>核心问题</h2>'+page.qa.map(([q,a])=>'<dl><dt>'+q+'</dt><dd>'+a+'</dd></dl>').join('')+'</article></main>'+
- '<aside><b>可以这样问</b><span>'+page.task+'</span></aside><footer><a href="'+root+'#'+n+'">在线课件　↗</a><div>'+
+ '<aside><b>可以这样问</b><span>'+task+'</span></aside><footer><a href="'+root+'#'+n+'">在线课件　↗</a><div>'+
  page.links.map(([title,v])=>'<a href="'+url(v)+'">'+title+'　↗</a>').join('')+'<a href="'+root+'media/'+n+'.mp4">播放短片　0:'+pad(Math.round(times[i]/30))+'　↗</a></div></footer></section>';
 }).join('')
 </script>

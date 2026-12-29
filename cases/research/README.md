@@ -72,7 +72,7 @@
 
 ### 自己把数字算一遍
 
-在仓库根目录运行第一行，电脑用已整理好的数字离线计算。第二行会联网读取作者发布的数据，核对文件版本和两组统计量。两行都只用 Python 自带的功能。
+在仓库根目录运行第一行，电脑用已整理好的数字离线计算。第二行会联网读取作者发布的数据，核对文件版本和两组统计量。两行都只用 Python 自带的功能。Windows 把 `python3` 换成 `py -3`。
 
 ```sh
 python3 cases/research/verify.py
@@ -109,7 +109,7 @@ python3 -m venv .venv
 .venv/bin/python cases/research/check_mcp.py
 ```
 
-Windows 把 `python3` 换为 `py -3`，把 `.venv/bin/python` 换为 `.venv\Scripts\python.exe`。
+Windows 用户在整个练习中把 `python3` 换为 `py -3`，把 `.venv/bin/python` 换为 `.\.venv\Scripts\python.exe`。
 
 测试会启动本地服务，连接后列出工具、查两篇论文，再故意输入一个没收录的版本。最后一行显示“已拒绝”，说明它能识别不在清单里的版本。
 

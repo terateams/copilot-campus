@@ -3,10 +3,10 @@
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
 details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}article>div,details>div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../src/terms.css?v=7"><script defer src="../src/terms-data.js?v=7"></script><script defer src="../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>十个用 Copilot 做事的例子</h1>
+</style><link rel="stylesheet" href="../src/terms.css?v=8"><script defer src="../src/terms-data.js?v=8"></script><script defer src="../src/terms.js?v=8"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>十个用 Copilot 做事的例子</h1>
 <p>今晚要交视频作业，导出还差 2 GB。先<a href="cutmac/demo.html">打开课堂演示</a>，把最占空间的排在前面。排在第一位的是 3.2 GB 的缓存。它是哪款软件留下的？光看大小还真不知道。</p>
 <h2>从你想解决的问题开始</h2>
 <div><table>
@@ -19,7 +19,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <tbody>
 <tr>
 <td><a href="cutmac/README.html">电脑快满了，我该先查什么？</a></td>
-<td><a href="cutmac/inventory.json">四条模拟记录</a></td>
+<td><a href="cutmac/demo.html">先看清理演示</a> · <a href="cutmac/inventory.json">四条模拟记录</a></td>
 </tr>
 <tr>
 <td><a href="knowledge/README.html">换个对话，怎么让 Copilot 接着上次做？</a></td>
@@ -78,12 +78,12 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <tr>
 <td>连按四次 R</td>
 <td>第一次转动，第四次复原，留下四步记录</td>
-<td><a href="cube/src/logic.test.js">运行测试</a>，比较 54 个色片的位置和方向</td>
+<td><a href="cube/README.html">照着步骤运行测试</a>，比较 54 个色片的位置和方向</td>
 </tr>
 <tr>
-<td>算一算完成作业的人平均省了多少时间</td>
-<td>从 160.89 分钟降到 71.17 分钟，少用约 55.8%</td>
-<td><a href="research/evidence.html">查论文原文</a>，用计算器算两者之差除以 160.89，再和<a href="research/verify.py">脚本结果</a>对照</td>
+<td>只看做完同一道编程题的人，两组平均用时差多少？</td>
+<td>对照组 160.89 分钟，允许用 Copilot 的一组 71.17 分钟，少用约 55.8%</td>
+<td><a href="research/evidence.html">查论文原文</a>，用计算器算两者之差除以 160.89，再运行<a href="research/verify.py">复算脚本</a>对照</td>
 </tr>
 </tbody>
 </table></div></article></html>

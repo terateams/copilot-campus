@@ -3,115 +3,124 @@
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
 details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
-code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}article>div,details>div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><link rel="stylesheet" href="../src/terms.css?v=7"><script defer src="../src/terms-data.js?v=7"></script><script defer src="../src/terms.js?v=7"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 讲课稿</h1>
-<p><a href="../cases/cutmac/demo.html">先打开清理演示</a> · <a href="../index.html#01">打开课件</a> · <a href="lectern.pdf">单页讲台速查</a> · <a href="atlas.pdf">投影备用 PDF</a> · <a href="setup.html">安装指南</a></p>
-<p><strong>90 分钟。</strong> 下面的引文可以直接讲，粗体小字是台上动作。每节标题前的时间从开讲起算，已经算进演示。全程由老师操作，学生看屏幕即可。遇到不熟悉的词，点正文里带点线的文字就能看图解，按 Esc 回到原处。</p>
-<h2>00–04　<a href="../index.html#01">01　电脑快满了，先查哪里？</a></h2>
-<p><strong>先打开<a href="../cases/cutmac/demo.html">清理电脑的演示</a>。</strong> 停在第一屏。开场直接讲，老师自己操作。也可以先放<a href="../media/01.mp4">开场短片</a>，从下一段接着讲。</p>
+</style><link rel="stylesheet" href="../src/terms.css?v=8"><script defer src="../src/terms-data.js?v=8"></script><script defer src="../src/terms.js?v=8"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 讲课稿</h1>
+<p><a href="../cases/cutmac/demo.html">清理演示</a> · <a href="../index.html#01">打开课件</a> · <a href="lectern.pdf">讲台速查</a> · <a href="atlas.pdf">投影备用 PDF</a> · <a href="setup.html">安装指南</a></p>
+<p><strong>90 分钟，教师主讲。</strong> 每节时间从开讲算起，已含演示。引文可以直接讲，粗体是台上动作。短片可以代替同一段讲解，不必把旁白再讲一遍。在课件按 V 播本节短片，点带虚线的词看图解，按 Esc 返回。</p>
+<h2 id="chapter-01">00–04　<a href="../index.html#01">01　电脑快满了，先查哪里？</a></h2>
+<p><strong>打开<a href="../cases/cutmac/demo.html">清理演示</a>，停在第 1 屏。</strong> 也可以先放<a href="../media/01.mp4">开场短片</a>，放完直接看清单。</p>
 <blockquote>
-<p>今晚就得交视频作业。好不容易剪完了，一点导出，电脑说还差两个 G。打开下载文件夹，最大的几个文件全是自己拍的素材。这时候谁敢删？万一少了一段，今晚还得出去补拍。</p>
-<p>我自己做了个清理电脑的工具，叫 CutMac。今天我拿四条模拟记录，给大家看看遇到这个问题，我会怎么用 GitHub Copilot。它是个 AI 编程助手。先让它帮我看一眼，什么东西最占地方。</p>
+<p>今晚就得交视频作业。好不容易剪完了，一点导出，电脑说还差两个 G。打开下载文件夹，最大的几个文件全是自己拍的素材。万一删错一段，今晚还得出去补拍。</p>
+<p>我自己做了个清理电脑的工具，叫 CutMac。今天拿四条模拟记录，演示我会把什么交给 GitHub Copilot。只给它看这张表，帮我把最占地方的排在前面，先别删。</p>
 </blockquote>
-<p><strong>点“按占用排序”。</strong> 指向超过虚线的那一条。再点“查看建议”，指向右下角的 0 GB。</p>
+<p><strong>点“按占用排序”。</strong> 指向超过橙色虚线的那一条。再点“查看建议”，指向右下角的 0 GB。</p>
 <blockquote>
-<p>排第一的叫缓存。软件为了下次打开快一点，会把一些东西暂时存起来。这里就占了三个多 G。那我得查一查，哪个软件存的？现在还在用吗？删了还能再生成吗？</p>
-<p>我现在一段素材都没动，就知道该从哪儿查了。现在看一下，刚才这个助手还能做什么。</p>
+<p>最久没动的是聊天记录，最占地方的却是缓存。软件为了下次打开快一点，会把一些东西暂时存起来。这里就占了三个多 G。哪个软件存的？现在还在用吗？删了能再生成吗？光看这张表，答不上来。</p>
+<p>看右下角，实际腾出零个 G。我现在知道先查哪一项了，原片一段都没动。</p>
 </blockquote>
-<h2>04–06　<a href="../index.html#01A">01A　GitHub Copilot 简介</a></h2>
-<p><strong>点上图放大，再按 Esc。</strong> 接着放大下面的 Agent 原理图。可以直接放<a href="../media/01A.mp4">这一节的短片</a>。</p>
+<h2 id="chapter-01A">04–06　<a href="../index.html#01A">01A　GitHub Copilot 简介</a></h2>
+<p><strong>切回课件，点上图放大。</strong> 按 Esc 再点下图，顺着回头的箭头讲。也可放<a href="../media/01A.mp4">本节短片</a>。</p>
 <blockquote>
-<p>刚才帮我看清单的，就是 GitHub Copilot。它是个 AI 编程助手。我写到一半，它可以接着写几行。我拿到别人写的程序，也可以让它解释一下。</p>
-<p>再往前走一步。我把一件事交给它做。把四条记录从大到小排好，再检查一遍。下面这张图讲的，就是 Agent 怎么干这件事。</p>
-<p>它先读要求，决定要用哪个工具。工具拿到这四条记录，排完，数一数。假如只剩三条呢？跟着下面的箭头，回去查是哪一步漏了。最后我拿原表一对，A、C、B、D，数字从大到小，一条都没丢。这次只让它看清单，删不删还得我决定。</p>
+<p>GitHub Copilot 是个 AI 编程助手。我写到一半，它能接着写几行。拿到别人写的程序，也能请它解释。</p>
+<p>还可以把一件事交给它做。比如把刚才的清单排好，再查一遍有没有遗漏。下面这张图讲的，就是 Agent 怎么干这件事。</p>
+<p>大模型看完要求，决定下一步。它让工具读清单、排个序，再看工具交回来的结果。原来有四条，假如排完只剩三条，就得回去查漏了谁。最后我拿原表一对，A、C、B、D，数字从大到小，一条都没丢。至于删不删，还是我决定。</p>
 </blockquote>
-<p><a href="https://docs.github.com/en/copilot/get-started/about-github-copilot">GitHub Copilot 官方简介</a> · <a href="https://code.visualstudio.com/docs/agents/concepts/agents">VS Code 的 Agent 工作原理</a></p>
-<h2>06–10　<a href="../index.html#02">02　第一次用，装哪个就够了？</a></h2>
-<p><strong>打开 VS Code。</strong> 左边展开课程文件夹，右边打开聊天框。把 <code>cases/cutmac/inventory.json</code> 拖进去。网络慢时，直接用<a href="../cases/cutmac/demo.html">刚才那张表</a>对照。</p>
+<p><a href="https://docs.github.com/en/copilot/get-started/about-github-copilot">GitHub Copilot 官方简介</a> · <a href="https://code.visualstudio.com/docs/agents/concepts/agents">Agent 工作原理</a></p>
+<h2 id="chapter-02">06–10　<a href="../index.html#02">02　第一次用，装哪个就够了？</a></h2>
+<p><strong>点“可以这样问”，一键复制问题和四条模拟记录。</strong> 粘贴到已登录的 VS Code 聊天框。已下载课件时，也可直接拖入 <code>cases/cutmac/inventory.json</code>。网络慢就看<a href="setup.html">安装指南里的提问和答案</a>。</p>
 <blockquote>
-<p>我只给它看这四行。最右边的数字就是占了多少个 G。我问一句，哪项最大？它说是 A，咱们马上就能对一眼。</p>
-<p>第一次用，装 VS Code，登录 GitHub 账号就够了。可以先试免费版，学生还能申请教育权益。想直接打开文件夹聊，也可以用桌面 App。等会儿还会看到它在一个黑窗口里敲命令，那个窗口叫终端，用的是命令行版。</p>
+<p>我先在 VS Code 里登录 GitHub。账号支持的话，可以从免费版开始，在校生也能申请学生权益。今天演示这一个入口就够了。想打开文件夹直接聊，可以用桌面 App。习惯在终端敲命令，可以用命令行版，简称 CLI。</p>
+<p>我请它按大小排个序，告诉我先查哪一项。刚才点一下复制，四条记录也一起带过来了，不用先下载整个项目。对照原表，应该排成 A、C、B、D。排第一的是 A，占了 3.2 个 G。</p>
 </blockquote>
-<h2>10–14　<a href="../index.html#03">03　一句话，怎么把事情说清楚？</a></h2>
-<p><strong>点“可以这样问”。</strong> 对比“帮我清理电脑”和框里的话。</p>
+<h2 id="chapter-03">10–14　<a href="../index.html#03">03　一句话，怎么把事情说清楚？</a></h2>
+<p><strong>回到课件，点“可以这样问”。</strong> 先只说“帮我清理电脑”，再读框里的话。</p>
 <blockquote>
-<p>要是我找同学帮忙，他肯定先问，差多少地方？这些视频还要不要？那我干脆一开始就说，导出视频还差两个 G。只看这张表，先查哪一项？原片和聊天记录得留着，别删文件。</p>
-<p>我常说，大模型是经验的收割机。今天花一晚上想出来的一大段提示词，可能下个月还不如一句大白话。可哪段视频要拿去交作业，老师在哪条消息里给了批注，只有我清楚。这些话值得说。</p>
+<p>要是我找同学帮忙，他多半会问，想腾出多少空间？这些视频还要不要？那我干脆一开始就说，导出视频还差两个 G。只看这张表，先查哪一项？原片和聊天记录得留着，别删文件。</p>
+<p>我常说，大模型是经验的收割机。今天花一晚上琢磨出一大段提示词，可能下个月还不如一句大白话。可哪段视频要拿去交作业，老师在哪条消息里给了批注，这些事只有我知道，值得说清楚。</p>
 </blockquote>
-<h2>14–18　<a href="../index.html#04">04　换个对话，还要从头讲吗？</a></h2>
-<p><strong>打开<a href="../cases/cutmac/decision.html">上次的记录</a>。</strong> 给学生看第一行。再指向同一个文件夹里的清单和检查程序。</p>
+<h2 id="chapter-04">14–18　<a href="../index.html#04">04　换个对话，还要从头讲吗？</a></h2>
+<p><strong>打开<a href="../cases/cutmac/decision.html">上次的记录</a>。</strong> 指出“还没删文件”和最后一句。再看课件图里同一个文件夹下的清单和检查程序。</p>
 <blockquote>
-<p>两周后我再来看，三个多 G，我当时到底删了没有？看这里，只列了清单，没删。下一步，查它是哪个软件存的。</p>
-<p>对我来说，最好的知识库，就是把一个 GitHub 仓库拉到电脑上，变成这样一个文件夹。下次换个助手，先读这句话，就能接着做。做研究时，我还会把自己每次怎么查论文也写进去。</p>
+<p>两周后再来看，三个多 G 的缓存，我当时到底删了没有？看这里，只列了清单，没删。下一步，查它是哪个软件存的。</p>
+<p>对我来说，最好的知识库就是一个 GitHub 仓库。拉到电脑上，打开就是这样一个文件夹。下次换个助手，我让它先读这份记录，给我指一下上次停在哪儿，就能接着干。</p>
+<p>做过什么可以写下来。还有一类东西也值得写，就是我每次都要交代的做法。</p>
 </blockquote>
-<h2>18–22　<a href="../index.html#05">05　怎样让它按我的方法查论文？</a></h2>
-<p><strong>点问题下面的 Skill、MCP 看图解，看完按 Esc。</strong> 再并排打开<a href="../cases/research/skill.html">核查步骤</a>和<a href="../cases/research/evidence.html">证据卡</a>。 先指步骤，再指卡片上带版本号的论文编号。</p>
+<h2 id="chapter-05">18–22　<a href="../index.html#05">05　怎样让它按我的方法查论文？</a></h2>
+<p><strong>点 Skill 和 MCP 看图解，每次按 Esc 返回。</strong> 再打开<a href="../cases/research/skill.html">核查步骤</a>和<a href="../cases/research/evidence.html">两篇论文的笔记</a>。看第一篇的“谁来做题”和末尾的论文编号。</p>
 <blockquote>
-<p>我写论文，看到“用 AI 能省一半时间”，第一件事是找原文。接下来我会特意找一篇结论相反的，看看它研究的是谁。最后把数字自己算一次。</p>
-<p>我把这几步写进一个叫 SKILL.md 的文件，开头写明查论文时用。这就做成了自己的 Skill。旁边还有个小工具，输入论文编号，就能翻出我写的笔记。Copilot 跟工具打交道，用的约定叫 MCP。</p>
-<p>比如我问，第一篇论文请谁来做实验？笔记里说，职业程序员。拿到页码，等会儿咱们自己翻一遍。这个工具只需要看我的两张笔记，没必要翻我的整台电脑。</p>
+<p>比如看到“用 AI 能省一半时间”，我习惯先找原文，再找一篇结论不同的研究，看两边测的是谁、做的是什么，最后自己把数字算一遍。这些都查清楚，我才动笔。</p>
+<p>我把这套做法写进 SKILL.md，开头说明什么时候用它。这就做成了自己的 Skill。可查论文还得翻笔记，于是我又写了个小工具，给它论文编号，就能取出对应的笔记。Copilot 调这个工具时，双方遵守的通信规则叫 MCP。</p>
+<p>比如我问第一篇论文请谁做实验，笔记里写着职业程序员。万一是我当初抄错了呢？先记住这个问题，后面咱们自己翻到原文核对。</p>
 </blockquote>
-<h2>22–25　<a href="../index.html#05A">05A　评估与策划 · 30 秒短片，先做哪一镜？</a></h2>
-<p><strong>先看六个镜头的顺序。</strong> 指到第三镜“加厚”。打开<a href="../cases/planning/README.html">两小时的计划</a>。</p>
+<h2 id="chapter-05A">22–25　<a href="../index.html#05A">05A　评估与策划 · 30 秒短片，先做哪一镜？</a></h2>
+<p><strong>指到第三镜“加厚”。</strong> 从研究用的 Skill 换到<a href="../cases/planning/skill.html">评估与策划 Skill</a>，看它怎么帮我选方案。</p>
 <blockquote>
-<p>今晚我有两个小时，想用 Remotion 把做瓶子的过程剪成三十秒。模型已经有了，素材也够。顺着剪最省事，可我担心一句话讲不明白，瓶壁是怎么加厚的？</p>
-<p>从正面看，往里加三毫米，外面一点都没变。要是我先把解说全录完，才发现角度不对，前面的活儿可能就白干了。所以我先花十五分钟，只做第三镜。</p>
+<p>我还把自己做项目之前怎么选方案、怎么安排时间，写成了另一份 Skill。就拿剪视频来说。假设今晚只有两小时，手里有模型和素材，想用 Remotion 做一段三十秒的动画，讲清一只瓶子是怎么做出来的。</p>
+<p>从头剪最顺手，可我最担心第三镜。从正面看，瓶壁往里加厚三毫米，外面一点都没变。要是解说全录完了才发现角度不对，就得返工。所以我先拿十五分钟，只试这五秒。</p>
 </blockquote>
-<p><strong>可选演示 1 分钟。</strong> 在课件点“播放 5 秒样片”，先静音看一遍，再打开声音。样片截自第 10 节<a href="../media/10.mp4">完整短片</a>的第 10 到 15 秒。按 Esc 返回。</p>
+<p><strong>可选演示 1 分钟。</strong> 点“播放 5 秒样片”，先静音看一遍，再打开声音。按 Esc 返回，对着图下方的<a href="../cases/planning/README.html">两小时计划</a>讲。</p>
 <blockquote>
-<p>看瓶口，外面这圈没动，里面这圈往里长了。就算关掉声音，也能看出这三毫米量的是哪儿。接着花七十五分钟把六个镜头串起来，配解说、加字幕。最后留半小时，导出来，换台电脑放一遍。</p>
-<p>找出最容易返工的地方，就是评估。决定先试哪一段、剩下的时间怎么用，就是策划。这是我给今晚定的预算。下次换个项目，我把手里有什么、还剩多久告诉 Copilot，就能让它用<a href="../cases/planning/skill.html">这份 Skill</a>帮我做选择。</p>
+<p>从瓶口往下看，外面这圈没动，里面这圈往里长了。关掉声音，也知道三毫米量的是哪儿。接着花七十五分钟把六个镜头串起来，配解说、加字幕。最后留半小时导出，换台电脑放一遍。</p>
+<p>想清楚哪一步最容易返工，这是评估。决定先试哪一镜、剩下的时间怎么用，这是策划。刚才的两小时是我给这次制作定的预算。</p>
 </blockquote>
-<h2>25–28　<a href="../index.html#05B">05B　Agent 比较 · 做这段视频，选哪一个？</a></h2>
-<p><strong>沿用第三镜。</strong> 先指选型图第一行。也可以直接放<a href="../media/05B.mp4">49 秒的讲解</a>。</p>
+<h2 id="chapter-05B">25–28　<a href="../index.html#05B">05B　Agent 比较 · 做这段视频，选哪一个？</a></h2>
+<p><strong>沿用第三镜，先指选型图第一行。</strong> 也可以放<a href="../media/05B.mp4">49 秒的讲解</a>。</p>
 <blockquote>
-<p>刚才用十五分钟试了瓶口这五秒。配上字幕，又有一个问题。字幕靠右放，离瓶口近。放下边，大家也看惯了。到底放哪儿？我得先看到两版。</p>
-<p>今晚就交，电脑上的项目已经跑通了，我会用 Codex。它能直接改代码、跑导出命令。只出这五秒，两段都给我留着。</p>
-<p>如果项目是同学刚发来的，我最怕改了一处，六个镜头的字幕全动了。我会用 OpenCode，先用 Plan 看它打算改哪些文件，确认范围，再用 Build 动手。</p>
+<p>现在给瓶口这五秒配字幕。靠右放，离标线近。放下边，大家也看惯了。我想先看看两版。</p>
+<p>今晚就交，电脑上的项目已经跑通了，我会用 Codex。它能改代码、跑导出命令。只出这五秒，两段都给我留着。</p>
+<p>如果项目是同学刚发来的，我最怕改了一处，六个镜头的字幕全动了。我会用 OpenCode，先用 Plan 看它打算改哪里，确认范围，再用 Build 动手。</p>
 </blockquote>
-<p><strong>点“比较表”。</strong> 讲到这里，换一个条件。下周还要做，而且每周一集。</p>
+<p><strong>点“比较表”。</strong> 换一个条件。下周还要做，而且每周一集。</p>
 <blockquote>
-<p>我在终端调一次字幕，就得敲一次长命令。用 Pi，我可以自己加个短命令，专门导出第三镜。要是嫌来回切换窗口麻烦，我会用 DSH 自己配插件，把选素材和看预览放在一起。要跟同学做一整套课，我会在 Claude Code 的项目说明里写好“字幕要避开尺寸线”，下一集也照着查。</p>
+<p>要是每调一次字幕，都得在终端敲一长串命令，我会用 Pi，自己加个短命令，专门导出第三镜。要是嫌总得换窗口，我会用 DSH 自己配插件，把选素材和看预览放在一起。要跟同学做一整套课，我会在 Claude Code 的项目说明里写好“字幕要避开尺寸线”，下一集也照着查。</p>
 </blockquote>
-<p><strong>可选演示 1 分钟。</strong> 点<a href="../cases/agents/compare.html">对照两版字幕</a>，同步播放一次，再点“停在第 14 秒”。看瓶口右边的橙色数字。两版只改字幕位置。</p>
+<p><strong>可选演示 1 分钟。</strong> 点<a href="../cases/agents/compare.html">对照两版字幕</a>，同步播放一次，再点“停在第 14 秒”。看瓶口右边的橙色数字。</p>
 <blockquote>
-<p>看，靠右这一版把数字挡住了。挪到底下，三毫米量的是哪儿，就能看清了。以后如果画面下方有公式，我还会重新试。</p>
+<p>两版只改了字幕的位置。A 版挡住了数字。B 版挪到底下，三毫米量的是哪儿，就能看清了。以后如果画面下方有公式，我还会重新试。</p>
 </blockquote>
 <p><strong>回到课件，点“接入方法”。</strong> <a href="../cases/agents/README.html">五种用法和文档出处</a></p>
 <blockquote>
-<p>Pi 和 OpenCode 可以选 GitHub Copilot 来提供模型。在 GitHub 上，账号开通以后，还可以把改字幕的任务交给 Codex 或 Claude。前面选的是模型来源，后面选的是谁来干活。接下来咱们看，它需要什么权限？</p>
+<p>Pi 和 OpenCode 可以选 GitHub Copilot 来提供模型。在 GitHub 上，账号和仓库开通后，还可以把改字幕的任务交给 Codex 或 Claude。前面选的是模型来源，后面选的是谁来干活。那它干这件事，需要我给多大的权限？</p>
 </blockquote>
-<h2>28–33　<a href="../index.html#06">06　弹出“允许执行”，能点吗？</a></h2>
-<p><strong>回到开场的清单。</strong> 第 6 节图上是几种权限请求的例子。指一下第二行，不在现场授予权限。</p>
+<h2 id="chapter-06">28–33　<a href="../index.html#06">06　弹出“允许执行”，能点吗？</a></h2>
+<p><strong>回到开场的清单。</strong> 指一下权限图第二行，不在现场授予权限。</p>
 <blockquote>
-<p>我只让它看一张表。现在它说要读整个下载文件夹，里面有我拍的原片，还有没交的作业。它用得着看这些吗？我会点拒绝。看不懂命令，先让它把要读什么、改什么、要不要传出去说清楚。</p>
+<p>刚才做视频，助手得读素材、运行导出命令。换成清理电脑，我只让它看一张表。现在它要读整个下载文件夹，里面有我拍的原片，还有没交的作业。这一步我会拒绝。看不懂命令，先让它讲清楚，要读什么、改什么、会不会传出去。</p>
 </blockquote>
-<p><strong>可选演示 1 分钟。</strong> 打开<a href="../cases/cutmac/README.html">四条记录</a>。这次只找超过 90 天的缓存和日志。把 B 从 32 天换成 90 天、91 天，口头演算即可。</p>
+<p><strong>可选演示 1 分钟。</strong> 打开<a href="../cases/cutmac/README.html">四条记录</a>。只找超过 90 天的缓存和日志。把 B 从 32 天换成 90 天、91 天，口头演算即可。</p>
 <blockquote>
-<p>聊天记录放了两百多天，里面也许还有老师的修改意见。只按时间删就麻烦了。再看这份日志，刚好九十天就放着，九十一天才进清单。</p>
-<p>那开头的两个 G 解决了吗？还没有。真要清理，得先确认来源和用途，重要资料要有备份。最后看硬盘空出来多少，再试一次导出，能把片子交了才算解决。下面换个例子，看看什么时候我会允许它动手。</p>
+<p>聊天记录放了两百多天，也得留着。里面可能有老师的修改意见。再看 B 这份日志，刚好九十天就放着，九十一天才进清单。这时 A 加 B，一共是 3.8 个 G。</p>
+<p>列上清单，离真能清理还差一步。要核对来源和用途，重要资料得有备份。最后还得看硬盘空出来多少。接下来用一份很小的程序，看看什么情况下我会允许助手动手。</p>
 </blockquote>
-<h2>33–39　<a href="../index.html#07">07　下载了代码，怎么跑起来？</a></h2>
-<p><strong>可选演示 2 分钟。</strong> 播<a href="../media/07.mp4">终端短片</a>。再开<a href="../cases/environment/terminal.txt">命令记录</a>，从上到下指版本号、<code>.venv</code>、<code>Ran 1 test</code> 和 <code>OK</code>。</p>
+<h2 id="chapter-07">33–39　<a href="../index.html#07">07　下载了代码，怎么跑起来？</a></h2>
+<p><strong>可选演示 2 分钟。</strong> 在课件按 V 播<a href="../media/07.mp4">终端短片</a>。播放后点下方的 23 秒按钮，看测试结果。也可以打开<a href="../cases/environment/terminal.txt">命令记录</a>，依次指版本号、<code>.venv</code>、<code>Ran 1 test</code> 和 <code>OK</code>。</p>
 <blockquote>
-<p>假设同学发我一份 Python 程序。我让 Copilot 先看看，我电脑上有没有跑它的软件。然后给这个小项目单独建个文件夹，把它要用的东西放进去，别把别的课的作业搅乱了。</p>
-<p>最后这一行我会多看一眼。它确实用刚建好的环境跑了一项检查，结果是 OK。我再打开文件，发现它只检查了一道算术题。这说明程序能跑，题里的数字从哪儿来，咱们等会儿再查。</p>
+<p>同学发来两个 Python 文件，说能算出刚才那篇论文里的百分数。我先看它们写了什么，再让 Copilot 看看我电脑上有没有 Python，给这份作业建个独立环境，跑一次测试。</p>
 </blockquote>
-<p><strong>点 Env，再点 .venv 和 .env。</strong> Env 指运行环境，.venv 是存放这个项目所用 Python 工具的文件夹，.env 常用来放设置。这种独立环境方便把各项目用的软件分开，陌生程序仍可能读写电脑里的文件。先看要执行的命令。</p>
-<h2>39–48　<a href="../index.html#08">08　听说新技术更快，值得换吗？</a></h2>
-<p><strong>可选演示 4 分钟。</strong> 打开 <a href="../cases/github/README.html">GitHub 检索记录和两张对照图</a>。从两个已合并的改动找到 r171 的发布记录，再看魔方同一步的截图。</p>
+<p><strong>回到课件，依次点 Env、.venv 和 .env。</strong> 每次按 Esc 返回。</p>
 <blockquote>
-<p>我做了一个能在网页上玩的魔方。有人说，画三维图换成 WebGPU 会更快。我最关心的是，换了以后，教室这台电脑还能不能把魔方画出来。</p>
-<p>我请 Copilot 去 GitHub 找开发者讨论的原帖，看看他们后来改了什么，哪个版本才有。再拿我的魔方试。两张图都画出来了，右面也能转。哪张更快？光看截图，我可说不出来。所以课堂上我还是用原来的版本。</p>
-<p>在 GitHub 上，我会先开一条 Issue，把要解决的问题写下来。改完发个 PR，请同伴看改动，电脑也把原来的检查再跑一遍。接下来咱们就自己验一次。</p>
+<p>Env 指程序运行的环境。多出来的 .venv 文件夹里放这个项目用的 Python 和工具包，不用跟别的作业混着装。少一个字母的 .env 常用来放设置。项目分开了，程序仍然可能读写我电脑里的文件，所以得先看命令再点允许。</p>
+<p>我会盯住这两行。Ran 1 test，确实跑了一项检查。OK，这项检查通过了。再看<a href="../cases/environment/test_duration.py">测试文件</a>，只有一道算术题。算对了，这两个数到底是谁的时间，代码可没告诉我。</p>
 </blockquote>
-<h2>48–59　<a href="../index.html#09">09　做个能转、能撤销的魔方</a></h2>
-<p><strong>可选演示 5 分钟。</strong> 打开<a href="../cases/cube/index.html">本地魔方</a>，从零步开始。若浏览器显示空白，直接播<a href="../media/09.mp4">短片</a>。</p>
+<h2 id="chapter-08">39–48　<a href="../index.html#08">08　听说新技术更快，值得换吗？</a></h2>
+<p><strong>可选演示 4 分钟。</strong> 先看<a href="../cases/github/search.txt">搜索结果</a>里的两个编号，再打开<a href="../cases/github/README.html">实测记录</a>。指向两张图上方的“实际使用”，最后看表格里的第三种情况。</p>
 <blockquote>
-<p>第一次写小游戏，可以挑个大家见过的东西。Three.js 帮我在网页上画出这个立体魔方。我先拖着它看一圈，下面还是零步。刚才换的是我看它的角度。现在点 R，右边这一层真的转了，这才算一步。</p>
-<p>我把准备怎么试、应该看到什么、实际看到什么，放在同一行。这张小表就叫验收矩阵。</p>
+<p>刚才程序跑通了，只能说明那道题算对了。换成一个三维魔方，听说用 WebGPU 这种新办法画出来会更流畅，怎么查？</p>
+<p>我先请 Copilot 去 GitHub 翻开发者的记录。搜到的两次改动，一次把新旧两种画法的代码入口分开，另一次修了插件的问题。再查发布记录，两次都进了 r171 版。</p>
+<p>接着用同一个魔方试。看图上方，确认左边确实在用新办法，右边用的是旧办法。否则电脑可能悄悄切回旧的，两张图都能画出来，我还以为自己试过两种了。</p>
+<p>现在知道两种都能转。哪种快，光看截图还说不准。得在同一台电脑上，重复同样的动作，量一量每一帧花多长时间。上课我先用试过的原版。</p>
+</blockquote>
+<p><strong>指向讲义里的小组分工。</strong> 从查别人的改动，转到自己怎么交作业。</p>
+<blockquote>
+<p>小组做项目，我先在 GitHub 上开一条 Issue，写清要解决的问题。另开一个分支试改，保留原版。改完提个 PR，请同伴看代码和截图。提 PR 时让电脑自动跑一遍测试，就是持续集成的一种做法，简称 CI。接下来我自己再点几下，看看测试有没有漏掉什么。</p>
+</blockquote>
+<h2 id="chapter-09">48–59　<a href="../index.html#09">09　做个能转、能撤销的魔方</a></h2>
+<p><strong>可选演示 5 分钟。</strong> 打开<a href="../cases/cube/index.html">本地魔方</a>。若预演过 R、R′，即使六面已复原，也要先点“逆序复原”，等记录清到 0 步。再按下表操作，每次等按钮亮起再点。若画面空白，直接播<a href="../media/09.mp4">短片</a>。</p>
+<blockquote>
+<p>第一次写小游戏，我会先请 Copilot 用 Three.js 在网页里画一个立体魔方。第一版先做一个按钮，点 R，让右边这一层转起来。</p>
+<p>动手之前，先把怎么试、应该看到什么写下来。试过以后，把实际结果填在旁边。这张表就叫验收矩阵。</p>
 </blockquote>
 <div><table>
 <thead>
@@ -125,16 +134,16 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <tr>
 <td>拖动魔方，点“重置视角”</td>
 <td>步数不变</td>
-<td>底部仍是 0 步</td>
+<td>仍是 0 步</td>
 </tr>
 <tr>
-<td>点 R，再点 U</td>
+<td>点 R，停一下，再点 U</td>
 <td>右面、顶面各转一次</td>
-<td>第一次点完，正面右上那一格到了顶面</td>
+<td>第一次点完，正面最右的绿色一列到了顶面</td>
 </tr>
 <tr>
 <td>点 U′，再点 R′</td>
-<td>先退最后一步，再退第一步</td>
+<td>反着走刚才的两步</td>
 <td>六面复原，仍有 4 步记录</td>
 </tr>
 <tr>
@@ -149,47 +158,55 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </tr>
 </tbody>
 </table></div>
+<p><strong>打开<a href="../cases/cube/README.html">故意让魔方转不动的实验</a>。</strong> 指向四项检查中仍然通过的两项。</p>
 <blockquote>
-<p>它能转回来，是因为每一步都记着。你从外面拿个打乱的魔方给它，它可没这本账。刚才我们用动画看清楚了怎么转，下面用同一个办法讲一道建模题。</p>
+<p>有意思的地方来了。把程序改坏，让魔方从头到尾都不动，“转四次能回到原位”这项检查，居然也能通过。所以我特别在意第一步，点一次 R，绿色那一列真的到顶面了吗？</p>
+<p>程序查 54 个色片的位置，我再亲手按按钮，转过去看背面和底面。这两种办法能互相核对，叫交叉验证。至于它为什么能复原，靠的是把操作记录倒着走一遍。换个没有记录的残局，它就不会了。</p>
 </blockquote>
-<h2>59–66　<a href="../index.html#10">10　一条线怎么变成一只瓶子？</a></h2>
-<p><strong>可选演示 3 分钟。</strong> 播<a href="../media/10.mp4">青釉瓶短片</a>。到第 10 秒暂停，看瓶口。第 15 秒以后看右边的截面放大图。</p>
+<h2 id="chapter-10">59–66　<a href="../index.html#10">10　一条线怎么变成一只瓶子？</a></h2>
+<p><strong>可选演示 3 分钟。</strong> 在课件按 V，先放完<a href="../media/10.mp4">青釉瓶短片</a>。再依次点播放器下方的 10 秒、14 秒按钮，对照薄边和 3.0 mm 的标记。继续播放，看右侧的瓶口截面放大图。</p>
 <blockquote>
-<p>在纸上画半个瓶子的外轮廓，绕中间那条线转一圈，就有了瓶子的外形。从上面看，瓶口薄得跟纸一样。我再往里加三毫米，把瓶口那道尖边磨圆，最后上釉。</p>
-<p>以前我用 Blender 讲建模，这次我把最难想象的几步挑出来，每步拍五秒。可以请 Copilot 用 Remotion 把画面、讲解和字幕排在一起。刚才讲三毫米，画面就得让人看见那三毫米。写论文也一样，报出一个数，得能指给人看它是怎么来的。</p>
+<p>刚才转的是魔方。这回让一条线转起来。还记得前面试字幕的五秒吗？把它放回整段动画，先看瓶身怎么来的。</p>
+<p>只画右半边的轮廓，绕中间那条直线转一圈，就有了瓶子的外形。第十秒，从上面看，还是薄薄一层。再过四秒，瓶口多了一圈内壁。接着把尖边磨圆，最后上釉。</p>
+<p>我以前用 Blender 做过建模教程。这次用 Blender 做模型，Three.js 画出每一步的变化，再让 Copilot 帮我写 Remotion 代码，把画面、解说和字幕排在一起。讲到三毫米，就得看得见这三毫米。写论文也一样，报出一个数，得能指给人看它是怎么来的。</p>
 </blockquote>
-<h2>66–77　<a href="../index.html#11">11　两小时的作业，一小时就能写完？</a></h2>
-<p><strong>先放<a href="../media/11.mp4">本节短片</a>。</strong> 指一下时间表里“查资料”和“写报告”两段。课堂只改一句话，计算和第二篇论文留到课后。</p>
+<h2 id="chapter-11">66–77　<a href="../index.html#11">11　两小时的作业，一小时就能写完？</a></h2>
+<p><strong>先放<a href="../media/11.mp4">本节短片</a>。</strong> 回到课件，指一下图里右侧的“查资料”和“写报告”。课堂只改一句话，计算过程和第二篇论文留到课后。</p>
 <blockquote>
-<p>假如我写了一句，“用 Copilot 做作业能省一半时间”。一查，还真有篇论文说，时间省了一半多。那我平时七点开始写，写到九点，今天八点就能交了？</p>
-<p>我先请 Copilot 帮一个小忙。把这篇论文找出来，指给我看，谁做的，做了什么，在哪一页。</p>
+<p>现在回来查那篇论文。假如我写了一句，“用 Copilot 做作业能省一半时间”。论文里确实有一个 55.8%。那我平时七点开始写，九点交，今天八点就能交了？</p>
+<p>我把自己写的这句话也贴给 Copilot，请它找出原文，告诉我谁参加了实验、做了什么、作者比较了哪些人的用时。最后一个问题特别容易漏掉。</p>
 </blockquote>
-<p><strong>可选演示 5 分钟。</strong> 打开<a href="../cases/research/README.html">一句话怎么改</a>。按顺序点<a href="https://arxiv.org/pdf/2302.06590v1#page=3">第 3 页</a>和<a href="https://arxiv.org/pdf/2302.06590v1#page=5">第 5 页</a>。在第 5 页搜索 <code>Conditioning on completing the task</code>。断网就用讲义里的中文对照。</p>
+<p><strong>可选演示 5 分钟。</strong> 打开<a href="../cases/research/README.html">一句话怎么改</a>。依次看原文<a href="https://arxiv.org/pdf/2302.06590v1#page=3">第 3 页</a>和<a href="https://arxiv.org/pdf/2302.06590v1#page=5">第 5 页</a>。搜索 <code>Conditioning on completing the task</code>。断网就用讲义里的中文对照。</p>
 <blockquote>
-<p>第三页说，请来的是职业程序员，大家做同一道编程题。第五页这里，还有个特别容易漏掉的条件，只比较做完的人。前面那道算术题的两个平均数，就是从这儿来的。</p>
-<p>我这份作业呢？得先查资料，写完程序还得交一份报告。这两段花多久，论文里压根没测。现在回头看，是我自己把“一道编程题”换成了“整份作业”。</p>
+<p>第三页说，请来的是职业程序员，大家做同一道编程题。第五页还有个条件，只比较做完的人。前面那道算术题的两个平均数，71.17 分钟和 160.89 分钟，就在这里。</p>
+<p>我写作业还得查资料、写报告，这两段花多久，论文里压根没测。原来是我自己把“一道编程题”换成了“整份作业”。</p>
 </blockquote>
 <p><strong>把改好的句子读出来。</strong> “在完成这道编程题的程序员中，允许使用 Copilot 的一组平均用时比对照组少了 55.8%。”句末标明 Peng 等，2023，第 5 页。</p>
 <blockquote>
-<p>下次用 Copilot 查资料，我会把自己写的那句话一块儿贴过去，问它，哪几个字是论文说的，哪几个字是我自己加的？然后我自己再对一遍。下面看一个我做了很久的项目，那里也得留着前后对比的依据。</p>
+<p>下次我会多问一句，哪几个字是作者说的，哪几个字是我加的？然后自己再对一遍。这个习惯我做长期项目也用，尤其是隔了几个月，要查清楚上次到底改了什么。</p>
 </blockquote>
-<h2>77–85　<a href="../index.html#12">12　石家河里 · 2046</a></h2>
-<p><strong>可选演示 3 分钟。</strong> 播<a href="../media/12.mp4">30 秒短片</a>。六个镜头每个 5 秒，15–20 秒看朱家泊岸线。片尾停在夜景。</p>
+<h2 id="chapter-12">77–85　<a href="../index.html#12">12　石家河里 · 2046</a></h2>
+<p><strong>可选演示 3 分钟。</strong> 在课件按 V 放<a href="../media/12.mp4">30 秒短片</a>，六个镜头各 5 秒。看完夜景，再点播放器下方的 17 秒按钮，定格在朱家泊，看左边的草坡。</p>
 <blockquote>
 <p>这是我一直在做的石家河。从一张地形图开始，后来有了稻田、博物馆、街道。最后那个夜景，是我想象里的 2046 年。</p>
-<p>这么大的地方，我今天只让 Copilot 帮我看一小段水岸。上次改好以后，水和岸接上了。这次再改，怎么知道那条缝没回来？我把相机放回同一个位置，天气、窗口大小也跟上次一样，再拍一张。两张图连同版本号存到一起。哪怕过半年再打开，我也知道从哪儿接着往下做。</p>
+<p>地方这么大，今天我只看第四个镜头里的一段河岸。下周我改了地形，水和草坡之间会不会又露出一条缝？</p>
 </blockquote>
-<p><strong>比较时用<a href="../cases/shijiahe/README.html">固定机位</a>。</strong> 短片里的相机会移动。没有同一机位的两张图，就先留待核实。</p>
-<h2>85–90　收尾</h2>
-<p><strong>切回<a href="../cases/cutmac/demo.html">清理演示</a>。</strong> 指着第一行的缓存和右下角的“实际腾出”。若重新打开，先点两次右上角按钮。</p>
+<p><strong>打开<a href="../cases/shijiahe/README.html">复拍说明</a>。</strong> 联网时可点“直接去朱家泊”。短片里的相机在移动，前后对比用网页里的固定机位。</p>
 <blockquote>
-<p>回到开头，还差两个 G。我现在知道那三个多 G 的缓存在哪一行了，可是视频导出来了吗？还没有。电脑清理完，我要回到剪辑软件，再点一次导出，把成片打开看看。</p>
-<p>今天讲的事都可以这么试。让 Copilot 帮你找出最占地方的文件、找出一篇论文、写几行程序。最后，回到你原来想做的那件事上，亲自试一遍。</p>
+<p>我把相机放回上次的位置，天气和窗口大小也照旧，再拍一张。请 Copilot 帮我找值得放大的地方，我自己盯着坡脚看，水波变了没关系，岸边有没有缝才要紧。</p>
+<p>两张图连同版本号、还有哪儿没看清，都留在 GitHub 的同一条任务记录里。还记得开头那个文件夹吗？哪怕过半年再打开，我也知道从哪儿接着做。</p>
 </blockquote>
-<p><strong>按 Q 展示二维码。</strong> 仓库名是 <a href="https://github.com/terateams/copilot-campus">terateams/copilot-campus</a>。学生课后可下载整个文件夹，挑一个案例改一处，留下自己的检查结果。</p>
+<h2>85–90　收尾</h2>
+<p><strong>切回<a href="../cases/cutmac/demo.html">清理演示</a>。</strong> 若是新打开的页面，依次点“按占用排序”和“查看建议”。指着第一行的缓存和右下角的“实际腾出”。</p>
+<blockquote>
+<p>回到开头，还差两个 G。缓存找到了，三个多 G。可右下角还写着零。今天给大家演示的是怎么判断先查什么，一段素材都没动。</p>
+<p>真要交作业，清理完还得回到剪辑软件，再点一次导出，把成片打开看看。就像刚才，魔方得亲手转一次，论文得翻到原文，字幕得放回画面里看。</p>
+<p>下次我把一件事交给 Copilot 之前，会先想一句，做完以后，我打算怎么验？</p>
+</blockquote>
+<p><strong>切回课件，按 Q。</strong> 默认展示“在线课件”，扫码就能从首页看。切到“GitHub 仓库”，学生可以下载<a href="https://github.com/terateams/copilot-campus">课程项目</a>，挑一个案例改一处，再亲自试一次。</p>
 <h2>课前准备与时间取舍</h2>
 <ul>
-<li><strong>60 分钟讲解，25 分钟可选演示，5 分钟收尾。</strong> 第 08 章讲完看表，应到第 48 分钟。第 10 章讲完应到第 66 分钟。迟了 5 分钟就跳过下一段 5 分钟的现场操作，保留讲解。短片都已做好，播放时让旁白说完。</li>
+<li><strong>60 分钟讲解，25 分钟可选演示，5 分钟收尾。</strong> 第 08 章讲完应到第 48 分钟，第 10 章讲完应到第 66 分钟。迟了 5 分钟，跳过下一段 5 分钟的现场操作，保留讲解。</li>
 <li>预先<a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载并完整解压</a>。打开清理演示、课件和论文讲义，试播 01、11、12。4K 不流畅时，在第 12 章播放器下方点“改播 1080p”，或直接看<a href="../cases/shijiahe/shots.jpg">六镜头图</a>。</li>
-<li>在<a href="https://terateams.github.io/copilot-campus/">课件</a>窗口用 <strong>← →</strong> 翻页，<strong>F</strong> 全屏，<strong>G</strong> 查术语，<strong>N</strong> 查看讲稿，<strong>Q</strong> 展示二维码。讲稿也会投到屏幕。提前登录、关闭通知，别把个人文件和登录码投出来。</li>
+<li>在<a href="https://terateams.github.io/copilot-campus/">课件</a>窗口用 <strong>← →</strong> 翻页，<strong>F</strong> 全屏，<strong>V</strong> 播短片，<strong>G</strong> 查术语，<strong>N</strong> 查看讲稿，<strong>Q</strong> 展示二维码。讲稿也会投到屏幕。提前登录、关闭通知，别把个人文件和登录码投出来。</li>
 </ul></article></html>

@@ -14,7 +14,7 @@
 
 ## 怎么让 Copilot 动手？
 
-先建一个空文件夹，只放入 [verify.py](verify.py) 和 [test_duration.py](test_duration.py)。读一遍代码，再用 Copilot 打开这个文件夹。
+在解压后的课程包里找到 `cases/environment`。把 [verify.py](verify.py) 和 [test_duration.py](test_duration.py) 一起复制到空文件夹，读一遍代码，再用 Copilot 打开这个新文件夹。
 
 > 看看电脑上有没有 Python 3。只在当前文件夹建一个名叫 .venv 的虚拟环境，运行 verify.py，把实际执行的命令和测试结果给我看。不要联网装东西，也不要改系统设置。需要额外权限时先停下。
 
@@ -24,7 +24,7 @@
 
 ## 课后自己跑一遍
 
-下面三行依次检查版本、创建 `.venv`、运行测试。[verify.py](verify.py) 会找到刚建好的环境，再用里面的 Python 运行测试。
+在刚才放入两个文件的目录打开终端。下面三行依次检查版本、创建 `.venv`、运行测试。[verify.py](verify.py) 会找到刚建好的环境，再用里面的 Python 运行测试。
 
 ```sh
 python3 --version
