@@ -1,5 +1,6 @@
 const q=s=>document.querySelector(s);
 const icons={
+ glossary:'M4 4h15a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2zM4 18a2 2 0 0 1 2-2h14M9 4v7l2.5-2 2.5 2V4',
  left:'M14 5l-7 7 7 7',right:'M9 5l7 7-7 7',
  full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
  notes:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',book:'M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14',
@@ -17,34 +18,46 @@ let current=0;
 const repo='https://github.com/terateams/copilot-campus';
 document.querySelectorAll('[data-icon]').forEach(v=>v.outerHTML=icon(v.dataset.icon));
 q('#total').textContent=duration(times.reduce((s,n)=>s+n));
-q('#topics').innerHTML=lessons.map(({group,label},i)=>(i===0||group!==lessons[i-1].group?'<h2>'+groups[group]+'</h2>':'')+'<a href="#'+pad(i+1)+'"><b>'+pad(i+1)+'</b>'+label+'</a>').join('');
+q('#topics').innerHTML=lessons.map(({group,label},i)=>(i===0||group!==lessons[i-1].group?'<h2>'+groups[group]+'</h2>':'')+'<a href="#'+chapterIds[i]+'"><b>'+chapterIds[i]+'</b>'+label+'</a>').join('');
 function closeMenu(){document.body.classList.remove('open');q('#shade').hidden=true}
 function draw(){
+ q('.lexicon[open]')?.close();
  closeMenu();if(box.open)box.close();
- current=Math.min(11,Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1));
- const no=pad(current+1), l=lessons[current];
+ const key=location.hash.slice(1).toUpperCase();
+ current=Math.max(0,chapterIds.indexOf(({INTRO:'01A',AGENTS:'05B',PLAN:'05A'})[key]||key.padStart(2,'0')));
+ const no=chapterIds[current], l=lessons[current];
  document.title=no+' '+l.title+' · GitHub Copilot';
  q('#crumb').innerHTML='<span>课程文档</span><em>/</em>'+groups[l.group]+'<em>/</em><b>'+no+'</b>';
- q('#page').innerHTML='<div class="head"><div><h1>'+l.title+'</h1><p>'+l.lead+'</p></div><button data-cmd="clip" class="primary">'+icon('play')+(current===11?'4K 短片':'本节短片')+'<span>'+duration(times[current])+'</span></button></div>'+
- '<figure><button class="diagram" title="放大信息图" data-cmd="diagram"><img class="art" src="figures/'+no+'.svg?v=4" alt="'+l.figure+'"></button><figcaption><span>图 '+no+'</span>'+l.figure+'<button data-cmd="diagram">'+icon('zoom')+' 放大</button></figcaption></figure>'+
- '<section class="check"><h2>核心问题</h2><dl>'+l.qa.map(([x,y],k)=>'<div><dt><b>'+pad(k+1)+'</b>'+x+'</dt><dd>'+y+'</dd></div>').join('')+'</dl></section>'+
+ q('#page').innerHTML='<div class="head"><div><h1>'+l.title+'</h1><p>'+l.lead+'</p></div><button data-cmd="clip" class="primary">'+icon('play')+(no==='12'?'4K 短片':'本节短片')+'<span>'+duration(times[current])+'</span></button></div>'+
+ '<figure><button class="diagram" title="放大信息图" data-cmd="diagram"><img class="art" src="figures/'+no+'.svg?v=6" alt="'+l.figure+'"></button><figcaption><span>图 '+no+'</span>'+'<span class="caption-text">'+l.figure+'</span><button data-cmd="diagram">'+icon('zoom')+' 放大</button></figcaption></figure>'+
+ '<section class="check"><h2>核心问题</h2><dl>'+l.qa.map(([x,y],k)=>'<div><dt><b>'+pad(k+1)+'</b><span>'+x+'</span></dt><dd>'+y+'</dd></div>').join('')+'</dl></section>'+
  '<div class="refs"><button data-cmd="task">'+icon('prompt')+'可以这样问</button>'+l.links.map(a).join('')+'</div>';
- q('#prev').disabled=current===0;q('#next').disabled=current===11;
+ if(l.diagrams){
+  const pair=document.createElement('div');
+  pair.className='diagram-pair';
+  pair.innerHTML=l.diagrams.map(([key,title],idx)=>'<button class="diagram" data-cmd="diagram" data-part="'+idx+'" title="放大 · '+title+'"><img class="art" alt="'+title+'" src="figures/'+no+'-'+key+'.svg?v=6"></button>').join('');
+  q('#page .diagram').replaceWith(pair);
+ }
+ if(no==='05A')q('#page a[href="cases/planning/sample.mp4"]').dataset.cmd='sample';
+ if(no==='05B')mountCompare(q('#page'));
+ courseTerms.mark(q('#page'));
+ q('#prev').disabled=current===0;q('#next').disabled=no==='12';
  document.querySelectorAll('#topics a').forEach((v,i)=>i===current?v.setAttribute('aria-current','page'):v.removeAttribute('aria-current'));
  const on=q('#topics a[aria-current]');
  if(on.offsetTop+on.clientHeight>q('#topics').scrollTop+q('#topics').clientHeight||on.offsetTop<q('#topics').scrollTop)on.scrollIntoView({block:'nearest'});
- q('#track').innerHTML='<span>'+no+' / 12</span>'+lessons.map((s,i)=>'<a class="'+(i<=current?'read':'')+'" href="#'+pad(i+1)+'" title="'+s.title+'" aria-label="'+s.title+'"></a>').join('');
+ q('#track').innerHTML='<span>'+pad(current+1)+' / '+lessons.length+'</span>'+lessons.map((s,i)=>'<a class="'+(i<=current?'read':'')+'" href="#'+chapterIds[i]+'" title="'+s.title+'" aria-label="'+s.title+'"></a>').join('');
  window.scrollTo(0,0);
 }
 function popup(title,detail,kind=''){
  box.className=kind;
  q('#boxTitle').textContent=title;
  q('#detail').innerHTML=detail;
+ if(!kind&&q('#detail>p')&&!q('#taskText'))courseTerms.mark(q('#detail>p'));
  if(!box.open)box.showModal();
 }
-const switchPage=n=>{if(n>=0&&n<12)location.hash=pad(n+1)};
-function cmd(action){
- const l=lessons[current],no=pad(current+1);
+const switchPage=n=>{if(n>=0&&n<lessons.length)location.hash=chapterIds[n]};
+function cmd(action,part){
+ const l=lessons[current],no=chapterIds[current];
  if(action==='prev'||action==='next')return switchPage(current+(action==='prev'?-1:1));
  if(action==='close')return box.close();
  if(action==='menu'){document.body.classList.add('open');q('#shade').hidden=false;return}
@@ -59,17 +72,23 @@ function cmd(action){
   if(navigator.clipboard)navigator.clipboard.writeText(l.task).then(()=>btn.textContent='已复制').catch(fallback);else fallback();return
  }
  if(action==='diagram'){
-  popup('图 '+no+'　'+l.figure,'<div class="large"><img src="figures/'+no+'.svg?v=4" alt="'+l.figure+'"></div><div class="links"><a download href="figures/'+no+'.svg">下载 SVG 信息图</a></div>','wide');return;
+  const [suffix,title]=l.diagrams?.[part]||['',l.figure];
+  const name='figures/'+no+(suffix?'-'+suffix:'')+'.svg';
+  popup('图 '+no+'　'+title,'<div class="large"><img src="'+name+'?v=6" alt="'+title+'"></div><div class="links"><a download href="'+name+'">下载 SVG 信息图</a></div>','wide');return;
+ }
+ if(action==='sample'){
+  popup('青釉瓶 · 第 3 镜　10–15 秒','<video controls playsinline loop muted src="cases/planning/sample.mp4"></video><div class="links"><span>循环播放 · 打开声音可听原解说</span>'+a(['看 30 秒成片','media/10.mp4'])+'</div>','wide film');
+  q('video').play().catch(()=>{});return;
  }
  if(['clip','course','hd'].includes(action)){
-  const all=action!=='clip',start=action==='hd'?11:0;
+  const all=action!=='clip',start=action==='hd'?chapterIds.indexOf('12'):0;
   const filename='media/'+(all?'course':no)+'.mp4';
-  const src=filename+(location.protocol.startsWith('http')?'?v=4':'');
+  const src=filename+(location.protocol.startsWith('http')?'?v=6':'');
   const marks=lessons.map((_,i)=>times.slice(0,i).reduce((a,b)=>a+b,0)/30);
-  const picker='<select id="scene" aria-label="选择回放章节">'+lessons.map((s,i)=>'<option value="'+i+'">'+pad(i+1)+'　'+s.label+'</option>').join('')+'</select>';
-  const extra=all?picker+'<a download href="media/course.srt">字幕 SRT</a>':(current===11?'<button data-cmd="hd">改播 1080p</button>':'');
+  const picker='<select id="scene" aria-label="选择回放章节">'+lessons.map((s,i)=>'<option value="'+i+'">'+chapterIds[i]+'　'+s.label+'</option>').join('')+'</select>';
+  const extra=all?picker+'<a download href="media/course.srt">字幕 SRT</a>':(no==='12'?'<button data-cmd="hd">改播 1080p</button>':'');
   if(q('video'))q('video').pause();
-  popup(all?'GitHub Copilot · 全课回放':no+'　'+l.title,'<video playsinline controls preload="auto" src="'+src+'"></video><div class="links">'+extra+'<a download href="'+src+'">下载 '+(current===11&&!all?'4K':'1080p')+(all?' 合辑':' 视频')+'</a><a target="_blank" href="video/README.html">制作说明</a></div>','wide film');
+  popup(all?'GitHub Copilot · 全课回放':no+'　'+l.title,'<video playsinline controls preload="auto" src="'+src+'"></video><div class="links">'+extra+'<a download href="'+src+'">下载 '+(no==='12'&&!all?'4K':'1080p')+(all?' 合辑':' 视频')+'</a><a target="_blank" href="video/README.html">制作说明</a></div>','wide film');
   const video=q('video'),select=q('#scene');
   if(all){
    select.value=String(start);
@@ -85,13 +104,14 @@ function cmd(action){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-cmd]');
- if(b)cmd(b.dataset.cmd);
+ if(b){e.preventDefault();cmd(b.dataset.cmd,b.dataset.part)}
  if(e.target.closest('nav a,.brand')||e.target===q('#shade'))closeMenu();
  if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}
 });
 box.addEventListener('close',()=>{if(box.open)return;const v=box.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}q('#detail').innerHTML=''});
 window.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||box.open)return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||document.querySelector("dialog[open]"))return;
+ if(e.key.toLowerCase()==="g"){e.preventDefault();courseTerms.index();return}
  if(e.key==='Escape'){closeMenu();document.body.classList.remove('focus');return}
  const act={ArrowLeft:'prev',ArrowRight:'next',PageDown:'next',PageUp:'prev',n:'note',q:'qr',f:'full'}[e.key]||({F:'full',N:'note',Q:'qr'})[e.key];
  if(act){e.preventDefault();cmd(act)}

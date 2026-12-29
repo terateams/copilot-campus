@@ -6,9 +6,9 @@ details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>怎么把建模过程讲成一段 30 秒的短片？</h1>
+</style><link rel="stylesheet" href="../src/terms.css?v=6"><script defer src="../src/terms-data.js?v=6"></script><script defer src="../src/terms.js?v=6"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>怎么把建模过程讲成一段 30 秒的短片？</h1>
 <p><a href="../media/01.mp4">开场清理电脑</a> · <a href="../media/11.mp4">引用论文</a> · <a href="../media/10.mp4">青釉瓶</a> · <a href="../media/course.mp4">全课回放</a> · <a href="../media/course.srt">下载字幕</a> · <a href="script.txt">读口播稿</a> · <a href="../media/12.mp4">石家河 4K</a></p>
-<p>这门课有 12 段短片，每段约 24 到 31 秒，连起来是 5 分 35 秒。用的是 Qwen3-TTS 的「口播男声」，<strong>100% 原速</strong>，带中文字幕。课堂上可以讲到哪儿放到哪儿。</p>
+<p>这门课有 15 段短片，每段约 24 到 40 秒，连起来是 7 分 22 秒。用的是 Qwen3-TTS 的「口播男声」，<strong>100% 原速</strong>，带中文字幕。课堂上可以讲到哪儿放到哪儿。</p>
 <h2>我怎么安排这六个镜头</h2>
 <p>第一步，想好哪个地方最难懂。我可以说“给瓶壁加 3 毫米厚度”，可从侧面看，瓶子几乎没变。所以我把第三个镜头放到瓶口上方。现在能看见两道圆圈，它们之间的距离就是瓶壁的厚度。</p>
 <p>第二步，分好时间。先画半边轮廓，再让它转一圈。接着看瓶壁、磨圆瓶口、上釉，最后转动瓶子看反光。每一步留五秒，加起来正好半分钟。</p>
@@ -19,7 +19,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <p>在 <a href="../cases/modeling/README.html">Blender 工程</a>里做出瓶子的形状，用 Three.js 按实际模型数据画出变化。最后由 Remotion 把画面、标注、口播和字幕放到同一条时间线上。</p>
 <h2>课后想改一句话</h2>
 <ol>
-<li>在 <a href="script.txt">script.txt</a> 找到这一句。每段之间空一行，每行对应 public/voice 里的一个 MP3。比如第十章第三句用 10-3.mp3。</li>
+<li>在 <a href="script.txt">script.txt</a> 找到这一句。每段之间空一行，每行对应 public/voice 里的一个 MP3。比如第十章第三句用 10-3.mp3。Copilot 简介用 01A，评估与策划用 05A，Agent 比较用 05B。</li>
 <li>改完文字，也要换掉对应的录音。这里用本机 qwentts 的「口播男声」和「口播」风格，修剪首尾，统一音量，保留原速。仓库提供剪辑用录音，不包含个人音色参考文件。</li>
 <li>五秒钟讲不完，就把句子改短。其他按讲解长短排画面的章节，重新计算时间后会跟着录音调整。</li>
 </ol>
@@ -28,7 +28,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <pre><code class="language-sh">npm ci
 npm run dev
 </code></pre>
-<p>在预览窗口里选 Part01 到 Part12，可以单独看每一节。选 Course 看整堂课的精编。第 12 段按 3840 × 2160 制作，合辑为 1920 × 1080。</p>
+<p>在预览窗口里选 Part01 到 Part12（含 Part01A、Part05A 和 Part05B），可以单独看每一节。选 Course 看整堂课的精编。第 12 章石家河按 3840 × 2160 制作，合辑为 1920 × 1080。</p>
 <p>换过文字和声音后，依次更新字幕、课堂图解，检查代码，再输出视频。</p>
 <pre><code class="language-sh">python3 timing.py
 node figures.cjs
@@ -38,7 +38,7 @@ python3 export.py
 <p>只改过第十段，可以用 <code>npx remotion render src/index.tsx Part10 ../media/10.mp4 --crf=18 --overwrite</code>。已有全部短片时，用 <code>python3 export.py --assemble</code> 更新合辑。字幕根据标点和句长分配时间，改完记得播放一次，听听讲到瓶壁的时候，能不能看到瓶口。</p>
 <h2>哪些文件值得打开</h2>
 <ul>
-<li><a href="src/art.js">src/art.js</a> 画出十二张图，也控制图里的文字和线条什么时候出现。</li>
+<li><a href="src/art.js">src/art.js</a> 画出十五节的图解，也控制图里的文字和线条什么时候出现。</li>
 <li>第 07 段照着 Copilot CLI <a href="../cases/environment/terminal.txt">实际执行的命令</a>重做了终端画面，省去了等待时间和账号信息。</li>
 <li><a href="../cases/cube/README.html">魔方</a>、<a href="../cases/modeling/README.html">青釉瓶</a>和<a href="../cases/shijiahe/README.html">石家河</a>的三维镜头在 public/footage 里。<a href="src/index.tsx">src/index.tsx</a> 决定每个镜头上方的标题和下方的字幕怎么放。</li>
 </ul></article></html>

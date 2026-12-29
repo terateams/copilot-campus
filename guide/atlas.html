@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"/>
-<title>GitHub Copilot 工程实践课 · 十二张图解</title>
+<title>GitHub Copilot 工程实践课 · 十五页图解</title>
 <style>
 @page{size:1600px 900px;margin:0}
 *{box-sizing:border-box}
@@ -29,14 +29,14 @@ a{color:#1a5bae;text-decoration:none;font-weight:550}footer div{display:flex;gap
 @media print{body{background:white}section{margin:0}}
 </style>
 <body>
-<script src="../src/lessons.js"></script><script src="../src/times.js"></script>
+<script src="../src/lessons.js?v=6"></script><script src="../src/times.js?v=6"></script>
 <script>
 const root='https://terateams.github.io/copilot-campus/';
 const url=v=>v.startsWith('https://')?v:root+v;
 const pad=v=>String(v).padStart(2,'0');
 document.body.innerHTML=lessons.map((page,i)=>{
- const n=pad(i+1);
- return '<section><header><b>GitHub Copilot　 /　 工程实践课</b><span>TERATEAMS　　'+groups[page.group]+'　　'+n+' / 12</span></header>'+
+ const n=chapterIds[i];
+ return '<section><header><b>GitHub Copilot　 /　 工程实践课</b><span>TERATEAMS　　'+groups[page.group]+'　　'+pad(i+1)+' / '+lessons.length+'</span></header>'+
  '<h1><b>'+n+'</b>'+page.title+'</h1><p>'+page.lead+'</p><main><figure><img src="../figures/'+n+'.svg"><figcaption><b>图 '+n+'</b>'+page.figure+'</figcaption></figure>'+
  '<article><h2>核心问题</h2>'+page.qa.map(([q,a])=>'<dl><dt>'+q+'</dt><dd>'+a+'</dd></dl>').join('')+'</article></main>'+
  '<aside><b>可以这样问</b><span>'+page.task+'</span></aside><footer><a href="'+root+'#'+n+'">在线课件　↗</a><div>'+

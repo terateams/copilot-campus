@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>评估与策划</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><link rel="stylesheet" href="../../src/terms.css?v=6"><script defer src="../../src/terms-data.js?v=6"></script><script defer src="../../src/terms.js?v=6"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>评估与策划</h1>
+<pre><code class="language-markdown">---
+name: assess-and-plan
+description: 当用户想知道一个想法值不值得做、几种方案怎么选、时间有限先做什么，或怎样检查成果时使用。适用于研究、创作、软件和小组项目。
+---
+
+# 评估与策划
+
+先用两三句话说清楚你建议怎么做、为什么、第一步是什么。小问题给出一个能试的办法就够了。需要取舍时，再按下面的思路展开。
+
+1. **弄清谁要解决什么问题。** 说出具体场景、现在卡在哪里、做完后能看到什么变化。记下期限、资源和必须满足的要求。只有答案会改变选择时才追问，其余假设写明白。
+2. **先看手上有什么。** 从已有作品、数据、代码、测试或反馈里找依据，注明文件、页码或记录。写清哪些已经做过，哪些有人实际用过，哪些还没验证。已有决定先沿用，发现新证据再说明为什么要改。
+3. **按相同标准选方案。** 拿同一个例子比较不同做法，看谁更能解决问题、来不来得及、后续好不好维护。也考虑沿用现有做法。说清推荐方案要放弃什么，以及出现什么情况你会改选。
+4. **先试最没把握的一步。** 用一小份真实材料试一次，再试一个容易出错的例子。要比较快慢或好坏，先记下原来的结果，再用相同条件复测。没测过就写“待验证”，说明怎么测。
+5. **排出顺序，留出检查时间。** 先做后续工作依赖的部分。写清这次交什么、什么可以等，保留用户明确要求的范围。需要排期时，把制作、验证、等待别人回复的时间分开估算，说明估算依据。
+
+## 怎么判断做成了
+
+挑最关键的一两项，写成“谁来试、怎么试、看到什么才通过、去哪儿核对”。分清预期和实测。没拿到证据的地方，标明缺什么、下一步找谁或查哪里。
+
+只要求评估时，交付建议和计划。用户也要求实施时，按约定范围做完，回到实际使用场景验证，报告结果和仍未解决的问题。
+
+</code></pre></article></html>

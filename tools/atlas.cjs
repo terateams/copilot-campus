@@ -12,7 +12,7 @@ const path=require('node:path');
    i:i+1,overflow:s.scrollHeight-s.clientHeight,end:s.querySelector('footer').getBoundingClientRect().bottom-s.getBoundingClientRect().top,
    space:s.querySelector('aside').getBoundingClientRect().top-s.querySelector('dl:last-child').getBoundingClientRect().bottom
   })).filter(m=>m.overflow>0||m.end>875||m.space<10));
-  if(issues.length||await page.locator('section').count()!==12)throw new Error('Check page layout '+JSON.stringify(issues));
+  if(issues.length||await page.locator('section').count()!==15)throw new Error('Check page layout '+JSON.stringify(issues));
   await page.pdf({path:'guide/atlas.pdf',printBackground:true,preferCSSPageSize:true,tagged:true});
  }finally{await browser.close()}
 })()

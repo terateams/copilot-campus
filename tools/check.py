@@ -31,24 +31,24 @@ def main():
             if "node_modules" not in path.parts:
                 References(path)
     chapters = json.loads((ROOT / "video/src/timing.json").read_text())
-    assert len(chapters) == 12
+    assert [c['id'] for c in chapters] == '01 01A 02 03 04 05 05A 05B 06 07 08 09 10 11 12'.split()
     count = 0
     for num, ch in enumerate(chapters, 1):
         assert ch["start"] == count
         count += ch["n"]
         assert ch["n"] < 1800
-        assert (ROOT / f"figures/{num:02}.svg").exists()
+        assert (ROOT / f"figures/{ch['id']}.svg").exists()
         for shot in ch["shots"]:
             assert (ROOT / "video/public" / shot["file"]).exists()
     assert chapters[-1]["n"] == 900
     assert [s["start"] for s in chapters[-1]["shots"]] == list(range(0,900,150))
     for num, ch in enumerate(chapters+[{"n":count}], 1):
-        stem = "course" if num==13 else f"{num:02}"
+        stem = ch.get("id", "course")
         file = ROOT / "media" / f"{stem}.mp4"
         info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-of", "json", "-show_streams", str(file)]))
         v, = [s for s in info["streams"] if s["codec_type"]=="video"]
         a, = [s for s in info["streams"] if s["codec_type"]=="audio"]
-        assert (v["width"],v["height"])==((3840,2160) if num==12 else (1920,1080))
+        assert (v["width"],v["height"])==((3840,2160) if stem=="12" else (1920,1080))
         assert v["codec_name"]=="h264" and a["codec_name"]=="aac"
         assert int(v["nb_frames"])==ch["n"] and v["avg_frame_rate"]=="30/1"
         assert abs(float(a["duration"])-float(v["duration"]))<0.06

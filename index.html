@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f7fb">
 <title>GitHub Copilot · 工程实践课</title>
-<link rel="stylesheet" href="src/style.css?v=4">
-<script defer src="src/lessons.js?v=4"></script>
-<script defer src="src/times.js?v=4"></script>
-<script defer src="src/app.js?v=4"></script>
+<link rel="stylesheet" href="src/style.css?v=6">
+<link rel="stylesheet" href="src/terms.css?v=6">
+<script defer src="src/terms-data.js?v=6"></script>
+<script defer src="src/terms.js?v=6"></script>
+<script defer src="src/compare.js?v=6"></script>
+<script defer src="src/lessons.js?v=6"></script>
+<script defer src="src/times.js?v=6"></script>
+<script defer src="src/app.js?v=6"></script>
 </head>
 <body>
 <div id="shade" hidden></div>
@@ -29,6 +33,7 @@
  <button data-cmd="menu" class="icon" id="menu" title="章节目录" aria-label="章节目录"><i data-icon="menu"></i></button>
  <span class="crumb" id="crumb"></span>
  <div class="controls">
+  <button data-glossary title="术语图解 (G)" aria-label="术语图解"><i data-icon="glossary"></i><span>术语图解</span></button>
   <button data-cmd="note" title="讲稿 (N)"><i data-icon="notes"></i><span>讲稿</span></button>
   <button data-cmd="qr" title="课程二维码 (Q)"><i data-icon="qr"></i><span>分享</span></button>
   <a href="https://github.com/terateams/copilot-campus" aria-label="GitHub 仓库" target="_blank" rel="noopener"><i data-icon="git"></i><span>GitHub</span></a>

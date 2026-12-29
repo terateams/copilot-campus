@@ -12,18 +12,31 @@ const lessons=[
  links:[['演示清理电脑','cases/cutmac/demo.html'],['看四条记录','cases/cutmac/README.html']]
 },
 {
- group:0,label:'账号与安装',title:'第一次用，装哪个就够了？',time:5,
+ group:0,label:'GitHub Copilot 简介',title:'GitHub Copilot 简介',time:2,
+ lead:'GitHub Copilot 是一款 AI 编程助手。写代码时，它能接着写几行。遇到一件要分几步做的事，也可以把任务交给它。',
+ figure:'上图看 Copilot 能做什么，下图看 Agent 怎么检查自己的结果',
+ diagrams:[['copilot','GitHub Copilot 能帮我做什么？'],['agent','Agent 工作原理 · 读要求、用工具、查结果']],
+ qa:[
+ ['只问一个问题怎么用？','把清单给它，问“哪项最大？”它回答缓存占了 3.2 GB，我能马上对照原表。'],
+ ['什么时候用 Agent？','要把清单排好再查有没有遗漏。大模型决定下一步，工具读文件，结果出来后再检查。'],
+ ['谁来做最后的决定？','排完应该是 A、C、B、D，一条都不能少。要不要清理排在第一的缓存，我自己决定。']],
+ task:'只读 cases/cutmac/inventory.json。按占用空间从大到小排好，检查有没有遗漏或重复。把排序结果和检查过程给我看，不改文件。',
+ note:'刚才我只问了哪项最大，自己对着看一眼就行。现在把任务换一下。请它排好这张表，再核对一遍。看下面的图，它读到四条，排完只剩三条，该怎么办？回去看漏了谁，再排一次。用工具做一步，看结果，再决定下一步。这就是 Agent 的工作方式。接下来我在自己的电脑上打开 Copilot。',
+ links:[['看四条记录','cases/cutmac/README.html'],['GitHub 官方简介','https://docs.github.com/en/copilot/get-started/about-github-copilot'],['Agent 工作原理','https://code.visualstudio.com/docs/agents/concepts/agents']]
+},
+{
+ group:0,label:'账号与安装',title:'第一次用，装哪个就够了？',time:4,
  lead:'先用 VS Code。登录 GitHub，把刚才那张清单拖进聊天框，就能问第一句话。',
  figure:'同一个账号，选一个你用得顺手的地方',qa:[
  ['学生要先付钱吗？','可以先用免费版。想用学生权益，先在 GitHub 认证学生身份，通过后再开通。'],
  ['另外两个什么时候用？','想围绕文件夹聊聊，用桌面 App。常在终端里敲命令，可以用命令行版 CLI。'],
  ['第一次试什么？','打开 cases/cutmac 里的 inventory.json，问它“哪项最大？”对照原表看是不是 A。']],
  task:'只读这份 inventory.json。请用中文告诉我，这四项各是什么，哪一项占的空间最大？',
- note:'我左边打开课程文件夹，右边打开聊天框。把刚才的清单拖过来问一句，哪项最大？它说是 A，我就在左边对一眼。写代码时，它还能接着我写的几行往下补。后面会看到，给它权限以后，它还可以自己敲命令、看结果、接着做，这叫 Agent。',
+ note:'我左边打开课程文件夹，右边打开聊天框。把刚才的清单拖过来问一句，哪项最大？它说是 A，我就在左边对一眼。写代码时，它还能接着我写的几行往下补。后面我会用命令行演示，Agent 怎样把程序跑起来。',
  links:[['一步步安装','guide/setup.html'],['申请学生权益','https://github.com/settings/education/benefits'],['下载桌面版','https://github.com/features/copilot']]
 },
 {
- group:0,label:'怎么把问题讲清楚',title:'一句话，怎么把事情说清楚？',time:5,
+ group:0,label:'怎么把问题讲清楚',title:'一句话，怎么把事情说清楚？',time:4,
  lead:'我常说，大模型是经验的收割机。今天折腾一晚上的提示词，可能下个月还不如一句大白话。',
  figure:'把“帮我清理电脑”说得更具体一点',qa:[
  ['为什么说还差 2 GB？','这次只想把视频导出来。先看看哪些文件占了 2 GB 以上，范围一下就小了。'],
@@ -45,7 +58,7 @@ const lessons=[
  links:[['读上次的记录','cases/cutmac/decision.html'],['怎样把仓库拉到本地','cases/knowledge/README.html']]
 },
 {
- group:1,label:'查论文的 Skill 和 MCP',title:'怎样让它按我的方法查论文？',time:5,
+ group:1,label:'查论文的 Skill 和 MCP',title:'怎样让它按我的方法查论文？',time:4,
  lead:'每次看到“用 AI 能省一半时间”，我都想知道，谁测的？怎么测的？有没有人得出相反的结果？',
  figure:'一份查论文的步骤，一个翻笔记的工具',qa:[
  ['哪些话不用每回都说？','“找原文，找不同的结论，自己再算一次。”把这几步写下来，就是一个 Skill。'],
@@ -56,7 +69,29 @@ const lessons=[
  links:[['看看这份 Skill','cases/research/skill.html'],['自己写一个，再接上工具','cases/research/README.html']]
 },
 {
- group:1,label:'安全与操作权限',title:'弹出“允许执行”，能点吗？',time:5,
+ group:1,label:'评估与策划',title:'评估与策划 · 30 秒短片，先做哪一镜？',time:2,
+ lead:'今晚只有两小时。模型和素材都有了，我想用 Remotion 做一段 30 秒的动画，让人看懂瓶壁是怎么加厚的。',
+ figure:'六个镜头里，先试最难看清的那 5 秒，再安排剩下的时间',qa:[
+ ['为什么从第三镜开始？','正面看，加厚前后的瓶子几乎一样。先从上往下拍，试试能不能看清内壁。'],
+ ['两小时怎么分？','15 分钟试拍瓶口，75 分钟剪完六个镜头、配音和字幕，留半小时导出和试播。'],
+ ['怎样算讲清楚了？','关掉声音，也能看出瓶壁向内加厚了 3 毫米。能读到数字，却看不出量的是哪儿，就得重做。']],
+ task:'用 assess-and-plan 帮我策划一段 30 秒的 Remotion 建模视频。已有青釉瓶模型和六段素材，今晚只有两小时。从头剪还是先试一镜？请排出时间表，告诉我怎么检查效果。',
+ note:'从片头顺着剪最省心，怕的是剪到一半才发现瓶子从正面看根本没变化。评估时我先找出这一处，策划时就把这五秒排到最前面。点开样片，静音再看一次。青色那圈往里长了，数字停在三毫米。接下来把六镜串起来，配好声音和字幕，最后换台电脑试播。这两小时是制作预算。后面第十节会放整条成片。',
+ links:[['播放 5 秒样片','cases/planning/sample.mp4'],['看两小时计划','cases/planning/README.html'],['读通用 Skill','cases/planning/skill.html'],['下载 Skill','cases/planning/assess-and-plan.zip']]
+},
+{
+ group:1,label:'Agent 比较',title:'Agent 比较 · 查同一篇论文，用哪个？',time:2,
+ lead:'DSH、Pi、OpenCode 都能帮我查资料。先看平时在哪儿干活，再看能不能接上我已有的 Copilot。',
+ figure:'从自己的用法出发，比较五种助手和各自的 Copilot 接入方式',qa:[
+ ['DSH 和 Pi 怎么选？','想把插件组合成工作台，试试 DSH。平时就在终端里写代码，想自己加个命令，试试 Pi。'],
+ ['换了助手，还能用 Copilot 吗？','能。Pi 和 OpenCode 可以通过 Copilot API 使用模型。DSH 有社区插件可选。'],
+ ['Codex 和 Claude 在哪儿选？','在 GitHub 仓库的 Agents 页选助手，交给它一个任务。先看账号和组织有没有开通。']],
+ task:'我已有 GitHub Copilot，想在终端里查论文笔记。请对照 Pi 和 OpenCode 的官方文档，说明怎么选用 Copilot、怎样检验接入成功。列出出处，不要读我的登录信息。',
+ note:'同一份笔记，换个助手怎么查？我常在终端工作，就看 Pi。如果想把几种功能拼到一个工作台里，就看 DeepSeek Harness，简称 DSH。再打开“比较表”和“接入方法”。OpenCode 可以选 GitHub Copilot。DSH 这条路用的是社区插件。还有另一种选法。在 GitHub 上，可以直接把任务派给 Codex 或 Claude。前者选的是模型来源，后者选的是谁来做。',
+ links:[['看比较表和出处','cases/agents/README.html'],['OpenCode 接入说明','https://github.blog/changelog/2026-01-16-github-copilot-now-supports-opencode/']]
+},
+{
+ group:1,label:'安全与操作权限',title:'弹出“允许执行”，能点吗？',time:4,
  lead:'我只让它看一张清单，它却要打开整个下载文件夹。这一步，我会点“拒绝”。',
  figure:'回到开场的四条记录，看看哪些操作需要你来决定',qa:[
  ['为什么要先停一下？','看清它要读哪个文件、会不会改动、要不要把资料发出去。看不懂就先让它解释。'],
@@ -67,18 +102,18 @@ const lessons=[
  links:[['核对清理规则','cases/cutmac/README.html'],['看权限示例','guide/setup.html'],['重看开场','cases/cutmac/demo.html']]
 },
 {
- group:2,label:'把程序跑起来',title:'下载了代码，怎么跑起来？',time:5,
- lead:'同学说“我这儿能跑啊”，可换台电脑就报错了。这次让 Copilot 在终端里一步步试给你看。',
+ group:2,label:'把程序跑起来',title:'下载了代码，怎么跑起来？',time:4,
+ lead:'同一份代码，换台电脑就报错。让 Copilot 在终端里查一查，两台电脑的运行环境（Env）差在哪儿。',
  figure:'从查 Python 版本，到跑完第一项测试',qa:[
  ['黑窗口里是谁在打字？','我把任务交给了 Agent。它能在你允许的范围里敲命令，看结果，再接着做。'],
- ['为什么多了个 .venv 文件夹？','这个项目要用的工具可以单独装在这里，免得两个作业需要不同版本，互相影响。'],
+ ['为什么多了个 .venv 文件夹？','它单独放这份作业用的 Python 工具包。.env 则通常是配置文件，名字只差一个字母。'],
  ['看到 OK 就行了吗？','再往上看一行。Ran 1 test 表示确实跑了一项检查。这里检查的是一道百分比计算题。']],
  task:'在这份练习里，先看看我装了哪个版本的 Python，再给这个项目建个独立环境，跑一下 verify.py。哪一步出错就停下来给我看。',
  note:'这黑窗口叫终端。你可以把命令当成写给电脑的操作说明。画面里的命令是 Copilot 真正执行过的。只要盯住最后两行，跑了一项，结果是 OK。算式能算对，这两个数到底是谁的时间，代码可没有告诉我们。',
  links:[['照着做一遍','cases/environment/README.html'],['看实际命令','cases/environment/terminal.txt']]
 },
 {
- group:2,label:'去 GitHub 查新技术',title:'听说新技术更快，值得换吗？',time:6,
+ group:2,label:'去 GitHub 查新技术',title:'听说新技术更快，值得换吗？',time:5,
  lead:'有人建议用 WebGPU 画魔方，说这样转起来更顺。明天要上台展示，教室里的旧电脑能用吗？',
  figure:'先查哪一版能用，再拿自己的魔方试',qa:[
  ['去哪里查？','请 Copilot 到 GitHub 翻开发者的讨论。它找到了两次改动，我再查是哪一版发布的。'],
@@ -93,7 +128,7 @@ const lessons=[
  lead:'用 Three.js 在网页上画一个立体魔方。第一版先做好一个按钮，点 R，让右边这一层转起来。',
  figure:'怎么试、该看到什么、还要查哪里？这张表就是验收矩阵',qa:[
  ['拖动鼠标算走了一步吗？','看下方的步数。拖动只是换个角度看，点 R 才真的转了一层。'],
- ['怎么知道转对了？','程序检查 54 个色块去了哪里，我再拖着魔方看背面和底面。两边都要对得上。'],
+ ['怎么知道转对了？','程序检查 54 个色块的位置，我再拖着魔方看背面和底面。用两种方法交叉验证。'],
  ['它真会解魔方吗？','这一版记住了每一步，倒着走就能回去。给它一个没记录的残局，它就不会了。']],
  task:'用 Three.js 做一个网页魔方。先做右面转动和撤销。告诉我点哪儿、该看到什么，我想自己试试。',
  note:'先拖一圈，下面还是零步。再依次按 R、U、U′、R′。六面回去了，怎么还有四步？因为它记的是我做过几次操作。现在点打乱、撤销一步。十六变成十五，再看它怎样倒着走回来。',

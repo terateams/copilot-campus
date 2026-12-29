@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30 秒讲清瓶壁有多厚，先做哪一镜？</title><style>
+*{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
+a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
+details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor:pointer;color:#1556a8;font-weight:600}summary p{margin:0}img{max-width:100%;height:auto;border-radius:6px}pre{border-radius:6px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><link rel="stylesheet" href="../../src/terms.css?v=6"><script defer src="../../src/terms-data.js?v=6"></script><script defer src="../../src/terms.js?v=6"></script><article><button class="terms-open" type="button" data-glossary>术语图解</button><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>30 秒讲清瓶壁有多厚，先做哪一镜？</h1>
+<p>今晚只有两小时。青釉瓶的模型和六段素材都在，我要用 Remotion 把画面、配音和字幕合成一段 30 秒的教学视频。最难讲的是，轮廓线转一圈就有了瓶身，为什么还得再加 3 毫米？</p>
+<p><strong>我会先做第 3 镜。</strong> 从正面看，加厚前后，瓶子的外形几乎一样。从瓶口往下看，才能看见内壁是怎么长出来的。</p>
+<p><a href="sample.mp4">先看 5 秒样片</a> · <a href="../../media/10.mp4">再看 30 秒成片</a> · <a href="../modeling/README.html">查看六个镜头和模型</a></p>
+<h2>评估时，先想哪一步最可能返工</h2>
+<div><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>好处</th>
+<th>可能在哪儿耽误时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从片头按顺序剪</td>
+<td>画轮廓、转瓶身、加厚，顺着讲很自然。</td>
+<td>剪到第三镜才发现看不清瓶口，前面录好的解说也可能要改。</td>
+</tr>
+<tr>
+<td>先试 5 秒俯视镜头</td>
+<td>很快就能看出角度和标注是否合适。</td>
+<td>还得接回前后两镜，听一遍解说是否连贯。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关掉声音再看一遍样片。</strong> 盯住瓶口那圈青色，右边的数字从 0.8 毫米变到 2.8 毫米，最后停在 3.0 毫米。如果只能读到“3 毫米”，却看不出量的是哪一段，就先放大瓶口，把标线对准内外两圈，再做后面几镜。</p>
+<h2>策划时，把两小时排到能放出来为止</h2>
+<div><table>
+<thead>
+<tr>
+<th>预留时间</th>
+<th>做什么</th>
+<th>怎样才算做完</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 分钟</td>
+<td>先试第 3 镜，也就是成片的第 10 至 15 秒。</td>
+<td>静音也看得出瓶壁向内加厚，标注最后停在 3.0 毫米。</td>
+</tr>
+<tr>
+<td>75 分钟</td>
+<td>用 Remotion 排好六个镜头，每镜 5 秒，配上解说和字幕。</td>
+<td>连着看第 2、3、4 镜，能跟上从转出瓶身到加厚、再到磨圆瓶口的变化。</td>
+</tr>
+<tr>
+<td>30 分钟</td>
+<td>导出 1080p 视频，拷到上课的电脑上从头播一遍，留时间修正。</td>
+<td>片长 30 秒。说到“加三毫米”时能看到瓶口，字幕没遮住标线，片尾说完再停。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里的时间是制作预算。上面的样片直接截自成片，方便对照。换一台电脑，先试导出这 5 秒，看看给整片留的时间够不够。</p>
+<h2>可以这样问 Copilot</h2>
+<blockquote>
+<p>用 assess-and-plan 帮我安排今晚的两小时。我有青釉瓶模型和六段素材，要用 Remotion 做一段 30 秒的教学视频，让人看懂瓶壁怎么加厚 3 毫米。请先看 cases/modeling/README.md。按顺序剪和先试一个镜头，你会怎么选？给我一份时间表，留出导出和试播的时间，再告诉我怎样检查最难讲的那一镜。</p>
+</blockquote>
+<p>课程里已经有<a href="../../cases/planning/skill.html">评估与策划 Skill</a>。要在自己的项目里用，可以<a href="assess-and-plan.zip">下载通用 Skill</a>，解压到项目根目录。文件路径是 <code>.github/skills/assess-and-plan/SKILL.md</code>。</p></article></html>

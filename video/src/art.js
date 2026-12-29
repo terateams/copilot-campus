@@ -1,5 +1,5 @@
 // 1040 × 428 shared drawing surface. Omit the frame parameters for the print plate.
-globalThis.coursePlate = function (id, step, position, frames = []) {
+globalThis.coursePlate = function (id, step, position, frames = [], part) {
   const W=1040,H=428,bg='#0d1928',panel='#142439',grid='#2a4057',mid='#a3b7cc',white='#edf5ff',blue='#89b8ff',mint='#61dfc7',amber='#ffbf82';
   const still=step===undefined, j=still?3:step, p=still?1:position, ramp=x=>1-(1-Math.max(0,Math.min(1,x)))**3;
   const e=ramp(p*3.2), travel=(j+p)/4;
@@ -104,6 +104,72 @@ globalThis.coursePlate = function (id, step, position, frames = []) {
     s+=g(1,m(57,193,'research-audit/SKILL.md',blue,19)+t(57,240,'什么时候用？写综述、查数字',white,21)+t(57,289,'怎么查？读原文，找反例，自己算',mid,20));
     s+=g(2,m(580,193,'get_evidence(paper_id)',mint,19)+t(580,240,'给它论文编号，它就能查笔记',white,21)+t(580,289,'笔记里有页码和原文链接',mid,20));
     s+=g(3,t(38,392,'最后一步',mint,21,600)+line(156,383,197,383,mint)+t(223,392,'它说“职业程序员”。打开论文第 3 页，看看作者请了谁。',white,21));
+  }
+  if(id==='01A'){
+    // The HTML handout can enlarge the two parts separately. The movie reveals each in turn.
+    let top='', bottom='';
+    top+=t(32,40,'GitHub Copilot 能帮我做什么？',white,24,650)+line(32,57,1008,57);
+    top+=rect(32,82,203,93,panel,7,grid)+t(133,117,'我的问题和材料',white,21,600,'middle')+t(133,151,'这四条记录',mid,19,450,'middle');
+    top+=arrow(236,128,294,blue)+rect(306,82,222,93,'#143448',7,'#347c85')+t(417,117,'GitHub Copilot',mint,24,650,'middle')+t(417,151,'AI 编程助手',white,19,500,'middle');
+    top+=path('M528 128H576 M576 84V172',blue,2);
+    [['补全代码','接着写排序函数'],['回答问题','解释这段程序'],['用 Agent 做事','排好清单，再检查']].forEach(([a,b],i)=>{
+      const y=84+i*44, c=i===2?mint:blue;
+      top+=g(i===2?2:1,dot(576,y,c,4)+arrow(578,y,621,c)+t(646,y+7,a,c,21,600)+t(1003,y+7,b,white,20,500,'end'),.36);
+    });
+    bottom+=t(32,241,'Agent 怎样一步步做完？',white,24,650)+t(1003,241,'任务范围　/　只读清单，不删文件',amber,19,500,'end');
+    const boxes=[['读懂要求','按占用从大到小排'],['模型选下一步','先拿到四条记录'],['调用工具','读清单、排序'],['检查结果','条数、顺序都对吗？'],['交给我核对','A → C → B → D']];
+    const xs=[32,248,460,640,865],ws=[180,174,142,189,143];
+    boxes.forEach(([a,b],k)=>{
+      const x=xs[k],w=ws[k],cx=x+w/2,y=310,c=k===4?mint:k===1?blue:white;
+      bottom+=g(k<1?2:k<4?3:4,(k?arrow(xs[k-1]+ws[k-1]+4,y,x-7,k===4?mint:mid):'')+
+       rect(x,266,w,88,panel,6,k===4?'#36776e':grid)+t(cx,301,a,c,21,600,'middle')+t(cx,333,b,k===4?mint:mid,18,500,'middle'),.28);
+    });
+    bottom+=g(4,path('M735 355V377Q735 394 718 394H352Q335 394 335 377V357 M329 364L335 357L341 364',amber,2)+rect(418,373,238,41,bg)+t(537,401,'漏了一条？回去查原因',amber,19,550,'middle'),.28);
+    if(!still&&j===3){
+      const z=482+Math.min(1,p*1.2)*330;
+      bottom+=line(482,349,z,349,mint,3);
+    }
+    s+=part==='copilot'?top:part==='agent'?bottom:'<g id="copilot-overview">'+top+'</g>'+rect(0,200,1040,3,grid)+'<g id="agent-loop">'+bottom+'</g>';
+  }
+  if(id==='05A'){
+    s+=t(35,47,'用 Remotion 做一段 30 秒的建模动画',white,24,630)+t(1003,47,'已有模型和素材　/　今晚 2 小时',amber,20,500,'end')+line(35,68,1005,68);
+    const labels=['画轮廓','转一圈','加厚','磨圆','上釉','看反光'];
+    labels.forEach((v,k)=>{
+      const x=35+164*k,pick=k===2&&(still||j>=1),c=pick?mint:mid;
+      s+=rect(x,87,148,53,pick?'#133b41':panel,6,pick?'#3d9489':grid)+m(x+15,121,'0'+(k+1),c,18)+t(x+96,121,v,pick?mint:white,21,560,'middle');
+      if(pick)s+=path('M431 140V159H335V186',mint,2)+dot(335,187,mint,4);
+    });
+    const thick=still||j>2?1:j===2?ramp((p-.34)*1.85):0;
+    s+=g(1,t(35,194,'第 3 镜最难看清',mint,21,620)+t(35,233,'从瓶口往下看',white,22,600)+t(35,270,'看得出往里加厚吗？',mid,19)+dot(335,235,'#7399ae',57)+dot(335,235,mint,54)+dot(335,235,bg,53-17*thick),.62);
+    s+=g(2,path('M'+(388-17*thick)+' 235H419L443 207H480',mint,1.8)+dot(388-17*thick,235,white,4)+m(440,195,(3*thick).toFixed(1)+' mm',mint,21,'middle')+t(439,277,'俯视示意',mid,16,450,'middle'),.2);
+    s+=line(524,168,524,298)+g(1,t(558,194,'按顺序剪',white,21,600)+t(708,194,'可能剪到一半才发现看不清',mid,19),.38);
+    s+=g(2,t(558,243,'先试 5 秒',mint,21,600)+t(708,243,'先调角度，再配解说和字幕',white,19)+t(558,290,'静音重看，能看清瓶壁加厚的方向吗？',mint,20,550),.33);
+    [[35,120,'15 分钟','试第 3 镜',blue],[176,585,'75 分钟','剪完六镜，配音、上字幕',mint],[767,238,'30 分钟','导出，换台电脑试播',amber]].forEach(([x,w,a,b,c],k)=>{
+      s+=g(k===0?2:3,rect(x,323,w,5,c,2)+t(x+1,362,a,c,20,600)+t(x+1,397,b,white,20,500),.36);
+    });
+  }
+  if(id==='05B'){
+    const agents=[
+      ['搭一个自己的工作台','DSH','插件组合',blue,1],
+      ['在终端里加一个命令','Pi','小工具与扩展',mint,2],
+      ['先看计划，再改文件','OpenCode','Plan / Build',mint,3],
+      ['写个脚本，跑一遍验证','Codex','改代码、跑测试',amber,4],
+      ['按我的方法反复核对','Claude','项目规则与技能',amber,4]
+    ];
+    s+=t(38,49,'同样查论文，我想怎么用？',white,23,600)+t(349,49,'选一个助手',mid,20)+t(1000,49,'怎么接 GitHub Copilot？',mint,21,600,'end')+line(36,72,1004,72);
+    agents.forEach(([a,b,c,color,k],i)=>{
+      const y=110+i*54;
+      if(!still&&j===k)s+=rect(29,y-23,625*e,46,'#1d334c',5);
+      s+=t(38,y+7,a,white,20)+g(k,arrow(268,y,322,color)+t(347,y+7,b,color,21,650)+t(638,y+7,c,mid,18,500,'end'),.5);
+      let dest=[110,191,191,299,299][i];
+      s+=g(k,path('M656 '+y+' C721 '+y+' 701 '+dest+' 765 '+dest,color,1.9)+dot(656,y,color,4),.35);
+    });
+    [[110,'社区插件',blue,1],[191,'选作模型来源',mint,2],[299,'GitHub 上派任务',amber,4]].forEach(([y,a,c,k])=>{
+      s+=g(k,tri(769,y,c)+rect(785,y-23,216,46,panel,6,grid)+t(893,y+7,a,c,21,600,'middle'),.48);
+    });
+    if(!still&&j>=4){
+      s+=line(36,365,1004,365)+g(4,t(38,404,'账号和仓库允许时',amber,20,600)+m(278,404,'GitHub',white,20)+arrow(391,397,463,mid)+m(504,404,'Agents',white,20)+arrow(622,397,694,mid)+t(737,404,'选择 Codex 或 Claude',white,20));
+    } else s+=line(36,365,1004,365)+g(3,t(38,404,'以 OpenCode 为例',mint,20,600)+m(287,404,'/connect',white,20)+arrow(427,397,486,mid)+m(526,404,'GitHub Copilot',white,20)+arrow(745,397,805,mid)+t(839,405,'浏览器授权',white,20),.32);
   }
   if(id===6){
     s+=t(36,52,'允许它执行这一步吗？',white,24,600)+t(1005,52,'权限示例　/　清理电脑',mid,19,500,'end')+line(36,79,1004,79);

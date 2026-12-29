@@ -27,7 +27,7 @@ table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
 thead{background:var(--fog);color:var(--gray)}
 th{height:34px;font-size:12.5px;font-weight:600}
 th,td{padding:0 7px}
-td{height:40px;border-bottom:1px solid var(--line);font-size:14px}
+td{height:32px;border-bottom:1px solid var(--line);font-size:14px}
 td:nth-child(-n+3){white-space:nowrap}
 td:first-child,td:nth-child(3),.num,code,kbd{font-family:Menlo,Consolas,"SFMono-Regular",monospace;font-size:.91em}
 .num{color:var(--teal);margin-right:9px}
@@ -88,13 +88,16 @@ aside{border-top:2px solid var(--ink)}.num{margin-right:5px}
 <thead><tr><th>分钟</th><th>章节</th><th>讲解＋演示</th><th>边做边讲</th></tr></thead>
 <tbody>
 <tr><td>00–04</td><td><span class="num">01</span>电脑快满了，先查哪里？</td><td>4</td><td>导出还差 2 GB。先排序，再看缓存是哪款软件存的。</td></tr>
-<tr><td>04–09</td><td><span class="num">02</span>第一次用，装哪个就够了？</td><td>5</td><td>在 VS Code 里把文件拖进聊天框，先问一句话。</td></tr>
-<tr><td>09–14</td><td><span class="num">03</span>一句话，怎么把事情说清楚？</td><td>5</td><td>还差多少？先看哪张表？原片和聊天记录得留着。</td></tr>
+<tr><td>04–06</td><td><span class="num">01A</span>GitHub Copilot 简介</td><td>2</td><td>上图讲三种用法。下图看少一条时，Agent 怎么回查。</td></tr>
+<tr><td>06–10</td><td><span class="num">02</span>第一次用，装哪个就够了？</td><td>4</td><td>在 VS Code 里把文件拖进聊天框，先问一句话。</td></tr>
+<tr><td>10–14</td><td><span class="num">03</span>一句话，怎么把事情说清楚？</td><td>4</td><td>还差多少？先看哪张表？原片和聊天记录得留着。</td></tr>
 <tr><td>14–18</td><td><span class="num">04</span>换个对话，还要从头讲吗？</td><td>4</td><td>打开 decision.md。上次只列了清单，没删文件。</td></tr>
-<tr class="break"><td>18–23</td><td><span class="num">05</span>怎样让它按我的方法查论文？</td><td>5</td><td>Skill 写下查论文的步骤，MCP 帮它按编号取卡片。</td></tr>
-<tr><td>23–30</td><td><span class="num">06</span>弹出“允许执行”，能点吗？</td><td>5<b>+2</b></td><td>只读清单，拒绝翻下载目录。90 天和 91 天怎么选？</td></tr>
-<tr><td>30–38</td><td><span class="num">07</span>下载了代码，怎么跑起来？</td><td>5<b>+3</b></td><td>回放终端。看 <code>.venv</code>，再看实际跑了几项检查。</td></tr>
-<tr class="break"><td>38–48</td><td><span class="num">08</span>听说新技术更快，值得换吗？</td><td>6<b>+4</b></td><td>换用 WebGPU，魔方能转。只看截图，谁快还难说。</td></tr>
+<tr class="break"><td>18–22</td><td><span class="num">05</span>怎样让它按我的方法查论文？</td><td>4</td><td>Skill 写下查论文的步骤，MCP 帮它按编号取卡片。</td></tr>
+<tr><td>22–25</td><td><span class="num">05A</span>评估与策划</td><td>2<b>+1</b></td><td>先静音放 5 秒，能看清瓶壁加厚吗？再看两小时计划。</td></tr>
+<tr><td>25–28</td><td><span class="num">05B</span>Agent 比较</td><td>2<b>+1</b></td><td>从 DSH、Pi 讲到选模型和派任务的区别。</td></tr>
+<tr><td>28–33</td><td><span class="num">06</span>弹出“允许执行”，能点吗？</td><td>4<b>+1</b></td><td>只读清单，拒绝翻下载目录。90 天和 91 天怎么选？</td></tr>
+<tr><td>33–39</td><td><span class="num">07</span>下载了代码，怎么跑起来？</td><td>4<b>+2</b></td><td>回放终端。看 <code>.venv</code>，再看实际跑了几项检查。</td></tr>
+<tr class="break"><td>39–48</td><td><span class="num">08</span>听说新技术更快，值得换吗？</td><td>5<b>+4</b></td><td>换用 WebGPU，魔方能转。只看截图，谁快还难说。</td></tr>
 <tr><td>48–59</td><td><span class="num">09</span>做个能转、能撤销的魔方</td><td>6<b>+5</b></td><td>拖动视角仍是零步。打乱 16 步，撤销后剩 15 步。</td></tr>
 <tr class="break"><td>59–66</td><td><span class="num">10</span>一条线怎么变成一只瓶子？</td><td>4<b>+3</b></td><td>第 10 秒看瓶口。往里加厚 3 毫米，再把尖边磨圆。</td></tr>
 <tr><td>66–77</td><td><span class="num">11</span>两小时的作业，一小时就能写完？</td><td>6<b>+5</b></td><td>原文测了编程题，没测查资料和写报告。</td></tr>
@@ -105,7 +108,7 @@ aside{border-top:2px solid var(--ink)}.num{margin-right:5px}
 <aside>
 <section>
 <h2>先开清理演示，再开课件</h2>
-<p>关通知。试播 01、11、12，确认音量。回到课件窗口再用下面的键。</p>
+<p>关通知。试播 01、11、12，确认音量。点虚线看图解。G 查术语，Esc 返回。</p>
 <div class="keys"><span><kbd>← →</kbd>翻页</span><span><kbd>F</kbd>全屏</span><span><kbd>N</kbd>讲稿</span><span><kbd>Q</kbd>二维码</span></div>
 </section>
 <section>

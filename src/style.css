@@ -19,3 +19,91 @@ dialog{padding:0;width:min(640px,94vw);border:none;border-radius:12px;color:var(
 .film select{font:inherit;color:var(--ink);padding:6px;border:1px solid var(--line);border-radius:5px;background:#fff;max-width:100%}
 .film button[data-cmd=hd]{padding:5px 10px;background:#e5f0ff;color:#0f4d9e;border-radius:5px}
 @media(max-height:540px){.film .links{padding:8px 16px;font-size:13px}.film .bar{padding-block:4px}.film .bar strong{font-size:14px}}
+
+/* Keep 01A, 05A and 05B beside the original 12 bookmarks. */
+nav a b{min-width:24px}
+nav a{gap:8px}
+@media(min-width:901px) and (max-height:950px){
+  nav h2{margin-block:11px 4px}nav a{min-height:clamp(30px,4.1vh,36px)}
+  .files{padding-block:7px}.files>*{min-height:32px}.brand{padding-block:14px}
+}
+.compare-choices{display:flex;align-items:center;gap:2px;margin-block:0 12px;border-bottom:1px solid #ccd9e6}
+.compare-choices button{font-weight:560;font-size:.94em;padding:5px 18px 8px;color:var(--muted);border-bottom:3px solid transparent}
+.compare-choices button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.compare-choices button:hover{background:#edf5ff}
+main:has(.compare-choices) .diagram{height:clamp(260px,36vh,400px)}
+main:has(.compare-choices) .head{margin-bottom:10px}
+.compare-sheet table{border-collapse:collapse;width:100%;font-size:.93em;line-height:1.5}
+.compare-sheet td,.compare-sheet th{text-align:left;padding:8px 14px;border-bottom:1px solid #dae2eb}
+.compare-sheet th{font-weight:620}
+.compare-sheet thead{background:#13263c;color:#f6fcff}
+.compare-sheet tbody th{font-weight:650;width:18%}
+.compare-sheet small{font-size:12px;display:block;font-weight:400;color:#60768e}
+.compare-sheet td:last-child{width:15%;white-space:nowrap}
+.compare-sheet a{color:var(--blue);font-weight:550}
+.compare-sheet a:hover{text-decoration:underline}
+.compare-sheet p,.agent-routes p{font-size:.9em;color:#425973;margin:11px 0}
+.agent-routes{border:1px solid #cddced;border-radius:8px;overflow:hidden}
+.agent-routes h2{font-size:1.07em;font-weight:610;margin:0;color:white;background:#13263c;padding:13px 22px}
+.agent-routes ol{padding:0 18px 0 45px;margin-block:0;list-style-type:decimal-leading-zero}
+.agent-routes li{padding:13px 12px;font-size:.97em}
+.agent-routes li+li{border-top:1px solid var(--line)}
+.agent-routes li::marker{color:#1c6595;font-family:var(--mono)}
+.agent-routes li b{display:block;margin-bottom:3px;font-weight:630}
+.agent-routes p{padding:11px 22px;margin:0;background:#edf4fb}
+@media(max-width:900px){
+ .controls [data-glossary] span{display:inline}
+}
+@media(max-width:660px){
+ .controls [data-glossary] span{display:none}
+ .compare-choices button{padding-inline:14px}
+ main:has(.compare-choices) .diagram{height:auto}
+ .compare-sheet table,.compare-sheet tbody,.compare-sheet tr,.compare-sheet td,.compare-sheet th{display:block;width:auto!important}
+ .compare-sheet thead{display:none}
+ .compare-sheet th,.compare-sheet td{border:none;padding:2px 0}
+ .compare-sheet tr{padding:8px 0;border-bottom:1px solid var(--line)}
+ .compare-sheet small{display:inline;margin-left:10px}
+ .compare-sheet td:last-child:before{content:'接入 Copilot　';font-size:.95em}
+ .agent-routes ol{padding-inline:35px 4px}
+}
+@media(min-width:901px) and (max-height:850px){
+  main{padding-block:13px 11px}
+  .compare-sheet td,.compare-sheet th{padding:5px 10px}
+  .compare-sheet p,.agent-routes p{margin-block:7px}
+  .agent-routes li{padding:8px 10px}
+  .agent-routes p{padding:6px 22px}
+  .agent-routes h2{padding:8px 22px}
+  main:has(.compare-choices) .check{margin-top:10px}
+  main:has(.compare-choices) .check dl>div{padding-block:5px}
+}
+@media(min-width:901px) and (max-height:750px){
+  main:has(.compare-choices) .check h2{padding-bottom:3px}
+  .agent-routes li{padding-block:6px}
+  main:has(.compare-choices) .compare-sheet small{display:none}
+}
+.diagram-pair{display:grid;grid-template-rows:200fr 225fr;gap:2px;background:#30465d;height:clamp(292px,43vh,490px);max-height:calc(var(--width)*.412)}
+.diagram-pair .diagram{min-height:0;height:100%;aspect-ratio:auto;background:#0d1928;max-height:none}
+.diagram-pair .diagram:hover{outline:1px solid #65cdbe;outline-offset:-2px}
+@media(max-width:1180px){.diagram-pair{height:auto;aspect-ratio:1040/428}}
+@media(min-width:901px) and (max-height:800px){nav a{min-height:31px}nav h2{margin:11px 10px 4px}.diagram-pair{height:41vh}}
+nav a b{min-width:2em}
+figcaption .caption-text{color:#d5e0ea;letter-spacing:0}
+figcaption button.term-ref{color:#a9d5ff;border-color:#91bae1}
+figcaption button.term-ref:hover,figcaption button.term-ref:focus-visible{color:white;background:#22416c}
+@media(min-width:901px) and (max-width:1180px){
+ :root{--rail:216px;--pad:18px}
+ .brand{padding-inline:11px;gap:8px}
+ nav a{font-size:13.5px;padding-inline:8px;gap:6px}
+ .refs{gap:10px 15px}
+ .check dl>div{grid-template-columns:31% auto}
+}
+@media(min-width:901px) and (max-width:1180px) and (max-height:820px){
+ :root{--unit:14px}
+ main{padding-block:10px}.head{margin-bottom:10px}
+ .diagram,.diagram-pair{height:36vh;aspect-ratio:auto}
+ main:has(.compare-choices) .diagram{height:33vh}
+ .check{margin-top:11px}.check dl>div{padding-block:5px}
+ .compare-sheet th,.compare-sheet td{padding:4px 7px}
+ .agent-routes p,.agent-routes h2{padding-block:4px}.agent-routes li{padding:6px}
+ .agent-routes ol{gap:5px}
+}
