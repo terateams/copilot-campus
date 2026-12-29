@@ -17,7 +17,7 @@ function openPanel(title,html,kind=''){
 dialog.addEventListener('close',()=>{if(!dialog.open)body.replaceChildren()})
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}})
 function play(id){
- const title=({seats:'20 秒样片 · 无声',terminal:'终端实测回放 · 40 秒 · 无声',mcp:'工具调用实测 · 回放最后 10 秒 · 无声',course:'GitHub Copilot · 全课精讲'})[id]||chapters[Number(id)-1]
+ const title=({copilot:'两次 Copilot CLI 实测问答 · 36 秒 · 无声',seats:'20 秒样片 · 无声',terminal:'终端实测回放 · 40 秒 · 无声',mcp:'工具调用实测 · 回放最后 10 秒 · 无声',course:'GitHub Copilot · 全课精讲'})[id]||chapters[Number(id)-1]
  const src='media/'+(id==='mcp'?'terminal':id)+'.mp4'
  openPanel(title,'<video controls playsinline autoplay preload="auto" aria-label="'+title+'" src="'+src+(id==='mcp'?'#t=30':'')+'"></video>','movie')
  const v=$('video');v.onerror=()=>{body.innerHTML='<div class="pane">当前浏览器无法播放，请用系统播放器打开 '+link(src,'本地视频')+'。离线使用时请解压整个课程包。</div>'}
@@ -25,7 +25,7 @@ function play(id){
 function share(){openPanel('扫码取课　/　TeraTeams','<div class="qr"><img src="media/repo.png" alt="课程公开仓库二维码"><strong>GitHub Copilot · 全套课件</strong><a target="_blank" rel="noopener" href="'+repo+'">github.com/terateams/copilot-campus</a><p class="sub">打开仓库首页，点「在线课件」或「离线下载」。</p></div>')}
 function library(){
  const links=[['guide/讲台速查.pdf','讲台速查 · 一页 A4'],['guide/教师手册.html','教师手册 · 90 分钟流程与 45 分钟备选'],['guide/安装与排错.html','学生上手单 · 三端安装与排错'],['lab/README.html','实验手册 · 报名程序、Skill 与 MCP'],['lab/acceptance.html','八项验收记录'],['research/index.html','论文核查 · 四题挑战'],['video/script.txt','精讲旁白原稿'],[repo,'GitHub · 源码和离线下载']]
- openPanel('课程资料包',group(clip('course','全课精讲 07:46'),clip('terminal','终端 00:40'),clip('seats','样片 00:20'))+links.map(([path,t])=>'<a class="rsrc" href="'+path+'" target="_blank" rel="noopener">'+t+'</a>').join(''))
+ openPanel('课程资料包',group(clip('course','全课精讲 07:46'),clip('copilot','CLI 00:36'),clip('terminal','终端 00:40'),clip('seats','样片 00:20'))+links.map(([path,t])=>'<a class="rsrc" href="'+path+'" target="_blank" rel="noopener">'+t+'</a>').join(''))
 }
 function selectBtn(name,value){all('[data-action="'+name+'"]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.val==String(value)))}
 function choose(n){vote=n;selectBtn('vote',n);$('#picked').textContent=vote?'你选了 '+n+' 把。和身边选了不同数字的同学交换理由。':'举手表决或在本机选择，不上传个人答案。'}

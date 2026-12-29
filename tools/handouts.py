@@ -11,17 +11,18 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
 """
-for name in ['guide/安装与排错','guide/教师手册','lab/README','lab/acceptance','research/evidence','research/answer','research/README']:
+for name in ['guide/安装与排错','guide/教师手册','lab/README','lab/acceptance','research/evidence','research/answer','research/README','lab/copilot/README']:
  path=Path(name+'.md')
+ root='../'*name.count('/')
  doc=markdown.markdown(path.read_text(),extensions=['tables','fenced_code','sane_lists'])
  def replace(m):
   href=m[1]
   clean=href.split('#')[0]
-  if clean.startswith('http') or clean.endswith('SKILL.md') or not clean.endswith('.md'):return m[0]
+  if clean.startswith('http') or '.github/' in clean or not clean.endswith('.md'):return m[0]
   if (path.parent/clean).with_suffix('.html').exists() or (path.parent/clean).is_file():return 'href="'+href.replace('.md','.html')+'"'
   return m[0]
  doc=re.sub(r'href="([^"]+)"',replace,doc).replace('<table>','<div><table>').replace('</table>','</table></div>')
  title=html.escape(path.read_text().splitlines()[0].strip('# '))
- path.with_suffix('.html').write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><article><a class="top" href="../index.html">← GitHub Copilot　/　大学实作课</a>{doc}</article></html>')
+ path.with_suffix('.html').write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><article><a class="top" href="{root}index.html">← GitHub Copilot　/　大学实作课</a>{doc}</article></html>')
 p=Path('src/lessons.js')
 p.write_text(p.read_text().split('const skillText=')[0]+'const skillText='+json.dumps(Path('.github/skills/check-signups/SKILL.md').read_text(),ensure_ascii=False)+'\n')

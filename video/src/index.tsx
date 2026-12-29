@@ -1,3 +1,4 @@
+import {Cli} from './Cli'
 import React from 'react'
 import {AbsoluteFill,Sequence,Composition,registerRoot,useCurrentFrame,staticFile} from 'remotion'
 import {Audio} from '@remotion/media'
@@ -27,6 +28,7 @@ const base={fps:30,width:1920,height:1080}
 const Root=()=> <>
  <Composition id="Course" component={Lesson} {...base} durationInFrames={shots.reduce((a,b)=>a+b.n,0)} defaultProps={{chapter:0}}/>
  {cuts.map(([,n],i)=><Composition id={'Lesson-'+num(i)} key={i} component={Lesson} durationInFrames={n} {...base} defaultProps={{chapter:i+1}}/>)}
+ <Composition id="CopilotReplay" component={Cli} {...base} durationInFrames={1080}/>
  <Composition id="Seats" component={Pocket} {...base} durationInFrames={600}/>
 </>
 registerRoot(Root)

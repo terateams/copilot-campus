@@ -24,6 +24,10 @@
 | 73–85 | 倒推[20 秒分镜](media/seats.mp4)，给组会留出路程 | 一张可执行的时间表 |
 | 85–90 | 同桌交叉验收 | 一份个人任务单 |
 
+## 真实问答里的一个小陷阱
+
+播放[36 秒 Copilot CLI 问答回放](media/copilot.mp4)。暂停在第 10 秒，请同桌找出提示词里泄露答案的地方。仓库保留了[两轮请求、原始回答和复现命令](lab/copilot/README.md)。两轮只提交模拟数据。问题里少一个词，判断结果的方式会有什么变化？
+
 ## 先让一个测试失败
 
 在解压后的项目根目录运行。Windows 可以把 `python3` 换成 `py -3`。先运行第一条，保留结果，再分别执行后两条。
@@ -38,7 +42,7 @@ python3 lab/check_sql.py
 
 ## 视频、源码与资料
 
-[全课精讲 07:46](media/course.mp4)覆盖 12 个主题，配中文合成旁白与画内字幕。[独立字幕](media/course.srt)按旁白段落估时，可继续编辑。[分章短片](media/)每段 33–43 秒。[终端回放](media/terminal.mp4)和[座位样片](media/seats.mp4)为无声课堂演示。回放使用本地实测输出，输入动画和停顿按讲解节奏重排。产品操作通过文字和动画讲解。
+[全课精讲 07:46](media/course.mp4)覆盖 12 个主题，配中文合成旁白与画内字幕。[独立字幕](media/course.srt)按旁白段落估时，可继续编辑。[分章短片](media/)每段 33–43 秒。[CLI 问答](media/copilot.mp4)、[终端回放](media/terminal.mp4)和[座位样片](media/seats.mp4)为无声课堂演示。回放使用本地实测输出，输入动画和停顿按讲解节奏重排。产品操作通过文字和动画讲解。
 
 - [Remotion 源码与重制方法](video/README.md)　·　[逐段旁白](video/script.txt)　·　[两篇原始研究的证据卡](research/evidence.md)
 - 编辑课程正文用 `src/lessons.js`，交互用 `src/app.js`，样式用 `src/style.css`。课件是纯静态网站，无需构建。修改讲义 Markdown 或 Skill 后，在隔离环境安装 Python 的 `markdown` 包，回到项目根目录运行 `python3 tools/handouts.py` 同步离线版。

@@ -1,0 +1,5 @@
+{
+  "table": "student_id,status\nS01,ACTIVE\nS02,ACTIVE\nS03,CANCELLED\nS02,ACTIVE\n,ACTIVE\nS04,ACTIVE\nS05,ACTIVE\nS06,ACTIVE",
+  "first": "有效报名人数：5人。  \n不计入第3行取消、第4行重复、第5行编号空。  \n不能推断实际到场、身份真实性或候补情况。",
+  "second": "有效报名总数：5。排除：第3行状态为CANCELLED；第4行与第2行S02重复；第5行编号去空后为空。仅据此表无法推断到场率。"
+}

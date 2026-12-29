@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两次真实的 GitHub Copilot CLI 问答</title><style>
+*{box-sizing:border-box} body{background:#fbf9f1;color:#152541;font:18px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
+article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:2.05em}h2{margin-top:1.65em;padding-top:.9em;border-top:2px solid #182440}h3{color:#244ccc}
+a{color:#184acc;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:6px solid #244fe7;padding:.65em 1.1em;background:#e5edff;margin:1em 0}
+pre{border-radius:12px;padding:1em 1.4em;white-space:pre-wrap;background:#142440;color:#fff;line-height:1.55;overflow-wrap:anywhere}
+code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#e1e9fe}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
+@media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
+@media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　大学实作课</a><h1>两次真实的 GitHub Copilot CLI 问答</h1>
+<p>先看<a href="../../media/copilot.mp4">36 秒回放</a>。只给同桌看<a href="question.txt">第一轮提问</a>，圈出一个可能会影响回答的词。再看<a href="output.txt">第一轮原始回答</a>。哪些信息来自文件，哪些可能来自你的暗示？</p>
+<h2>第二轮，撤掉暗示</h2>
+<p>两轮实验都使用同一张 8 行合成报名表。每次都开全新的 CLI 请求，把问题和 CSV 作为一段纯文本输入，不给它执行命令的权限。第一轮要求解释“不计入的三条数据”，无意中告诉了模型该排除几条。第二轮撤掉这个数量，明确数据行编号，放宽行数限制，保留同样的计数规则。对照<a href="blind.txt">第二轮提问</a>和<a href="blind-output.txt">原始回答</a>。</p>
+<p>两次均答 5，第二次还指出第 4 行与第 2 行重复。两轮的措辞和输出格式一起变化，不能把差异都归因于一个词。再次提问也没有换算法。最后用 <a href="../check_sql.py">SQL</a> 复算，或请没看过回答的人手算。</p>
+<h2>复现</h2>
+<p>课堂记录使用 GitHub Copilot CLI 0.0.422。macOS 或 Linux 已安装并登录后，在项目根目录运行下列命令。CLI 需要网络，按账号计划计量。不希望使用在线额度时直接阅读原始记录。不同版本可先看 <code>copilot --help</code>，或在新对话中粘贴上述两个文本文件。</p>
+<pre><code class="language-sh">copilot --no-custom-instructions --no-auto-update --disable-builtin-mcps --available-tools --no-ask-user --no-color -s -p &quot;$(cat lab/copilot/question.txt)&quot;
+copilot --no-custom-instructions --no-auto-update --disable-builtin-mcps --available-tools --no-ask-user --no-color -s -p &quot;$(cat lab/copilot/blind.txt)&quot;
+</code></pre>
+<p>影片是对两次原始问答的动画回放。按阅读速度重排，保留回答原文，只突出提示词中需要讨论的句子，不展示登录、个人路径和账户信息。一次记录不能保证下次会返回相同措辞。</p></article></html>
