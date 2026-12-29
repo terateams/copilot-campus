@@ -7,7 +7,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
 </style><article><a class="top" href="../index.html">← GitHub Copilot　/　大学实作课</a><h1>用 Remotion 重做这节课</h1>
-<p>本目录是能独立预览的 Remotion 4 工程。已生成的影片放在上一级 <a href="../media">media</a>。只想看课可以直接播放。编辑建议 Node.js 22.13+ 或 24，安装依赖和浏览器首次运行需要网络。请使用带简体中文字体的系统。</p>
+<p>本目录是能独立预览的 Remotion 4 工程。已生成的影片放在上一级 <a href="../media/course.mp4">media/course.mp4</a>。只想看课可以直接播放。编辑建议 Node.js 22.13+ 或 24，安装依赖和浏览器首次运行需要网络。请使用带简体中文字体的系统。</p>
 <p>在仓库根目录运行以下命令。</p>
 <pre><code class="language-sh">cd video
 npm ci
@@ -20,7 +20,7 @@ npx remotion render src/index.tsx Seats ../media/seats.mp4
 <h2>对照文件编辑</h2>
 <ul>
 <li><a href="src/boards.ts">boards.ts</a> 存 48 个镜头的标题和展示数据。<a href="src/Visual.tsx">Visual.tsx</a> 驱动图表、文字、终端与时间轴。<a href="src/Seats.tsx">Seats.tsx</a> 是可拆用的座位演示。<a href="src/index.tsx">index.tsx</a> 注册所有合成。</li>
-<li><a href="script.txt">script.txt</a> 每个非空行对应一段旁白，四段一章。<a href="public/voice/">voice</a> 是 48 段已生成的 Qwen3-TTS CustomVoice · Serena 中文语音。改稿后替换同名 MP3，保持顺序与 48 段总数。无需下载模型就能使用现有配音。</li>
+<li><a href="script.txt">script.txt</a> 每个非空行对应一段旁白，四段一章。<a href="public/voice/00.mp3">voice/00.mp3</a> 是 48 段已生成的 Qwen3-TTS CustomVoice · Serena 中文语音。改稿后替换同名 MP3，保持顺序与 48 段总数。无需下载模型就能使用现有配音。</li>
 <li>在本目录运行 <code>python3 timing.py</code>，用 FFprobe 读取每个片段，重建帧号、字幕和切分点。画内字幕按句子长度近似分配，重要术语建议试听调整。全片与分章同步导出用 <code>python3 export.py</code>，需要 FFmpeg、FFprobe 和可用的 H.264 编码器。导出会替换同名影片，编辑前可另留副本。</li>
 <li>时长有变化时，同步课件中显示的章节秒数和全片时间。输出后验证 1080p、音轨、读数、字幕和末帧，并用教室设备试播。<a href="src/Cli.tsx">CLI 问答回放</a>读取 <a href="src/cli.json">cli.json</a> 里保存的模拟数据和两次原始回复，提示词使用摘录。<a href="../lab/replay/README.html">终端实测回放</a> 另行制作。</li>
 </ul>

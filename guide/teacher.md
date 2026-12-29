@@ -2,7 +2,7 @@
 
 **90 分钟时段，主讲 60 分钟，另留 30 分钟机动。** 每章只讲一个重点，配一个例子。现场只操作 VS Code，其他内容用课件和短片展示。学生听讲即可，无需注册、安装或带电脑。
 
-[在线课件](https://terateams.github.io/copilot-campus/)　·　[离线下载](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip)　·　[单页讲台速查](讲台速查.pdf)　·　[课程仓库](https://github.com/terateams/copilot-campus)
+[在线课件](https://terateams.github.io/copilot-campus/)　·　[离线下载](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip)　·　[单页讲台速查](lectern.pdf)　·　[课程仓库](https://github.com/terateams/copilot-campus)
 
 ## 上台前
 
@@ -49,7 +49,7 @@
 
 主讲结束即可收课。需要延长时，任选一段由教师展示，也可把时间留给设备切换和休息。
 
-- **最多 10 分钟**　放大[安装与排错](安装与排错.md)，只讲学生认证和账号切换。
+- **最多 10 分钟**　放大[安装与排错](setup.md)，只讲学生认证和账号切换。
 - **最多 10 分钟**　展示[论文证据卡](../research/evidence.md)中 B 的图 1，区分事后自估节省 20% 与按任务用时估计增加 19%。
 - **最多 10 分钟**　打开[验收矩阵](../lab/acceptance.md)，用空表解释为什么直接返回 5 也能偶然通过一个样本。
 

@@ -1,6 +1,6 @@
 # GitHub Copilot 大学实作课
 
-**[在线课件](https://terateams.github.io/copilot-campus/)　·　[离线下载 ZIP](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip)　·　[教师手册](guide/教师手册.md)　·　[一页讲台速查 PDF](guide/讲台速查.pdf)**
+**[在线课件](https://terateams.github.io/copilot-campus/)　·　[离线下载 ZIP](https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip)　·　[教师手册](guide/teacher.md)　·　[一页讲台速查 PDF](guide/lectern.pdf)**
 
 GitHub Copilot 是一款 AI 编程助手。这里用一次 VS Code 演示，讲清怎样补全代码、提问和检查结果，再用论文、软件、视频和日程四个场景展示实际用法。
 
@@ -9,7 +9,7 @@ GitHub Copilot 是一款 AI 编程助手。这里用一次 VS Code 演示，讲�
 - **课堂演示**　直接打开在线课件，或完整解压 ZIP 后双击根目录的 `index.html`。推荐从本地讲课。学生听课无需登录或安装软件。
 - **快捷键**　**← →** 换章，**F** 全屏，**N** 查看讲师提示，**Q** 展示仓库二维码，**Esc** 关闭弹层。讲师提示会显示在投影上。
 - **网络备用**　现场仅需演示一次 VS Code 的只读提问。响应较慢时可以直接播放[两次真实 CLI 问答](media/copilot.mp4)。其他短片已随课件保存。
-- **课后自学**　[学生权益与三端安装](guide/安装与排错.md)　·　[报名实验和 Skill、MCP](lab/README.md)　·　[两篇真实论文的核查练习](research/README.md)。在线使用 Copilot 需要账号和网络，课堂数据均为合成样本。
+- **课后自学**　[学生权益与三端安装](guide/setup.md)　·　[报名实验和 Skill、MCP](lab/README.md)　·　[两篇真实论文的核查练习](research/README.md)。在线使用 Copilot 需要账号和网络，课堂数据均为合成样本。
 
 ## 课堂路线
 

@@ -24,7 +24,7 @@ function play(id){
 }
 function share(){openPanel('扫码取课　/　TeraTeams','<div class="qr"><img src="media/repo.png" alt="课程公开仓库二维码"><strong>GitHub Copilot · 全套课件</strong><a target="_blank" rel="noopener" href="'+repo+'">github.com/terateams/copilot-campus</a><p class="sub">打开仓库首页，点「在线课件」或「离线下载」。</p></div>')}
 function library(){
- const links=[['guide/讲台速查.pdf','讲台速查 · 一页 A4'],['guide/教师手册.html','教师手册 · 60 分钟主讲与机动安排'],['guide/安装与排错.html','学生上手单 · 三端安装与排错'],['lab/README.html','实验手册 · 报名程序、Skill 与 MCP'],['lab/acceptance.html','八项验收记录'],['research/index.html','论文核查 · 四题挑战'],['video/script.txt','精讲旁白原稿'],[repo,'GitHub · 源码和离线下载']]
+ const links=[['guide/lectern.pdf','讲台速查 · 一页 A4'],['guide/teacher.html','教师手册 · 60 分钟主讲与机动安排'],['guide/setup.html','学生上手单 · 三端安装与排错'],['lab/README.html','实验手册 · 报名程序、Skill 与 MCP'],['lab/acceptance.html','八项验收记录'],['research/index.html','论文核查 · 四题挑战'],['video/script.txt','精讲旁白原稿'],[repo,'GitHub · 源码和离线下载']]
  openPanel('课程资料包',group(clip('course','全课精讲 08:06'),clip('copilot','CLI 00:36'),clip('terminal','终端 00:40'),clip('seats','样片 00:20'))+links.map(([path,t])=>'<a class="rsrc" href="'+path+'" target="_blank" rel="noopener">'+t+'</a>').join(''))
 }
 function selectBtn(name,value){all('[data-action="'+name+'"]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.val==String(value)))}
@@ -87,7 +87,7 @@ function render(){
 const actions={
  menu:toggleMenu,share,full,library,close:()=>dialog.close(),prev,next,clip:()=>play(pad(index+1)),movie:play,
  theme:()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='night'?'day':'night';try{localStorage.setItem('campus-theme',root.dataset.theme)}catch{}},
- notes:()=>openPanel('讲师提示　/　'+chapters[index],'<div class="eyebrow">第 '+before(index)+'–'+before(index+1)+' 分钟　·　'+mins[index]+' 分钟</div><p>'+notes[index]+'</p><hr><small>← → 换章　F 全屏　Q 二维码　N 提示　Esc 关闭</small><p>'+link('guide/教师手册.html','完整教师手册')+'</p>'),
+ notes:()=>openPanel('讲师提示　/　'+chapters[index],'<div class="eyebrow">第 '+before(index)+'–'+before(index+1)+' 分钟　·　'+mins[index]+' 分钟</div><p>'+notes[index]+'</p><hr><small>← → 换章　F 全屏　Q 二维码　N 提示　Esc 关闭</small><p>'+link('guide/teacher.html','完整教师手册')+'</p>'),
  rawInput:()=>openPanel('lab/signups.csv · 模拟数据',code('student_id,status\nS01,ACTIVE\nS02,ACTIVE\nS03,CANCELLED\nS02,ACTIVE\n,ACTIVE\nS04,ACTIVE\nS05,ACTIVE\nS06,ACTIVE')),
  sample:()=>openPanel('自习室 · 报名表',sample()),run:n=>run(+n),variant:n=>variant(+n),copy:(_,el)=>copy(el),
  matrix:()=>{openPanel('八项验收记录',group(...['旧程序','参考实现','恒定返回值'].map((s,i)=>act('run',s,'outline',i)))+'<div id="matrix" style="margin-top:18px"></div>');run(0)},
