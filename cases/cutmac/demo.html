@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频作业今晚要交，导出还差 2 GB · CutMac 课堂示例</title>
+<style>
+:root{--ink:#132438;--muted:#53667c;--line:#dae2eb;--blue:#185ab8;--teal:#006d66;--gap:clamp(14px,2.6vh,28px);--sheet:min(1120px,92%);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:clamp(16px,1.34vw,20px)/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}a,button{font:inherit;cursor:pointer;text-decoration:none;color:var(--blue)}a:hover{text-decoration:underline}:focus-visible{outline:3px solid #518dfa;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+nav,main{width:var(--sheet);margin:auto}
+nav,.head,.steps,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{height:clamp(48px,7.4vh,68px);font-size:.83em;color:var(--muted)}
+nav a{font-weight:600}nav i{font-style:normal;padding-inline:12px;color:#94a3b5}
+main{padding-block:calc(var(--gap) * 1.35) var(--gap)}
+h1{font-size:clamp(26px,2.45vw,38px);font-weight:670;line-height:1.3;letter-spacing:-.6px}
+h1 span{color:#ab4c13;white-space:nowrap}
+.steps{flex:none}
+button{border:0;font-size:.94em;padding:10px 19px;border-radius:7px;color:#fff;background:var(--blue);font-weight:560;min-width:8.2em;line-height:1.45}
+button:hover{background:#114a9b}
+#step{font-size:.85em;font-weight:550;color:var(--muted);letter-spacing:.06em}
+.ask{margin:var(--gap) 0;display:flex;align-items:baseline;gap:19px;border-left:3px solid #367bd6;background:#eff5fe;padding:14px 20px}
+.ask b{white-space:nowrap;color:#184f93;font-weight:600}
+.list{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:18% 15% 38% 29%;align-items:center;min-height:clamp(64px,9.3vh,99px);border-top:1px solid var(--line)}
+.row>*{padding:7px 12px}
+.cols{color:var(--muted);font-size:.85em;border-top:none;min-height:42px;font-weight:520}
+.name{display:flex;align-items:center;gap:15px;font-weight:590}
+.id{font:500 .9em/1.6 ui-monospace,Menlo,monospace;color:#697d95}
+.age{color:#394c62}
+.meter{display:grid;align-items:center;grid-template-columns:1fr 5.4em;text-align:right;font-weight:560}
+.track{position:relative;display:block}
+.track::after{content:'';position:absolute;top:50%;height:clamp(64px,9.3vh,99px);left:62.5%;transform:translateY(-50%);border-left:2px dotted #b85a21}
+.line{height:1em;background:#becddd;border-radius:2px;width:var(--size)}
+.cols .meter{grid-template-columns:1fr 6.353em;text-align:left;font-weight:inherit}
+.scale{display:block;position:relative}
+.scale span{position:absolute;left:62.5%;transform:translateX(-50%);color:#a54610;font-weight:560;white-space:nowrap}
+.note{color:#364d65}
+[data-stage="1"] .age,[data-stage="2"] .age{color:var(--muted)}
+[data-stage="1"] #itemA .line,[data-stage="2"] #itemA .line{background:#2066c9}
+[data-stage="2"] #itemA{background:#eff5fe}
+[data-stage="2"] #itemA .note,[data-stage="2"] #itemA .meter{color:#114c9e;font-weight:600}
+footer{margin-top:var(--gap);align-items:flex-start}
+footer h2{font-size:1.09em;font-weight:610;line-height:1.5}
+footer p{color:var(--muted);margin-top:5px;font-size:.94em}
+.saved{flex:none;padding-left:24px;border-left:1px solid var(--line);text-align:right;display:flex;flex-direction:column;color:var(--muted);font-size:.85em}
+.saved b{color:var(--teal);font-size:1.55em;line-height:1.32}
+@media(max-width:975px){.row{grid-template-columns:19% 15% 33% 33%}.row>*{padding-inline:7px}.name{gap:8px}.meter{grid-template-columns:1fr 4.6em}.cols .meter{grid-template-columns:1fr 5.412em}.cols .meter .scale span{font-size:.92em}.ask{gap:12px;padding:12px 14px}}
+@media(max-width:790px){
+:root{--gap:16px}
+nav{font-size:13px;gap:6px;height:45px}nav i{padding-inline:6px}nav .course{display:none}
+main{padding-top:16px}.head{flex-wrap:wrap;gap:12px}h1{font-size:23px;letter-spacing:0}.steps{width:100%;justify-content:flex-start;flex-direction:row-reverse}.steps:after{content:"橙色虚线为 2 GB";font-size:12px;color:#a54610;margin-right:auto}button{padding:8px 16px;font-size:15px}
+.ask{display:block;font-size:15px;padding:10px 13px}.ask b{display:inline-block;margin-right:8px}
+.cols{display:none}.row:not(.cols){grid-template-columns:auto 1fr;min-height:0;padding:10px 8px;row-gap:4px;column-gap:5px}.row>*{padding:0}
+.name{grid-column:1}.age{font-size:13px;justify-self:end}.age:before{content:'上次修改于 '}.age:after{content:'前'}
+.meter,.note{grid-column:1/-1}.track::after{height:22px}.line{height:.78em}.note{font-size:14px}
+footer{gap:10px}footer h2{font-size:16px}footer p{font-size:14px}.saved{padding-left:10px;font-size:13px}
+}
+@media(max-width:380px){.steps{gap:8px}button{min-width:7em;padding-inline:10px}nav{font-size:12px}nav i{padding-inline:2px}.name{font-size:15px}.age{font-size:12px}}
+</style>
+</head>
+<body data-stage="0">
+<header>
+  <nav>
+    <div><a href="../../index.html#01">← <span class="course">GitHub Copilot </span>课件</a><i>/</i>CutMac</div>
+    <span>课堂模拟 · 不读取电脑文件</span>
+  </nav>
+</header>
+<main>
+  <div class="head">
+    <h1>视频作业今晚要交，导出<span>还差 2 GB</span></h1>
+    <div class="steps"><span id="step">1 / 3</span><button type="button" id="next">按占用排序</button></div>
+  </div>
+  <div class="ask"><b>我会这样问 Copilot</b><p>只看这四条记录。按占用从大到小排一下，告诉我先查哪项。别删文件。</p></div>
+  <section class="list" aria-label="四条模拟记录">
+    <div class="row cols" aria-hidden="true">
+      <div>文件类型</div><div>距上次修改</div>
+      <div class="meter"><span class="scale">占用空间<span>2 GB</span></span></div>
+      <div id="detail">这些文件有什么用？</div>
+    </div>
+    <div id="files"></div>
+  </section>
+  <footer aria-live="polite">
+    <div><h2 id="summary"></h2><p id="reason"></p></div>
+    <div class="saved">实际腾出<b>0 GB</b></div>
+  </footer>
+</main>
+<script>
+'use strict';
+// 内嵌 inventory.json 的四条样本，双击本页即可离线演示。
+const inventory = [
+  {"id":"A", "type":"缓存", "days":120, "gb":3.2},
+  {"id":"B", "type":"日志", "days":32,  "gb":0.6},
+  {"id":"C", "type":"会话", "days":210, "gb":1.8},
+  {"id":"D", "type":"配置", "days":180, "gb":0.1}
+];
+const notes = {
+  A:['缓存','软件暂时存下来的数据','先核对，能重新生成吗？'],
+  B:['日志','软件运行时留下的记录','先留着，排查报错时用得上'],
+  C:['聊天记录','以前的对话和附件','保留，可能有老师的修改意见'],
+  D:['软件配置','自己改过的设置','保留，免得重新设置']
+};
+const stages=[
+  ['按占用排序','最久没动过的是聊天记录。','但最久没动的文件，未必最占地方。'],
+  ['查看建议','只有缓存这一项超过了 2 GB。','先查清这 3.2 GB 是哪个软件留下的。'],
+  ['重新演示','找到 3.2 GB，怎么还差 2 GB？','我们只列了清单。还得确认缓存能重新生成、没有软件在用，再决定删不删。']
+];
+const byId = id => document.getElementById(id);
+let stage=0;
+for(const {id,days,gb} of inventory){
+  const row=document.createElement('div');
+  row.id='item'+id;row.className='row';
+  row.innerHTML='<div class="name"><span class="id">'+id+'</span>'+notes[id][0]+'</div>'+
+    '<div class="age">'+days+' 天</div><div class="meter"><div class="track"><div class="line"></div></div>'+gb.toFixed(1)+' GB</div><div class="note"></div>';
+  row.style.setProperty('--size',(gb/Math.max(...inventory.map(x=>x.gb))*100)+'%');
+  byId('files').append(row);
+}
+function show(index){
+  stage=index;
+  const rows=Array.from(byId('files').children);
+  const old=rows.map(row=>row.getBoundingClientRect().top);
+  document.body.dataset.stage=stage;
+  const items=stage?[...inventory].sort((a,b)=>b.gb-a.gb):inventory;
+  for(const {id} of items){
+    const row=byId('item'+id);
+    row.querySelector('.note').textContent=notes[id][stage===2?2:1];
+    byId('files').append(row);
+  }
+  byId('detail').textContent=stage===2?'我会怎么处理？':'这些文件有什么用？';
+  byId('step').textContent=(stage+1)+' / 3';
+  [byId('next').textContent,byId('summary').textContent,byId('reason').textContent]=stages[stage];
+  if(stage===1 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    rows.forEach((row,i)=>{
+      const shift=old[i]-row.getBoundingClientRect().top;
+      if(shift && row.animate) row.animate([{transform:'translateY('+shift+'px)'},{transform:'translateY(0)'}],{duration:390,easing:'ease-out'});
+    });
+  }
+}
+byId('next').addEventListener('click',()=>show((stage+1)%3));
+document.addEventListener('keydown',e=>{
+  if(e.repeat || e.altKey || e.metaKey || e.ctrlKey) return;
+  if(e.key==='ArrowRight' && stage<2)show(stage+1);
+  if(e.key==='ArrowLeft' && stage>0)show(stage-1);
+});
+show(0);
+</script>
+</body>
+</html>

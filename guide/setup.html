@@ -7,20 +7,19 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
 </style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>第一次用 GitHub Copilot</h1>
-<p><strong>第一次用，装 VS Code 就够了。</strong> 下面拿课堂上的魔方试一次。你可以先玩，再让 Copilot 指给你看，哪几行代码能发现按钮坏了。</p>
-<h2>先把魔方打开</h2>
-<p><a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载课程 ZIP</a>，完整解压。双击 <code>cases/cube/index.html</code>，点一下右侧的 <strong>R</strong>，看正面最右一列怎么动。等它停下，再点三次，每次都等它转完。第四次回到了原样。</p>
-<p>没带电脑可以先看<a href="../media/09.mp4">课堂短片</a>。<a href="https://terateams.github.io/copilot-campus/">在线课件</a> · <a href="https://github.com/terateams/copilot-campus">课程仓库</a></p>
+<p>今晚要交视频作业，点了“导出”，电脑提示还差 2 GB。先<a href="../cases/cutmac/demo.html">打开清理电脑的课堂演示</a>，看看哪几项最占地方。演示只用四条模拟记录，不会碰你电脑里的文件。</p>
+<p><strong>第一次用 Copilot，装 VS Code 就够了。</strong> <a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载课程 ZIP</a>，完整解压。想再看一次演示，双击 <code>cases/cutmac/demo.html</code> 就能打开。</p>
+<p><a href="../media/01.mp4">开场短片</a> · <a href="https://terateams.github.io/copilot-campus/">在线课件</a> · <a href="https://github.com/terateams/copilot-campus">课程仓库</a></p>
 <h2>打开同一个文件夹，问一句话</h2>
 <ol>
 <li><a href="https://github.com/signup">注册或登录 GitHub</a>，先用有用量限制的 <a href="https://github.com/github-copilot/free_signup">Copilot Free</a>。</li>
 <li><a href="https://code.visualstudio.com/download">下载 VS Code</a>。从 <a href="https://code.visualstudio.com/updates/v1_116">1.116 版</a>起，标准版已带 Copilot Chat。点底部的 Copilot 图标，用刚才的账号<a href="https://code.visualstudio.com/docs/setup/copilot/">登录</a>。</li>
-<li>点 <strong>文件 → 打开文件夹</strong>，选刚解压出来、里面有 <code>cases</code> 的那一层。打开左侧的 <code>cases/cube/src/logic.test.js</code>，把它拖进聊天框，发送下面这句话。</li>
+<li>点 <strong>文件 → 打开文件夹</strong>，选刚解压出来、里面有 <code>cases</code> 的那一层。把左侧的 <code>cases/cutmac/inventory.json</code> 拖进聊天框，问它一句。</li>
 </ol>
 <blockquote>
-<p>假如我点 R，魔方根本没转，点四次也还是原样。这份文件里，哪一条检查能发现它没转？请用中文解释，只读文件，不要改动或运行代码。</p>
+<p>我导出视频还差 2 GB。只看这四条记录，按占用空间从大到小排一下。先查哪一项？别扫描电脑，也别删文件。</p>
 </blockquote>
-<p><strong>怎么看它答得对不对？</strong> 看<a href="../cases/cube/src/logic.test.js">文件</a>里第一条中文说明。它在点一次以后，就检查正面右上角那一格有没有转到顶面。如果回答只说“四次后复原”，它漏掉了关键的一步。</p>
+<p><strong>怎么核对？</strong> 对照<a href="../cases/cutmac/inventory.json">四条记录</a>，顺序应该是 A、C、B、D。A 是 3.2 GB 的缓存，先查它属于哪个软件、能不能重新生成。C 写着“会话”，也就是聊天记录，里面可能有老师的修改意见，得留着。</p>
 <h2>课后再看</h2>
 <p><strong>学生权益。</strong> 在 <a href="https://github.com/settings/education/benefits">Education benefits</a> 点 <strong>Start an application</strong>，按<a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student">要求</a>提交在读证明。认证通过后回权益页，点 <strong>Learn more</strong> <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">激活 Copilot Student</a>。若只看到付费页，先别付款。过几天再试，仍有问题可找 <a href="https://support.github.com/">GitHub 支持</a>。</p>
 <p><strong>想把几个项目分开聊？</strong> 先<a href="https://github.com/git-guides/install-git">安装 Git</a>，再<a href="https://docs.github.com/en/copilot/get-started/quickstart-copilot-app">下载 Copilot 桌面 App</a>。登录后在 <strong>Sessions</strong> 旁点加号，选 <strong>Open local folder</strong>，打开同一个目录。<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app">桌面版说明</a></p>
@@ -48,5 +47,5 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </tbody>
 </table></div>
 <p>在项目目录重开终端，输入 <code>copilot --version</code> 查看版本，再输入 <code>copilot</code>。未登录时在会话内输入 <code>/login</code>，按提示<a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli">完成授权</a>。<a href="https://docs.github.com/en/copilot/get-started/cli-quickstart">CLI 入门</a></p>
-<p><strong>留意权限。</strong> 这次只读公开代码。遇到改文件、执行命令或传资料的请求，先停下来。登录码、私人文件和未公开论文别贴进聊天框。<a href="https://code.visualstudio.com/docs/agents/run/approvals">检查工具权限</a> · <a href="https://github.com/settings/copilot/features">账号设置</a> · <a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">数据政策</a></p>
+<p><strong>留意权限。</strong> 这次只看模拟清单。遇到改文件、执行命令或传资料的请求，先停下来。登录码、私人文件和未公开论文别贴进聊天框。<a href="https://code.visualstudio.com/docs/agents/run/approvals">检查工具权限</a> · <a href="https://github.com/settings/copilot/features">账号设置</a> · <a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">数据政策</a></p>
 <p>遇到问题先核对账号和打开的目录，再查 <a href="https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting">VS Code 排错</a>或 <a href="https://www.githubstatus.com/">GitHub 服务状态</a>。</p></article></html>

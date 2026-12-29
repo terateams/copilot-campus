@@ -7,8 +7,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
 </style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>八个用 Copilot 做事的例子</h1>
-<p>想先试一个？打开<a href="cube/index.html">三阶魔方</a>，点一次 R。右边那层应该转动，步数变成 1。再点三次 R，魔方应该恢复原样，步数变成 4。</p>
-<p>为什么要看第一步？就算按钮坏了，按四次之后魔方看起来也和开始时一样。</p>
+<p>今晚要交视频作业，导出还差 2 GB。先<a href="cutmac/demo.html">打开课堂演示</a>，把最占空间的排在前面。排在第一位的是 3.2 GB 的缓存。它是哪款软件留下的？光看大小还真不知道。</p>
 <h2>从你想解决的问题开始</h2>
 <div><table>
 <thead>
@@ -19,12 +18,12 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </thead>
 <tbody>
 <tr>
-<td><a href="knowledge/README.html">小组作业换人接手，怎么让下一位同学知道我们为什么这么选？</a></td>
-<td><a href="knowledge/decision.html">我们为什么保留原版魔方</a></td>
+<td><a href="cutmac/README.html">电脑快满了，我该先查什么？</a></td>
+<td><a href="cutmac/inventory.json">四条模拟记录</a></td>
 </tr>
 <tr>
-<td><a href="cutmac/README.html">电脑快满了，哪些文件可以考虑清理？</a></td>
-<td><a href="cutmac/inventory.json">四条模拟记录</a></td>
+<td><a href="knowledge/README.html">换个对话，怎么让 Copilot 接着上次做？</a></td>
+<td><a href="cutmac/decision.html">上次查到哪一步</a></td>
 </tr>
 <tr>
 <td><a href="environment/README.html">第一次跑 Python 作业，怎么知道环境配好了？</a></td>
@@ -32,7 +31,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </tr>
 <tr>
 <td><a href="github/README.html">魔方用上新技术，旧电脑还能玩吗？</a></td>
-<td><a href="github/search.txt">GitHub 搜索结果</a></td>
+<td><a href="github/search.txt">GitHub 搜索结果</a> · <a href="knowledge/decision.html">我们为什么保留原版魔方</a></td>
 </tr>
 <tr>
 <td><a href="cube/README.html">怎么写出一个能转、能打乱、能复原的魔方？</a></td>
@@ -43,7 +42,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <td><a href="../media/10.mp4">看动画</a> · <a href="modeling/celadon.blend">打开 Blender 工程</a></td>
 </tr>
 <tr>
-<td><a href="research/README.html">一篇论文说省时间，另一篇说更费时间，怎么引用？</a></td>
+<td><a href="research/README.html">论文里说省了一半时间，我的作业也能这么快吗？</a></td>
 <td><a href="research/evidence.html">核对两篇论文</a> · <a href="../cases/research/skill.html">让 Copilot 照着做的步骤</a></td>
 </tr>
 <tr>
@@ -64,6 +63,11 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </thead>
 <tbody>
 <tr>
+<td>挑出超过 90 天的缓存和日志</td>
+<td>只列出 A，电脑里的文件原封不动</td>
+<td><a href="cutmac/README.html">看清单</a>，先排除会话和配置，再看天数</td>
+</tr>
+<tr>
 <td>连按四次 R</td>
 <td>第一次转动，第四次复原，留下四步记录</td>
 <td><a href="cube/src/logic.test.js">运行测试</a>，比较 54 个色片的位置和方向</td>
@@ -72,11 +76,6 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <td>算一算完成作业的人平均省了多少时间</td>
 <td>从 160.89 分钟降到 71.17 分钟，少用约 55.8%</td>
 <td><a href="research/evidence.html">查论文原文</a>，用计算器算两者之差除以 160.89，再和<a href="research/verify.py">脚本结果</a>对照</td>
-</tr>
-<tr>
-<td>挑出超过 90 天的缓存和日志</td>
-<td>只列出 A，电脑里的文件原封不动</td>
-<td><a href="cutmac/README.html">看清单</a>，先排除会话和配置，再看天数</td>
 </tr>
 </tbody>
 </table></div></article></html>

@@ -26,7 +26,7 @@ function draw(){
  document.title=no+' '+l.title+' · GitHub Copilot';
  q('#crumb').innerHTML='<span>课程文档</span><em>/</em>'+groups[l.group]+'<em>/</em><b>'+no+'</b>';
  q('#page').innerHTML='<div class="head"><div><h1>'+l.title+'</h1><p>'+l.lead+'</p></div><button data-cmd="clip" class="primary">'+icon('play')+(current===11?'4K 短片':'本节短片')+'<span>'+duration(times[current])+'</span></button></div>'+
- '<figure><button class="diagram" title="放大信息图" data-cmd="diagram"><img class="art" src="figures/'+no+'.svg?v=3" alt="'+l.figure+'"></button><figcaption><span>图 '+no+'</span>'+l.figure+'<button data-cmd="diagram">'+icon('zoom')+' 放大</button></figcaption></figure>'+
+ '<figure><button class="diagram" title="放大信息图" data-cmd="diagram"><img class="art" src="figures/'+no+'.svg?v=4" alt="'+l.figure+'"></button><figcaption><span>图 '+no+'</span>'+l.figure+'<button data-cmd="diagram">'+icon('zoom')+' 放大</button></figcaption></figure>'+
  '<section class="check"><h2>核心问题</h2><dl>'+l.qa.map(([x,y],k)=>'<div><dt><b>'+pad(k+1)+'</b>'+x+'</dt><dd>'+y+'</dd></div>').join('')+'</dl></section>'+
  '<div class="refs"><button data-cmd="task">'+icon('prompt')+'可以这样问</button>'+l.links.map(a).join('')+'</div>';
  q('#prev').disabled=current===0;q('#next').disabled=current===11;
@@ -59,12 +59,12 @@ function cmd(action){
   if(navigator.clipboard)navigator.clipboard.writeText(l.task).then(()=>btn.textContent='已复制').catch(fallback);else fallback();return
  }
  if(action==='diagram'){
-  popup('图 '+no+'　'+l.figure,'<div class="large"><img src="figures/'+no+'.svg?v=3" alt="'+l.figure+'"></div><div class="links"><a download href="figures/'+no+'.svg">下载 SVG 信息图</a></div>','wide');return;
+  popup('图 '+no+'　'+l.figure,'<div class="large"><img src="figures/'+no+'.svg?v=4" alt="'+l.figure+'"></div><div class="links"><a download href="figures/'+no+'.svg">下载 SVG 信息图</a></div>','wide');return;
  }
  if(['clip','course','hd'].includes(action)){
   const all=action!=='clip',start=action==='hd'?11:0;
   const filename='media/'+(all?'course':no)+'.mp4';
-  const src=filename+(location.protocol.startsWith('http')?'?v=3':'');
+  const src=filename+(location.protocol.startsWith('http')?'?v=4':'');
   const marks=lessons.map((_,i)=>times.slice(0,i).reduce((a,b)=>a+b,0)/30);
   const picker='<select id="scene" aria-label="选择回放章节">'+lessons.map((s,i)=>'<option value="'+i+'">'+pad(i+1)+'　'+s.label+'</option>').join('')+'</select>';
   const extra=all?picker+'<a download href="media/course.srt">字幕 SRT</a>':(current===11?'<button data-cmd="hd">改播 1080p</button>':'');

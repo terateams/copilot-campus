@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>“用 AI 写程序能省一半时间”，这句话能写进论文吗？</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两小时的作业，一小时就能写完？</title><style>
 *{box-sizing:border-box} body{background:#fff;color:#132438;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow-wrap:anywhere}
 article{max-width:1020px;padding:35px 5vw 72px;margin:auto}h1,h2,h3{line-height:1.35}h1{font-size:1.9em}h2{margin-top:1.65em;padding-top:.9em;border-top:1px solid #cad6e3}h3{color:#194982}
 a{color:#1659ac;text-underline-offset:4px}a.top{text-decoration:none;font-weight:700}blockquote{border-left:3px solid #3477c3;padding:.65em 1.1em;background:#f1f6fc;margin:1em 0}
@@ -6,8 +6,45 @@ details{border-top:1px solid #cbd6e3;margin:16px 0;padding:12px 0}summary{cursor
 code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.5}td,th{padding:.6em .8em;text-align:left;border-bottom:1px solid #ccd2de}th{background:#f1f5fa}tr{break-inside:avoid}li{margin:.4em 0}hr{border:none;border-bottom:1px solid #adb4bd}h1,h2,h3{break-after:avoid}div{overflow:auto}
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
-</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>“用 AI 写程序能省一半时间”，这句话能写进论文吗？</h1>
-<p>你在写文献综述，搜到一篇论文说省了 <strong>55.8%</strong> 的时间，另一篇却说多花了 <strong>19%</strong>。该引用哪一篇？</p>
+</style><article><a class="top" href="../../index.html">← GitHub Copilot　/　工程实践课</a><h1>两小时的作业，一小时就能写完？</h1>
+<p>假设我每天晚上七点开始做作业，查资料、写代码、写报告，九点交。现在我听说有篇论文发现，用 Copilot 能省一半时间。那我今天八点就能交了吗？</p>
+<p><strong>光看这篇论文，算不出来。</strong> 它测了做一道编程题的时间。查资料要多久、报告怎么写，这两件事作者都没测。</p>
+<h2>把课程论文里的一句话改准确</h2>
+<p>我原来写的是“用 Copilot 做作业能省一半时间”。我会把它贴给 Copilot，接着问一句。</p>
+<blockquote>
+<p>帮我查 Peng 等人 2023 年那篇研究 Copilot 的论文。谁参加了实验？做了什么？作者比较了哪些人的用时？告诉我在哪一页。我的句子里，哪几个字是我自己加的？</p>
+</blockquote>
+<p>我自己打开原文，先核对两处。</p>
+<div><table>
+<thead>
+<tr>
+<th>翻到哪一页</th>
+<th>读到了什么</th>
+<th>我的句子该怎么改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/pdf/2302.06590v1#page=3">第 3 页</a></td>
+<td>职业程序员做同一道编程题，要写一个能响应网页请求的程序。</td>
+<td>把“做作业”改成“做这道编程题”。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2302.06590v1#page=5">第 5 页</a></td>
+<td>搜索 <em>Conditioning on completing the task</em>，意思是只比较做完这道题的人。</td>
+<td>加上“在完成这道题的程序员中”，还要说明比的是两组的平均用时。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>改完的句子可以直接读一遍。</strong></p>
+<blockquote>
+<p>在完成这道编程题的程序员中，允许使用 GitHub Copilot 的一组平均用时比对照组少了 55.8%（<a href="https://arxiv.org/pdf/2302.06590v1#page=5">Peng 等，2023，第 5 页</a>）。</p>
+</blockquote>
+<p>最容易看漏的是“做作业”三个字。论文里的数字抄对了，我却把它用到了作者没研究过的事情上。</p>
+<p><a href="../../media/11.mp4">看 30 秒短片</a> · <a href="evidence.html">看这篇论文和另一项研究的笔记</a> · <a href="../../cases/research/skill.html">看我们怎么写查论文的 Skill</a></p>
+<h2>课后选读</h2>
+<details>
+<summary>再找一篇结论不同的研究，看看两篇怎么放在一起写</summary>
 <p>两篇都能引用，关键是交代清楚谁在做什么。先打开<a href="evidence.html">两篇论文的笔记</a>，看看两项实验各自让开发者做了什么。</p>
 <div><table>
 <thead>
@@ -41,7 +78,9 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <p>联网搜索时，可以分别试 <code>"GitHub Copilot" "55.8%" completion time</code> 和 <code>"experienced developers" AI slowdown randomized</code>。找到论文后打开正文，看结果、脚注和附录。断网时先读本地笔记，把还没看的原文标出来。</p>
 <h2>综述里可以这样写</h2>
 <p>在一项用 JavaScript 编写服务器的实验中，研究者比较了完成任务的开发者，发现允许使用 Copilot 的一组平均少用 55.8% 的时间（<a href="https://arxiv.org/pdf/2302.06590v1#page=5">Peng 等，2023</a>）。在另一项实验中，资深开发者维护自己熟悉的开源项目，研究者估计允许使用 2025 年初的 AI 工具时，完成任务所需的时间增加了 19%（<a href="https://arxiv.org/pdf/2507.09089v2#page=8">Becker 等，2025</a>）。</p>
-<h2>查到 19% 以后，为什么还要往下翻一页？</h2>
+</details>
+<details>
+<summary>查到 19% 以后，为什么还要往下翻一页？怎样自己验算？</summary>
 <p>我们在 Copilot 的命令行里实际问过一次。它通过一个叫 <code>get_evidence</code> 的工具，按论文编号翻出了本地笔记。让 Copilot 调用这种自定义工具，用的就是 <strong>MCP</strong> 这套通信规则。</p>
 <div><table>
 <thead>
@@ -70,7 +109,7 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </tbody>
 </table></div>
 <p>这次只在临时会话中接入了这一个本地查询工具，已有的客户端配置没有改动。工具读的是我们写的笔记。万一笔记抄错了，Copilot 也可能跟着答错，所以还得看原文。</p>
-<h2>课后练习一　自己把数字算一遍</h2>
+<h3>自己把数字算一遍</h3>
 <p>在仓库根目录运行第一行，电脑用已整理好的数字离线计算。第二行会联网读取作者发布的数据，核对文件版本和两组统计量。两行都只用 Python 自带的功能。</p>
 <pre><code class="language-sh">python3 cases/research/verify.py
 python3 cases/research/verify.py --online
@@ -102,14 +141,15 @@ python3 cases/research/verify.py --online
 </tbody>
 </table></div>
 <p>第一篇只核对了作者公布的两个均值。第二篇的<a href="https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/blob/7ff2d7670235f531dff77eff58355bd77392f396/regression.py">作者脚本</a>使用统计软件包，<a href="verify.py">课堂脚本</a>用同一模型，先算出两组共同的斜率，再求两组截距之差。这次核对的是估计值，没重算置信区间。</p>
-<h2>课后练习二　写一份自己用的 Skill</h2>
+</details>
+<h2>自己写一个查论文的 Skill</h2>
 <ol>
 <li>在 <code>.github/skills/</code> 下建一个目录，例如 <code>my-paper-check</code>。</li>
 <li>把<a href="../../cases/research/skill.html">示例</a>复制进去，文件名保留 <code>SKILL.md</code>。把 <code>name</code> 改为目录名，在 <code>description</code> 里写什么时候用它。</li>
 <li>把最后一节换成自己的做法。比如“每张图都要能找到原始数据，图上的百分数要能重新算出来”。再写清数据放在哪、运行哪个脚本、怎样核对结果。</li>
 </ol>
 <p>具体格式见 <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills">GitHub 的 Skill 配置说明</a>。</p>
-<h2>课后练习三　让 Copilot 按编号查你的笔记</h2>
+<h2>让 Copilot 按编号查你的笔记</h2>
 <h3>先试试工具能否工作</h3>
 <p>准备 Python 3.11 或更新版本，在仓库根目录运行下面三行。第一次安装依赖需要联网。查笔记只读本地的 <code>evidence.md</code>。</p>
 <pre><code class="language-sh">python3 -m venv .venv
@@ -123,6 +163,6 @@ python3 cases/research/verify.py --online
 <li><strong>Copilot CLI</strong>　在克隆下来的 Git 仓库根目录执行 <code>.venv/bin/python cases/research/configure_mcp.py</code> 看配置。确认路径后，在同一条命令末尾加 <code>--write</code> 新建本机 <code>.mcp.json</code>。已有文件会保留，请手动把预览里的 <code>researchCards</code> 加到 <code>mcpServers</code> 下。重新打开受信任的项目，用 <code>/mcp</code> 检查连接。参见 <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers">CLI 配置文档</a>。</li>
 <li><strong>VS Code</strong>　把<a href="vscode.example.json">编辑器配置示例</a>中的 <code>researchCards</code> 加到 <code>.vscode/mcp.json</code> 的 <code>servers</code> 下。Windows 的解释器路径用 <code>${workspaceFolder}/.venv/Scripts/python.exe</code>。核对启动命令后再启用服务。参见 <a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration">编辑器配置文档</a>。</li>
 </ul>
-<p>连上以后，试着问“用 get_evidence 查 2507.09089v2，说明 34% 与 19% 的区别”。展开工具调用详情，看看传入的编号和返回的论文链接是否对应。</p>
+<p>连上以后，试着问“用 get_evidence 查 2302.06590v1，参加实验的是谁？在哪一页能确认？”展开工具调用详情，看看传入的编号和返回的论文链接是否对应。</p>
 <h3>添一篇自己的论文</h3>
 <p>在 <code>evidence.md</code> 里另起一段，标题写成 <code>## C　论文标题</code>，字母后保留一个全角空格。正文写上带版本号的 arXiv 编号。在 <a href="server.py">server.py</a> 的 <code>CARDS</code> 里给这个编号填上 <code>"C"</code>。在 <a href="check_mcp.py">check_mcp.py</a> 里加上编号和这篇论文特有的数值。重启服务，重新测试。这样工具仍然只会读取清单中指定的笔记。</p></article></html>

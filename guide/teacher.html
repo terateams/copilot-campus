@@ -7,44 +7,53 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 @media(max-width:600px){body{font-size:16px}h1{font-size:1.65em}td,th{min-width:72px;padding:.5em}table{font-size:14px}article{padding:22px 16px}}
 @media print{body{background:white;font-size:11pt}article{max-width:none;padding:0}pre{color:black;background:#eee}div{overflow:visible}a.top{display:none}}
 </style><article><a class="top" href="../index.html">← GitHub Copilot　/　工程实践课</a><h1>GitHub Copilot 讲课稿</h1>
-<p><a href="../cases/cube/index.html">先打开魔方</a> · <a href="../index.html#01">打开课件</a> · <a href="lectern.pdf">单页讲台速查</a> · <a href="atlas.pdf">投影备用 PDF</a> · <a href="setup.html">安装指南</a></p>
+<p><a href="../cases/cutmac/demo.html">先打开清理演示</a> · <a href="../index.html#01">打开课件</a> · <a href="lectern.pdf">单页讲台速查</a> · <a href="atlas.pdf">投影备用 PDF</a> · <a href="setup.html">安装指南</a></p>
 <p><strong>90 分钟。</strong> 下面的引文可以直接讲，粗体小字是台上动作。每节标题前的时间从开讲起算，已经算进演示。全程由老师操作，学生看屏幕即可。</p>
-<h2>00–04　<a href="../index.html#01">01　Copilot 能帮我做什么？</a></h2>
-<p><strong>先投魔方。</strong> 点一下 R，停住，让大家看正面右边那一列。再点三次，每次等转完再点。指一下“已复原”。</p>
+<h2>00–04　<a href="../index.html#01">01　电脑快满了，先查哪里？</a></h2>
+<p><strong>先打开<a href="../cases/cutmac/demo.html">清理电脑的演示</a>。</strong> 停在第一屏。开场直接讲，老师自己操作。也可以先放<a href="../media/01.mp4">开场短片</a>，从下一段接着讲。</p>
 <blockquote>
-<p>我给这个魔方做过一个小实验。我故意把转动的那段程序改坏了。按钮还能按，魔方一下都不转。结果有一项检查居然通过了。它检查的是，点四次以后，魔方有没有回到原样。它压根儿就没动过，当然还是原样。</p>
-<p>刚才屏幕上这个是好的。坏掉的那一版，我把结果留在这里了。今天讲的 GitHub Copilot，可以帮我读懂这段程序，找出漏查了哪一步，还能动手改、改完再试。咱们先看看，我在哪儿跟它说话。</p>
+<p>今晚就得交视频作业。好不容易剪完了，一点导出，电脑说还差两个 G。打开下载文件夹，最大的几个文件全是自己拍的素材。这时候谁敢删？万一少了一段，今晚还得出去补拍。</p>
+<p>我自己做了个清理电脑的工具，叫 CutMac。今天我拿四条模拟记录，给大家看看遇到这个问题，我会怎么用 GitHub Copilot。它是个 AI 编程助手。先让它帮我看一眼，什么东西最占地方。</p>
 </blockquote>
-<p><strong>切到<a href="../cases/cube/README.html">实验记录</a>。</strong> 指出“转动失效时”那一列，第一行失败，第二行通过。现场不用改坏代码。</p>
+<p><strong>点“按占用排序”。</strong> 指向超过虚线的那一条。再点“查看建议”，指向右下角的 0 GB。</p>
+<blockquote>
+<p>排第一的叫缓存。软件为了下次打开快一点，会把一些东西暂时存起来。这里就占了三个多 G。那我得查一查，哪个软件存的？现在还在用吗？删了还能再生成吗？</p>
+<p>我现在一段素材都没动，就知道该从哪儿查了。接下来给大家看看，这张表怎么交给 Copilot。</p>
+</blockquote>
 <h2>04–09　<a href="../index.html#02">02　第一次用，装哪个就够了？</a></h2>
-<p><strong>打开 VS Code。</strong> 左边展开课程文件夹，右边打开聊天框，指一下登录账号。安装过程留到课后。</p>
+<p><strong>打开 VS Code。</strong> 左边展开课程文件夹，右边打开聊天框。把 <code>cases/cutmac/inventory.json</code> 拖进去。网络慢时，直接用<a href="../cases/cutmac/demo.html">刚才那张表</a>对照。</p>
 <blockquote>
-<p>我这边左手是文件，右手是聊天框。我把刚才魔方的文件拖过来，就能问它。第一次用，装这一个就够了。GitHub 账号可以先用免费版，学生还可以申请教育权益。</p>
-<p>我同时做几个项目时，会用桌面 App 把它们分开聊。等会儿你们还会看到我在一个黑窗口里敲命令，那是终端，里面也能用 Copilot。换了地方，刚才那个问题还是一样问。</p>
+<p>我只给它看这四行。最右边的数字就是占了多少个 G。我问一句，哪项最大？它说是 A，咱们马上就能对一眼。</p>
+<p>第一次用，装 VS Code，登录 GitHub 账号就够了。可以先试免费版，学生还能申请教育权益。想直接打开文件夹聊，也可以用桌面 App。等会儿还会看到它在一个黑窗口里敲命令，那个窗口叫终端，用的是命令行版。</p>
 </blockquote>
-<h2>09–14　<a href="../index.html#03">03　怎么说，它才知道哪里错了？</a></h2>
-<p><strong>打开<a href="../cases/cube/src/logic.test.js">魔方测试</a>。</strong> 在聊天框输入下段第一句。若网络慢，直接指向文件里第一条中文说明。</p>
+<h2>09–14　<a href="../index.html#03">03　一句话，怎么把事情说清楚？</a></h2>
+<p><strong>点“可以这样问”。</strong> 对比“帮我清理电脑”和框里的话。</p>
 <blockquote>
-<p>我点一下 R，魔方没动，点四下，检查却通过了。帮我看看，第一次点完，正面右上角那一格应该去哪儿？</p>
-<p>它得从正面转到顶面。我把这一步也加进检查里，按钮失灵就藏不住了。我常说，大模型是经验的收割机。今天花半天调出来的提示词，可能过不了一个月，就赶不上一句大白话。倒是刚才这个错，值得记下来。下回换个助手，我也希望它知道。</p>
+<p>要是我找同学帮忙，他肯定先问，差多少地方？这些视频还要不要？那我干脆一开始就说，导出视频还差两个 G。只看这张表，先查哪一项？原片和聊天记录得留着，别删文件。</p>
+<p>我常说，大模型是经验的收割机。今天花一晚上想出来的一大段提示词，可能下个月还不如一句大白话。可哪段视频要拿去交作业，老师在哪条消息里给了批注，只有我清楚。这些话值得说。</p>
 </blockquote>
 <h2>14–18　<a href="../index.html#04">04　换个对话，还要从头讲吗？</a></h2>
-<p><strong>同一个文件夹里依次打开<a href="../cases/cube/README.html">魔方说明</a>、<a href="../cases/cube/src/logic.test.js">检查代码</a>和<a href="../cases/knowledge/decision.html">选择记录</a>。</strong> 重点看最后一份里的选择理由。</p>
+<p><strong>打开<a href="../cases/cutmac/decision.html">上次的记录</a>。</strong> 给学生看第一行。再指向同一个文件夹里的清单和检查程序。</p>
 <blockquote>
-<p>对我来说，最好的知识库，就是把一个 GitHub 仓库拉到电脑上，变成这么一个文件夹。怎么玩、出过什么错、当时为什么没换新技术，都在里面。</p>
-<p>明天换台电脑，我跟新助手说，先读这三份文件，再告诉我还有什么没试过。它就有地方找了。资料多了以后，我还想把自己查资料的方法也交给它。</p>
+<p>两周后我再来看，三个多 G，我当时到底删了没有？看这里，只列了清单，没删。下一步，查它是哪个软件存的。</p>
+<p>对我来说，最好的知识库，就是把一个 GitHub 仓库拉到电脑上，变成这样一个文件夹。下次换个助手，先读这句话，就能接着做。做研究时，我还会把自己每次怎么查论文也写进去。</p>
 </blockquote>
 <h2>18–23　<a href="../index.html#05">05　怎样让它按我的方法查论文？</a></h2>
 <p><strong>并排打开<a href="../cases/research/skill.html">核查步骤</a>和<a href="../cases/research/evidence.html">证据卡</a>。</strong> 先指步骤，再指卡片上带版本号的论文编号。</p>
 <blockquote>
 <p>我写论文，看到“用 AI 能省一半时间”，第一件事是找原文。接下来我会特意找一篇结论相反的，看看它研究的是谁。最后把数字自己算一次。</p>
-<p>我把这几步写进一个叫 SKILL.md 的文件，开头写明查论文时用。这就做成了自己的 Skill。旁边还有个小工具，给它论文编号，它就把我整理好的那张卡找出来。Copilot 跟这个工具打交道，用的约定叫 MCP。这个工具只认两个编号，没必要让它翻我的整台电脑。</p>
+<p>我把这几步写进一个叫 SKILL.md 的文件，开头写明查论文时用。这就做成了自己的 Skill。旁边还有个小工具，输入论文编号，就能翻出我写的笔记。Copilot 跟工具打交道，用的约定叫 MCP。</p>
+<p>比如我问，第一篇论文请谁来做实验？笔记里说，职业程序员。拿到页码，等会儿咱们自己翻一遍。这个工具只需要看我的两张笔记，没必要翻我的整台电脑。</p>
 </blockquote>
-<h2>23–30　<a href="../index.html#06">06　电脑快满了，哪些文件能删？</a></h2>
-<p><strong>可选演示 2 分钟。</strong> 打开 <a href="../cases/cutmac/README.html">CutMac 样本</a>。先指 放了 210 天的聊天记录 C，再指 120 天的缓存 A。只展示样本。</p>
+<h2>23–30　<a href="../index.html#06">06　弹出“允许执行”，能点吗？</a></h2>
+<p><strong>回到开场的清单。</strong> 第 6 节图上是几种权限请求的例子。指一下第二行，不在现场授予权限。</p>
 <blockquote>
-<p>我自己做了个清理电脑的工具，叫 CutMac。看这两条，底下这个放了两百多天，够老吧？可它是以前的会话，哪天要翻回去，还得靠它。上面这个缓存可以重新生成，我才把它列出来。</p>
-<p>屏幕上写着 3.2 GB，我现在一丁点空间都没腾出来。这只是张清单。真要动文件，我先看一遍，程序再检查它有没有变，最后才移到废纸篓。下面换件小事，让助手真的动一次手。</p>
+<p>我只让它看一张表。现在它说要读整个下载文件夹，里面有我拍的原片，还有没交的作业。它用得着看这些吗？我会点拒绝。看不懂命令，先让它把要读什么、改什么、要不要传出去说清楚。</p>
+</blockquote>
+<p><strong>可选演示 2 分钟。</strong> 打开<a href="../cases/cutmac/README.html">四条记录</a>。这次只找超过 90 天的缓存和日志。把 B 从 32 天换成 90 天、91 天，口头演算即可。</p>
+<blockquote>
+<p>聊天记录放了两百多天，里面也许还有老师的修改意见。只按时间删就麻烦了。再看这份日志，刚好九十天就放着，九十一天才进清单。</p>
+<p>那开头的两个 G 解决了吗？还没有。真要清理，得先确认来源和用途，重要资料要有备份。最后看硬盘空出来多少，再试一次导出，能把片子交了才算解决。下面换个例子，看看什么时候我会允许它动手。</p>
 </blockquote>
 <h2>30–38　<a href="../index.html#07">07　下载了代码，怎么跑起来？</a></h2>
 <p><strong>可选演示 3 分钟。</strong> 播<a href="../media/07.mp4">终端短片</a>。再开<a href="../cases/environment/terminal.txt">命令记录</a>，从上到下指版本号、<code>.venv</code>、<code>Ran 1 test</code> 和 <code>OK</code>。</p>
@@ -56,12 +65,12 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <h2>38–48　<a href="../index.html#08">08　听说新技术更快，值得换吗？</a></h2>
 <p><strong>可选演示 4 分钟。</strong> 打开 <a href="../cases/github/README.html">GitHub 检索记录和两张对照图</a>。从两个已合并的改动找到 r171 的发布记录，再看魔方同一步的截图。</p>
 <blockquote>
-<p>有人说，浏览器里画三维图换成 WebGPU 会更快。我最关心的是，换了以后，教室这台电脑还能不能把魔方画出来。</p>
+<p>我做了一个能在网页上玩的魔方。有人说，画三维图换成 WebGPU 会更快。我最关心的是，换了以后，教室这台电脑还能不能把魔方画出来。</p>
 <p>我请 Copilot 去 GitHub 找开发者讨论的原帖，看看他们后来改了什么，哪个版本才有。再拿我的魔方试。两张图都画出来了，右面也能转。哪张更快？光看截图，我可说不出来。所以课堂上我还是用原来的版本。</p>
 <p>在 GitHub 上，我会先开一条 Issue，把要解决的问题写下来。改完发个 PR，请同伴看改动，电脑也把原来的检查再跑一遍。接下来咱们就自己验一次。</p>
 </blockquote>
 <h2>48–59　<a href="../index.html#09">09　做个能转、能撤销的魔方</a></h2>
-<p><strong>可选演示 5 分钟。</strong> 重新打开<a href="../cases/cube/index.html">本地魔方</a>，从零步开始。若浏览器显示空白，直接播<a href="../media/09.mp4">短片</a>。</p>
+<p><strong>可选演示 5 分钟。</strong> 打开<a href="../cases/cube/index.html">本地魔方</a>，从零步开始。若浏览器显示空白，直接播<a href="../media/09.mp4">短片</a>。</p>
 <blockquote>
 <p>第一次写小游戏，可以挑个大家见过的东西。Three.js 帮我在网页上画出这个立体魔方。我先拖着它看一圈，下面还是零步。刚才换的是我看它的角度。现在点 R，右边这一层真的转了，这才算一步。</p>
 <p>我把准备怎么试、应该看到什么、实际看到什么，放在同一行。这张小表就叫验收矩阵。</p>
@@ -111,14 +120,21 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 <p>在纸上画半个瓶子的外轮廓，绕中间那条线转一圈，就有了瓶子的外形。从上面看，瓶口薄得跟纸一样。我再往里加三毫米，把瓶口那道尖边磨圆，最后上釉。</p>
 <p>以前我用 Blender 讲建模，这次我把最难想象的几步挑出来，每步拍五秒。可以请 Copilot 用 Remotion 把画面、讲解和字幕排在一起。刚才讲三毫米，画面就得让人看见那三毫米。写论文也一样，报出一个数，得能指给人看它是怎么来的。</p>
 </blockquote>
-<h2>66–77　<a href="../index.html#11">11　论文里的数字，能直接引用吗？</a></h2>
-<p><strong>可选演示 5 分钟。</strong> 打开第 07 章那道<a href="../cases/environment/test_duration.py">算术题</a>和<a href="../cases/research/evidence.html">两张证据卡</a>。先看 A 的组名和单位，再看 B 的脚注。</p>
+<h2>66–77　<a href="../index.html#11">11　两小时的作业，一小时就能写完？</a></h2>
+<p><strong>先放<a href="../media/11.mp4">本节短片</a>。</strong> 指一下时间表里“查资料”和“写报告”两段。课堂只改一句话，计算和第二篇论文留到课后。</p>
 <blockquote>
-<p>现在回头看这两个数。完成同一道编程题的人里，可以用 Copilot 的那组平均花了 71 分钟左右，对照组大约花了 161 分钟。拿对照组的时间作分母，少了 55.8%。我能在论文里写“用 AI 写代码，时间就能省一半”吗？我会把刚才那句“完成同一道题的人”留着。</p>
-<p>我还找到了另一组人。他们很熟悉自己维护的项目，允许用 AI 的任务反而花了更多时间。把两组平均用时直接一比，多了 33.67%。研究者把任务难度也考虑进去，用模型估计，多了大约 19%。这两个数字出自同一项研究，算法不一样。</p>
-<p>以后有人问我凭什么这么写，我可以打开原文，翻到那一页，再把计算过程给他看。做一个持续好几年的项目，也得给以后的人留点这样的东西。</p>
+<p>假如我写了一句，“用 Copilot 做作业能省一半时间”。一查，还真有篇论文说，时间省了一半多。那我平时七点开始写，写到九点，今天八点就能交了？</p>
+<p>我先请 Copilot 帮一个小忙。把这篇论文找出来，指给我看，谁做的，做了什么，在哪一页。</p>
 </blockquote>
-<p><strong>备查。</strong> A 用 <code>(160.89 − 71.17) ÷ 160.89</code>。B 的两个算法见<a href="../cases/research/evidence.html">第 9 页脚注 12 和附录 D.1</a>。时间紧就保留研究对象、任务差别和原文位置。</p>
+<p><strong>可选演示 5 分钟。</strong> 打开<a href="../cases/research/README.html">一句话怎么改</a>。按顺序点<a href="https://arxiv.org/pdf/2302.06590v1#page=3">第 3 页</a>和<a href="https://arxiv.org/pdf/2302.06590v1#page=5">第 5 页</a>。在第 5 页搜索 <code>Conditioning on completing the task</code>。断网就用讲义里的中文对照。</p>
+<blockquote>
+<p>第三页说，请来的是职业程序员，大家做同一道编程题。第五页这里，还有个特别容易漏掉的条件，只比较做完的人。前面那道算术题的两个平均数，就是从这儿来的。</p>
+<p>我这份作业呢？得先查资料，写完程序还得交一份报告。这两段花多久，论文里压根没测。现在回头看，是我自己把“一道编程题”换成了“整份作业”。</p>
+</blockquote>
+<p><strong>把改好的句子读出来。</strong> “在完成这道编程题的程序员中，允许使用 Copilot 的一组平均用时比对照组少了 55.8%。”句末标明 Peng 等，2023，第 5 页。</p>
+<blockquote>
+<p>下次用 Copilot 查资料，我会把自己写的那句话一块儿贴过去，问它，哪几个字是论文说的，哪几个字是我自己加的？然后我自己再对一遍。下面看一个我做了很久的项目，那里也得留着前后对比的依据。</p>
+</blockquote>
 <h2>77–85　<a href="../index.html#12">12　石家河里 · 2046</a></h2>
 <p><strong>可选演示 3 分钟。</strong> 播<a href="../media/12.mp4">30 秒短片</a>。六个镜头每个 5 秒，15–20 秒看朱家泊岸线。片尾停在夜景。</p>
 <blockquote>
@@ -127,14 +143,15 @@ code{font: .9em/1.65 Menlo,Consolas,monospace}table{border-collapse:collapse;wid
 </blockquote>
 <p><strong>比较时用<a href="../cases/shijiahe/README.html">固定机位</a>。</strong> 短片里的相机会移动。没有同一机位的两张图，就先留待核实。</p>
 <h2>85–90　收尾</h2>
-<p><strong>回到魔方。</strong> 再点一次 R，停住，指一下那一格。</p>
+<p><strong>切回<a href="../cases/cutmac/demo.html">清理演示</a>。</strong> 指着第一行的缓存和右下角的“实际腾出”。若重新打开，先点两次右上角按钮。</p>
 <blockquote>
-<p>开头那个坏按钮，点四次我们还发现不了，点一次反倒看出来了。以后把一件事交给 Copilot，可以先想想，做到哪一步，我就能看出它走对了没有？然后把这一步写下来，跟作品放在一个文件夹里。下次打开，接着做。</p>
+<p>回到开头，还差两个 G。我现在知道那三个多 G 的缓存在哪一行了，可是视频导出来了吗？还没有。电脑清理完，我要回到剪辑软件，再点一次导出，把成片打开看看。</p>
+<p>今天讲的事都可以这么试。让 Copilot 帮你找出最占地方的文件、找出一篇论文、写几行程序。最后，回到你原来想做的那件事上，亲自试一遍。</p>
 </blockquote>
 <p><strong>按 Q 展示二维码。</strong> 仓库名是 <a href="https://github.com/terateams/copilot-campus">terateams/copilot-campus</a>。学生课后可下载整个文件夹，挑一个案例改一处，留下自己的检查结果。</p>
 <h2>课前准备与时间取舍</h2>
 <ul>
 <li><strong>60 分钟讲解，25 分钟可选演示，5 分钟收尾。</strong> 第 08 章讲完看表，应到第 48 分钟。第 10 章讲完应到第 66 分钟。迟了 5 分钟就跳过下一段 5 分钟的现场操作，保留讲解。短片都已做好，播放时让旁白说完。</li>
-<li>预先<a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载并完整解压</a>。打开本地魔方、课件和研究证据卡，试播 07、10、12。4K 不流畅时，在第 12 章播放器下方点“改播 1080p”，或直接看<a href="../cases/shijiahe/shots.jpg">六镜头图</a>。</li>
+<li>预先<a href="https://github.com/terateams/copilot-campus/archive/refs/heads/main.zip">下载并完整解压</a>。打开清理演示、课件和论文讲义，试播 01、11、12。4K 不流畅时，在第 12 章播放器下方点“改播 1080p”，或直接看<a href="../cases/shijiahe/shots.jpg">六镜头图</a>。</li>
 <li>在<a href="https://terateams.github.io/copilot-campus/">课件</a>窗口用 <strong>← →</strong> 翻页，<strong>F</strong> 全屏，<strong>N</strong> 查看讲稿，<strong>Q</strong> 展示二维码。讲稿也会投到屏幕。提前登录、关闭通知，别把个人文件和登录码投出来。</li>
 </ul></article></html>
