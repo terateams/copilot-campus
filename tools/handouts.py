@@ -23,7 +23,7 @@ files=[*Path('cases').rglob('*.md'),Path('guide/setup.md'),Path('guide/teacher.m
 targets={'research-audit':'research','assess-and-plan':'planning'}
 chapters={'agents':'05B','cube':'09','cutmac':'01','github':'08','environment':'07','knowledge':'04','modeling':'10','planning':'05A','research':'11','shijiahe':'12'}
 for path in files:
- if 'node_modules' in path.parts:continue
+ if 'node_modules' in path.parts or '.venv' in path.parts:continue
  name=str(path.with_suffix(''))
  output=path.with_suffix('.html')
  if path.name=='SKILL.md':
@@ -48,4 +48,4 @@ for path in files:
   return m[0]
  doc=re.sub(r'href="([^"]+)"',replace,doc).replace('<table>','<div><table>').replace('</table>','</table></div>')
  title=html.escape(source.splitlines()[0].strip('# '))
- output.write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><link rel="stylesheet" href="{root}src/terms.css?v=8"><script defer src="{root}src/terms-data.js?v=8"></script><script defer src="{root}src/terms.js?v=8"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="{root}index.html{back}">← GitHub Copilot　/　工程实践课</a>{doc}</article></html>')
+ output.write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{styles}</style><link rel="stylesheet" href="{root}src/terms.css?v=9"><script defer src="{root}src/terms-data.js?v=8"></script><script defer src="{root}src/terms.js?v=9"></script><article><button class="terms-open" type="button" title="术语图解 (G)" data-glossary>术语图解</button><a class="top" href="{root}index.html{back}">← GitHub Copilot　/　工程实践课</a>{doc}</article></html>')

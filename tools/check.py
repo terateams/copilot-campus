@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 import json
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,11 +25,28 @@ class References(HTMLParser):
                 assert dest.exists(), (self.f, url)
 
 
+def check_term_art():
+    # terms.js builds these URLs on demand, so the HTML link check cannot see them.
+    terms = (ROOT / "src/terms-data.js").read_text(encoding="utf-8")
+    ids = re.findall(r"""\bid\s*:\s*['"]([\w-]+)['"]""", terms)
+    assert ids and len(set(ids)) == len(ids), "Missing or duplicate glossary IDs"
+    for term in ids:
+        image = ROOT / "figures/terms" / f"{term}.webp"
+        stream = subprocess.check_output([
+            "ffprobe", "-v", "error", "-select_streams", "v:0", "-of", "csv=p=0",
+            "-show_entries", "stream=codec_name,width,height", str(image),
+        ], text=True)
+        codec, width, height = stream.strip().split(",")
+        assert codec == "webp" and abs(int(width) / int(height) - 16 / 9) < 0.02, image
+    print(len(ids), "glossary illustrations")
+
+
 def main():
+    check_term_art()
     for folder in ("guide", "video", "cases", ".github", "."):
         pattern = "*.html" if folder == "." else "**/*.html"
         for path in (ROOT / folder).glob(pattern):
-            if "node_modules" not in path.parts:
+            if "node_modules" not in path.parts and ".venv" not in path.parts:
                 References(path)
     chapters = json.loads((ROOT / "video/src/timing.json").read_text())
     assert [c['id'] for c in chapters] == '01 01A 02 03 04 05 05A 05B 06 07 08 09 10 11 12'.split()

@@ -1,6 +1,8 @@
 // Shared offline glossary. Text nodes only, so links, code, and copyable prompts stay intact.
 (() => {
  const data = window.campusTerms;
+ // The same script runs in the course and in handouts at different depths, including file://.
+ const artRoot = new URL('../figures/terms/',document.currentScript.src);
  const byId = new Map(data.map(item => [item.id,item]));
  const sorted = data.flatMap(t=>t.aliases.map(a=>[a,t.id])).sort(([a],[b])=>b.length-a.length);
  const escape = value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -35,8 +37,9 @@
    frag.append(n.data.slice(prev));n.replaceWith(frag);
   }
  }
- function show(title,html){
-   dialog.innerHTML='<div class="lex-bar"><strong id="term-heading" tabindex="-1">'+title+'</strong><button type="button" data-lex-close aria-label="关闭解释" title="关闭 (Esc)">×</button></div>'+html;
+ function show(title,html,actions=''){
+   dialog.classList.remove('is-zoomed');
+   dialog.innerHTML='<div class="lex-bar"><strong id="term-heading" tabindex="-1">'+title+'</strong>'+actions+'<button type="button" data-lex-close aria-label="关闭解释" title="关闭 (Esc)">×</button></div>'+html;
    if(!dialog.open)dialog.showModal();
    dialog.scrollTop=0;dialog.querySelector('strong').focus({preventScroll:true});
  }
@@ -66,21 +69,47 @@
    const rel=related.find(a=>a[0]===id)||related.find(a=>a.includes(id))||data.filter(i=>i.group===t.group).map(i=>i.id);
    const links=[...new Set([previous,...rel])].filter(x=>x&&x!==id&&byId.has(x)).slice(0,4);
    previous=id;
-   const item=(a,i)=>'<div class="lex-node"><span class="lex-no">0'+(i+1)+'</span><b>'+escape(a[0])+'</b><span>'+escape(a[1])+'</span></div>';
-   const connector='<svg aria-hidden="true" width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 10h29m-8-8 8 8-8 8"/></svg>';
+   const description=t.steps.map(pair=>pair.join('，').replace(/([^。？！])$/,'$1。')).join('');
    show(escape(t.name)+(t.name===t.full?'':'<small>'+escape(t.full)+'</small>'),
-    '<div class="lex-body"><p class="lex-desc">'+escape(t.meaning)+'</p><div class="lex-graph">'+t.steps.map(item).join(connector)+'</div>'+
-    '<div class="lex-copy"><b>这门课里</b><span>'+escape(t.example)+'</span><b>记住一点</b><span>'+escape(t.tip)+'</span></div></div>'+
-    '<div class="lex-foot"><button type="button" data-glossary>'+(fromList?'← 返回词表':'全部术语')+'</button>'+links.map(k=>'<button type="button" data-term="'+k+'">'+escape(byId.get(k).name)+'</button>').join('')+'</div>');
+    '<div class="lex-detail"><div class="lex-viewport"><button class="lex-art" type="button" data-lex-zoom aria-label="放大图解" aria-describedby="term-art"><img id="term-art" alt="'+escape(description)+'"></button></div>'+
+    '<div class="lex-copy"><p class="lex-desc">'+escape(t.meaning)+'</p><b>课堂示例</b><p>'+escape(t.example)+'</p><b>记住一点</b><p>'+escape(t.tip)+'</p></div></div>'+
+    '<div class="lex-foot"><button type="button" data-glossary>'+(fromList?'← 返回词表':'全部术语')+'</button>'+links.map(k=>'<button type="button" data-term="'+k+'">'+escape(byId.get(k).name)+'</button>').join('')+'</div>',
+    '<button type="button" data-lex-zoom class="lex-zoom">放大图解</button>');
+   const image=dialog.querySelector('img');
+   image.onerror=()=>{
+     if(!dialog.contains(image))return;
+     dialog.classList.remove('is-zoomed');
+     image.closest('.lex-viewport').textContent=description;
+     dialog.querySelector('.lex-zoom').remove();
+   };
+   image.src=new URL(id+'.webp',artRoot).href;
  }
- dialog.addEventListener('close',()=>{phrase='';previous='';fromList=false});
+ function zoom(){
+   const expanded=dialog.classList.toggle('is-zoomed');
+   const label=expanded?'返回释义':'放大图解';
+   const toggle=dialog.querySelector('.lex-zoom');
+   toggle.textContent=label;
+   dialog.querySelector('.lex-art').setAttribute('aria-label',label);
+   dialog.querySelector('.lex-viewport').scrollLeft=0;
+   dialog.scrollTop=0;
+   toggle.focus({preventScroll:true});
+ }
+ dialog.addEventListener('close',()=>{if(dialog.open)return;phrase='';previous='';fromList=false});
  document.addEventListener('click',e=>{
-   const b=e.target.closest('[data-term],[data-glossary],[data-lex-close]');
-   if(b){if(b.hasAttribute('data-glossary'))index();else if(b.dataset.term)explain(b.dataset.term);else dialog.close()}
+   const b=e.target.closest('[data-term],[data-glossary],[data-lex-close],[data-lex-zoom]');
+   if(b){
+     if(b.hasAttribute('data-glossary'))index();
+     else if(b.dataset.term)explain(b.dataset.term);
+     else if(b.hasAttribute('data-lex-zoom'))zoom();
+     else dialog.close();
+   }
    if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}
  });
  document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&dialog.open){e.preventDefault();e.stopPropagation();dialog.close()}
+   if(e.key==='Escape'&&dialog.open){
+     e.preventDefault();e.stopPropagation();
+     if(dialog.classList.contains('is-zoomed'))zoom();else dialog.close();
+   }
  },true);
  window.courseTerms={mark,index,explain};
  const article=document.querySelector('article');

@@ -18,7 +18,9 @@
 
 教师主讲共 60 分钟，演示可灵活增减 25 分钟，另留 5 分钟收束。左右箭头翻页，F 全屏，V 播本节短片，N 看讲稿和时间安排，Q 分享在线课件或仓库，Esc 关闭弹窗。
 
-点课件里带点线的术语就能查看图解，也可以按 G 搜索，按 Esc 关闭。正文、图解和搜索都能离线使用。
+点课件或讲义里带点线的术语，或按 G 搜索。点图可以放大，手机竖屏时可左右滑动。按 Esc 返回释义，再按一次关闭。正文、图解和搜索都能离线使用。
+
+词表的 51 张 [AI 生成信息图](figures/terms/)按术语 ID 保存为 WebP，点开时才加载。可以对照[生图提示词](figures/terms/prompts.md)和 [术语释义](src/terms-data.js)修改单张图。课堂插图用于解释原理，软件界面和实验数据请对照各章案例。
 
 - [01A GitHub Copilot 简介](https://copilot-study.talkincode.net/?v=8#01A) · [功能图](figures/01A-copilot.svg) · [Agent 工作原理图](figures/01A-agent.svg)
 - [05A 评估与策划](https://copilot-study.talkincode.net/?v=8#05A) · [5 秒样片](https://copilot-study.talkincode.net/cases/planning/sample.mp4) · [通用 Skill](.github/skills/assess-and-plan/SKILL.md) · [下载可解压到项目的 Skill](https://copilot-study.talkincode.net/cases/planning/assess-and-plan.zip)
