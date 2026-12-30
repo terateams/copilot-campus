@@ -4,7 +4,7 @@ const path = require('node:path');
 
 async function run(){
   const station = '朱家泊 · 岸边复拍';
-  const url = new URL('https://shijiahe.jamiesun-net.workers.dev/');
+  const url = new URL('https://sjhl.yunmeng.stream/');
   url.searchParams.set('mode', 'studio');
   url.searchParams.set('shot', station);
   const dir = await fs.mkdtemp(path.resolve('shore-'));

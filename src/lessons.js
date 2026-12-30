@@ -180,6 +180,6 @@ const lessons=[
  ['换个人能接着做吗？','把位置、改前改后的图和没解决的问题放回仓库。下次打开文件夹，就知道从哪儿接着做。']],
  task:'这次只看朱家泊这段河岸。帮我从同一个位置拍两张图，一张用电脑画幅，一张用手机画幅。标出哪里看着不对，先别改别的地方。',
  note:'先看这三十秒。第四个镜头拍的是水和岸交界的地方，最后那个夜景是我想象的未来。今天带走一个习惯就好。挑一件自己真想做的事，先想清楚怎么才算做成了，再让 Copilot 帮你走第一步。',
- links:[['怎么在原地再拍一次','cases/shijiahe/README.html'],['走进石家河','https://shijiahe.jamiesun-net.workers.dev/?tour=2046'],['看六个镜头','cases/shijiahe/shots.jpg'],['回到开场','cases/cutmac/demo.html']]
+ links:[['怎么在原地再拍一次','cases/shijiahe/README.html'],['走进石家河','https://sjhl.yunmeng.stream/?tour=2046'],['看六个镜头','cases/shijiahe/shots.jpg'],['回到开场','cases/cutmac/demo.html']]
 }
 ];

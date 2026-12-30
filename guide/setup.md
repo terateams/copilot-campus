@@ -2,7 +2,7 @@
 
 **第一次用，先装 VS Code 就够了。** 今晚要交视频作业，导出还差 2 GB。我们给 Copilot 看[四条模拟记录](../cases/cutmac/inventory.json)，请它找出最占地方的一项。
 
-[重看课堂演示](../cases/cutmac/demo.html) · [在线课件](https://terateams.github.io/copilot-campus/) · [课程仓库](https://github.com/terateams/copilot-campus)
+[重看课堂演示](../cases/cutmac/demo.html) · [在线课件](https://copilot-study.talkincode.net/) · [课程仓库](https://github.com/terateams/copilot-campus)
 
 ## 先问一句，看看结果对不对
 

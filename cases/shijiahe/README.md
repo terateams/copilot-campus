@@ -1,6 +1,6 @@
 # 石家河里 · 2046　改了地形，河岸会不会露出一条缝？
 
-[看 30 秒 4K 短片](../../media/12.mp4) · [自己逛一圈](https://shijiahe.jamiesun-net.workers.dev/?tour=2046) · [直接去朱家泊](https://shijiahe.jamiesun-net.workers.dev/?mode=studio&shot=%E6%9C%B1%E5%AE%B6%E6%B3%8A%20%C2%B7%20%E5%B2%B8%E8%BE%B9%E5%A4%8D%E6%8B%8D)
+[看 30 秒 4K 短片](../../media/12.mp4) · [自己逛一圈](https://sjhl.yunmeng.stream/?tour=2046) · [直接去朱家泊](https://sjhl.yunmeng.stream/?mode=studio&shot=%E6%9C%B1%E5%AE%B6%E6%B3%8A%20%C2%B7%20%E5%B2%B8%E8%BE%B9%E5%A4%8D%E6%8B%8D)
 
 我想把家乡做成一个能走进去的 3D 小镇。今天做一段河岸，下周添几排树。再过一个月，改了地形，原先水边的草地会不会悬到半空？
 
@@ -10,7 +10,7 @@
 
 ## 给下一个接手的人留一张照片
 
-1. [打开朱家泊](https://shijiahe.jamiesun-net.workers.dev/?mode=studio&shot=%E6%9C%B1%E5%AE%B6%E6%B3%8A%20%C2%B7%20%E5%B2%B8%E8%BE%B9%E5%A4%8D%E6%8B%8D)。等底部出现「朱家泊 · 岸边复拍」，别转动视角，截一张图。记下版本、日期和窗口大小。
+1. [打开朱家泊](https://sjhl.yunmeng.stream/?mode=studio&shot=%E6%9C%B1%E5%AE%B6%E6%B3%8A%20%C2%B7%20%E5%B2%B8%E8%BE%B9%E5%A4%8D%E6%8B%8D)。等底部出现「朱家泊 · 岸边复拍」，别转动视角，截一张图。记下版本、日期和窗口大小。
 2. 下次改完，用同一个链接、相同的天气和窗口大小再拍一张。短片里的镜头一直在动，两次对照都用网页里这个固定视角。
 3. 把两张图并排看。水波肯定会变，重点看左边坡脚和右边远岸。有没有新冒出来的缝？有没有一块地从水里突出来？
 
