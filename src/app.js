@@ -159,7 +159,7 @@ function cmd(action,part){
   }
  }
  if(action==='qr'){
-  const code=part==='repo',url=code?repo:'https://terateams.github.io/copilot-campus/';
+  const code=part==='repo',url=code?repo:'https://copilot-study.talkincode.net/';
   const alt=code?'GitHub 仓库':'在线课件';
   const tabs=['在线课件','GitHub 仓库'].map((name,i)=>'<button data-cmd="qr" data-part="'+(i?'repo':'course')+'" aria-pressed="'+(Boolean(i)===code)+'">'+name+'</button>').join('');
   popup('分享课件','<div class="qr"><div class="qr-tabs" role="group" aria-label="选择二维码">'+tabs+'</div><img src="media/'+(code?'repo':'course')+'.png" alt="'+alt+'二维码"><a href="'+url+'" target="_blank" rel="noopener">'+url.replace('https://','')+'</a><p>'+(code?'扫码查看项目源码、案例和视频素材。':'扫码直接打开课件，手机上也能看短片和术语图解。')+'</p><div class="links">'+a(['图解 PDF','guide/atlas.pdf'])+a(['下载离线 ZIP',repo+'/archive/refs/heads/main.zip'])+'</div></div>');
